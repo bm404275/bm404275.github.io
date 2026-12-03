@@ -1036,7 +1036,7 @@ function qAsk(st){
   el.addEventListener('click',()=>{st.ans[i]=k;opts.forEach((x,j)=>x.classList.toggle('on',j===k));next.disabled=false});return el});
  next.addEventListener('click',()=>{if(i===n-1)qSubmit(st,next);else{st.i++;qAsk(st)}});
  const prev=h('button',{class:'btn',type:'button',disabled:i===0,onclick:()=>{st.i--;qAsk(st)}},window.t('q.prev'));
- b.append(h('div',{class:'qprog'},h('span',{},window.t('q.question')+' ',h('bdi',{},(i+1)+' / '+n)),h('span',{dir:'auto'},st.q.title)),
+ b.append(h('div',{class:'qprog'},h('span',{},window.t('q.question')+' ',h('bdi',{},(i+1)+' / '+n))),
   h('div',{class:'qbar'},h('i',{style:'width:'+Math.round((i+1)/n*100)+'%'})),h('div',{class:'qq',dir:'auto'},q.question),...opts,h('div',{class:'qnav'},prev,next))}
 async function qSubmit(st,btn){
  btn.disabled=true;const old=$('qmBody').querySelector('.msg');if(old)old.remove();
