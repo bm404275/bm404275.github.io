@@ -41,6 +41,36 @@ repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);
 @keyframes f3{to{transform:translate3d(-70px,-90px,0)}}
 @media(prefers-reduced-motion:reduce){.bg i{animation:none}}
 @media(max-width:860px){.bg i{filter:blur(60px)}.bg .o{filter:blur(20px)}}
+
+.authbtns{display:flex;gap:10px;align-items:center}
+.nbtn{font:inherit;font-size:.82rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.06em}
+.nbtn:hover{border-color:var(--acc);color:var(--acc)}
+.nbtn.p{background:linear-gradient(135deg,#ffb347,#ff7a00);color:#160a00;border-color:transparent}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,2,8,.78);backdrop-filter:blur(6px)}
+.box{width:100%;max-width:420px;background:#0d0b18;border:1px solid rgba(255,157,28,.35);border-radius:20px;padding:28px;box-shadow:0 0 60px rgba(139,92,246,.25)}
+.box h3{font-size:1.4rem;margin-bottom:4px}
+.box .sub{color:var(--mute);font-size:.9rem;margin-bottom:18px}
+.tabs{display:flex;gap:6px;margin-bottom:20px;border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{flex:1;font:inherit;padding:9px;border-radius:999px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.tabs button.on{background:rgba(255,157,28,.15);color:var(--acc)}
+.box label{display:block;font-size:.82rem;color:var(--mute);margin:12px 0 6px}
+.box input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text)}
+.box input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,157,28,.18)}
+.box .go{width:100%;margin-top:20px;padding:13px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#ffb347,#ff7a00);color:#160a00}
+.box .go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:.88rem;border-radius:10px;padding:10px 12px}
+.msg.err{background:rgba(255,80,80,.12);color:#ff9a9a}
+.msg.ok{background:rgba(110,231,183,.12);color:#8ef0c8}
+.x{float:right;background:none;border:0;color:var(--mute);font-size:1.4rem;cursor:pointer;line-height:1}
+.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.role{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid rgba(139,92,246,.5);color:#c4b5fd}
+.role.admin{color:#ffd27a;border-color:rgba(255,157,28,.7);background:rgba(255,157,28,.1)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+tr:last-child td{border-bottom:0}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(4,4,10,.72);border-bottom:1px solid var(--line)}
@@ -106,7 +136,9 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <body>
 <div class="bg" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><canvas id="net"></canvas></div>
 <nav><div class="wrap"><a href="#top" class="logo"><img src="favicon.png" alt=""><span>MOLOTOF <b>X</b></span></a>
-<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account">Account</a></li></ul>
+<div class="authbtns" id="authOut"><button class="nbtn" data-auth="login">Log in</button><button class="nbtn p" data-auth="register">Register</button></div>
+<div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn">Log out</button></div></div></nav>
 
 <header class="hero" id="top"><div class="wrap hero-grid">
 <div>
@@ -148,6 +180,15 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <div class="card"><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Linux</span></div></div>
 </div></div></section>
 
+<section id="account" class="hide"><div class="wrap">
+<span class="eyebrow">Account</span><h2 id="hello">Welcome.</h2>
+<div class="me"><div class="fact"><span>Email</span><span id="meEmail"></span></div><div class="fact"><span>Role</span><span id="meRole" class="role"></span></div></div>
+<div id="adminBox" class="hide"><h2 style="font-size:1.5rem;margin-bottom:8px">Registered users <span id="uCount" class="role admin"></span></h2>
+<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Admin only. Every account that has registered.</p>
+<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody id="uBody"></tbody></table></div>
+<div class="msg err hide" id="uErr"></div></div>
+</div></section>
+
 <section id="contact"><div class="wrap"><div class="contact rv">
 <span class="eyebrow">03 / contact</span>
 <h2>Let's build something.</h2>
@@ -156,6 +197,16 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <div class="links"><a class="soc" href="https://github.com/bm404275" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.7 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.3.7.9.7 1.900v2.800c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a><a class="soc" href="https://www.instagram.com/molotof_0" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg><span>Instagram</span></a><a class="soc" href="https://www.facebook.com/a.mahmoud2007" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4 1.800-4 4v2H7.500v3.500H10V22h4v-10.500h2.800L17.300 8z"/></svg><span>Facebook</span></a></div>
 </div></div></section>
 
+<div class="modal hide" id="authModal" role="dialog" aria-modal="true" aria-labelledby="amT"><div class="box">
+<button class="x" id="amX" aria-label="Close">&times;</button>
+<h3 id="amT">Log in</h3><p class="sub" id="amS">Welcome back.</p>
+<div class="tabs"><button data-tab="login" class="on">Log in</button><button data-tab="register">Register</button></div>
+<form id="authForm" novalidate>
+<div id="nameRow" class="hide"><label for="fName">Full name</label><input id="fName" autocomplete="name" maxlength="100"></div>
+<label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required>
+<label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
+<button class="go" id="amGo" type="submit">Log in</button>
+</form><div class="msg hide" id="amMsg"></div></div></div>
 <footer>Made by Abdelrahman Mahmoud</footer>
 <script>
 
@@ -178,6 +229,82 @@ function stop(){cancelAnimationFrame(raf);raf=0}
 size();draw();
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{size();if(rm)draw()},200)});
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+})();
+
+/* ---- Auth (Supabase) ---- */
+const SUPABASE_URL='https://oebglionvdksryrgivtv.supabase.co';
+const SUPABASE_KEY='sb_publishable_MIfhUmME9NgT57Vcg-fwzQ__k_rQ1am';
+(function(){
+const $=id=>document.getElementById(id);
+const configured=/^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL)&&SUPABASE_KEY.indexOf('YOUR_')!==0;
+let sb=null,mode='login';
+const modal=$('authModal'),msg=$('amMsg');
+function show(t,k){msg.className='msg '+k;msg.textContent=t}
+function clearMsg(){msg.className='msg hide';msg.textContent=''}
+function setMode(m){mode=m;const reg=m==='register';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));
+ $('nameRow').classList.toggle('hide',!reg);$('amT').textContent=reg?'Create account':'Log in';
+ $('amS').textContent=reg?'Join to access the courses.':'Welcome back.';$('amGo').textContent=reg?'Register':'Log in';
+ $('fPass').autocomplete=reg?'new-password':'current-password';clearMsg()}
+function open(m){setMode(m);modal.classList.remove('hide');if(!configured)show('Accounts are not switched on yet. Coming soon.','err');setTimeout(()=>$('fEmail').focus(),30)}
+function close(){modal.classList.add('hide')}
+document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.auth)));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.tab)));
+$('amX').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+function loadLib(cb){
+ if(window.supabase)return cb();
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=cb;
+ s.onerror=()=>show('Could not load the login service. Check your connection.','err');document.head.appendChild(s)}
+function ready(cb){if(sb)return cb();loadLib(()=>{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);sb.auth.onAuthStateChange((_e,session)=>{setTimeout(()=>render(session),0)});cb()})}
+
+$('authForm').addEventListener('submit',e=>{
+ e.preventDefault();clearMsg();
+ if(!configured)return show('Accounts are not switched on yet. Coming soon.','err');
+ const email=$('fEmail').value.trim(),pass=$('fPass').value,name=$('fName').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(email))return show('Enter a valid email.','err');
+ if(pass.length<8)return show('Password must be at least 8 characters.','err');
+ if(mode==='register'&&!name)return show('Enter your name.','err');
+ const go=$('amGo');go.disabled=true;
+ ready(async()=>{
+  try{
+   if(mode==='register'){
+    const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});
+    if(error)throw error;
+    if(data.session){close()}else show('Account created. Check your email to confirm it, then log in.','ok');
+   }else{
+    const {error}=await sb.auth.signInWithPassword({email,password:pass});
+    if(error)throw error;close();
+   }
+  }catch(err){show(err.message||'Something went wrong.','err')}
+  go.disabled=false});
+});
+$('logoutBtn').addEventListener('click',()=>ready(async()=>{await sb.auth.signOut()}));
+
+async function render(session){
+ const out=!session;
+ $('authOut').classList.toggle('hide',!out);$('authIn').classList.toggle('hide',out);
+ $('navAcc').classList.toggle('hide',out);$('account').classList.toggle('hide',out);
+ if(out){$('adminBox').classList.add('hide');return}
+ const {data:me,error}=await sb.from('profiles').select('full_name,email,role').eq('id',session.user.id).single();
+ const p=me||{full_name:'',email:session.user.email,role:'student'};
+ $('hello').textContent='Welcome, '+(p.full_name||p.email)+'.';
+ $('meEmail').textContent=p.email||session.user.email;
+ const r=$('meRole');r.textContent=p.role;r.className='role'+(p.role==='admin'?' admin':'');
+ const isAdmin=!error&&p.role==='admin';
+ $('adminBox').classList.toggle('hide',!isAdmin);
+ if(isAdmin)loadUsers()}
+async function loadUsers(){
+ const err=$('uErr');err.classList.add('hide');
+ const {data,error}=await sb.from('profiles').select('full_name,email,role,created_at').order('created_at',{ascending:false});
+ if(error){err.textContent='Could not load users: '+error.message;err.classList.remove('hide');return}
+ $('uCount').textContent=data.length+' total';
+ const tb=$('uBody');tb.textContent='';
+ data.forEach(u=>{const tr=document.createElement('tr');
+  [u.full_name||'-',u.email||'-',u.role,new Date(u.created_at).toLocaleDateString('en-GB')].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
+if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
