@@ -176,6 +176,16 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .role{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid var(--tag-line);color:var(--tag-text);background:var(--tag-bg)}
 .role.admin{color:var(--tagon-text);border-color:var(--tagon-line);background:var(--tagon-bg)}
 .tw table{min-width:780px}
+@media(max-width:600px){
+ .tw{border:0;background:none;border-radius:0;overflow-x:visible}
+ .tw table{min-width:0}
+ .tw thead{display:none}
+ .tw tr,.tw td{display:block}
+ .tw tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+ .tw td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);word-break:break-word;text-align:right}
+ .tw td::before{content:attr(data-label);flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;text-align:left}
+ .tw tr td:last-child{border-bottom:0}
+}
 .privnote{margin:14px 0 0;font-size:.78rem;color:var(--mute);text-align:center;line-height:1.5}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
@@ -405,7 +415,7 @@ async function loadUsers(){
  $('uCount').textContent=data.length+' total';
  const tb=$('uBody');tb.textContent='';
  data.forEach(u=>{const tr=document.createElement('tr');
-  [u.full_name||'-',u.email||'-',u.role,new Date(u.created_at).toLocaleDateString('en-GB'),u.location||'-',u.device||'-',u.ip||'-'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
+  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',u.role],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 
