@@ -8,7 +8,7 @@
 <meta property="og:title" content="MOLOTOF X | Learn Programming">
 <meta property="og:image" content="logo.jpg">
 <link rel="icon" href="favicon.png">
-<script>(function(){var t=null;try{t=localStorage.getItem('mx-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('mx-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var l=null;try{l=localStorage.getItem('mx-lang')}catch(e){}if(l!=='ar')l='en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -268,36 +268,156 @@ tr:last-child td{border-bottom:0}
  .hero-grid{grid-template-columns:1.05fr 1fr;gap:48px}
  .mgrid{grid-template-columns:1fr 1fr}
 }
+/* ---- RTL ---- */
+html[dir=rtl] body{text-align:right}
+html[dir=rtl] .authbtns{margin-left:0;margin-right:auto}
+html[dir=rtl] .ccard,html[dir=rtl] .lrow,html[dir=rtl] th,html[dir=rtl] td{text-align:right}
+html[dir=rtl] .fact{border-left:none;border-right:3px solid var(--acc)}
+html[dir=rtl] .fact span:last-child{text-align:left}
+html[dir=rtl] .code,html[dir=rtl] .code *{direction:ltr;text-align:left}
+html[dir=rtl] .code .bar span{margin-left:auto;margin-right:auto}
+html[dir=rtl] h2::before{left:auto;right:0}
+html[dir=rtl] h2[dir=ltr]::before{left:auto;right:0}
+html[dir=rtl] [data-mk]{text-align:right}
+html[dir=rtl] .x{float:left}
+html[dir=rtl] .hero h1,html[dir=rtl] .hero .lead,html[dir=rtl] .eyebrow{text-align:right}
+html[dir=rtl] .btns,html[dir=rtl] .chips{justify-content:flex-start}
+#uCount{white-space:nowrap;display:inline-block}
+html[dir=rtl] [data-i],html[dir=rtl] .go2,html[dir=rtl] .eyebrow{letter-spacing:0!important;text-transform:none;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
+@media(max-width:600px){html[dir=rtl] .tw td{text-align:left}html[dir=rtl] .tw td::before{text-align:right}}
+.logo,.v,.price,.mlogo{direction:ltr;unicode-bidi:isolate}
+.rid,.fn,.proofnum{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .k,html[dir=rtl] .mt{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .rolesel{direction:rtl}
 </style>
 </head>
 <body>
+<script>
+/* ---- i18n ---- */
+window.MXL={
+en:{
+'nav.courses':'Courses','nav.teacher':'Teacher','nav.skills':'Skills','nav.contact':'Contact','nav.account':'Account',
+'nav.dark':'Dark mode','nav.login':'Log in','nav.register':'Register','nav.logout':'Log out','nav.menu':'Menu','nav.toggle':'Toggle dark mode','nav.lang':'العربية',
+'hero.eyebrow':'// learn programming','hero.browse':'Browse courses','hero.teacherb':'Meet your teacher',
+'skills.langs':'Languages','skills.cs':'Computer Science','skills.tools':'Tools',
+'contact.whatsapp':'Chat on WhatsApp',
+'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in','facts.learning':'Currently learning',
+'footer.made':'Made by',
+'auth.welcome':'Welcome back.','auth.join':'Join to access the courses.','auth.fullname':'Full name','auth.email':'Email','auth.password':'Password',
+'auth.privacy':'Registering stores your device and approximate location (city/country) with your account.','auth.close':'Close',
+'auth.soon':'Accounts are not switched on yet. Coming soon.',
+'auth.err.load':'Could not load the login service. Check your connection.','auth.err.email':'Enter a valid email.','auth.err.pass':'Password must be at least 8 characters.','auth.err.name':'Enter your name.','auth.ok.created':'Account created. Check your email to confirm it, then log in.','auth.err.generic':'Something went wrong.',
+'account.welcome':'Welcome.','account.email':'Email','account.role':'Role',
+'courses.login':'Log in or register to open the lessons.','courses.none':'No courses available for your account yet.','courses.soon':'Courses are coming soon.','courses.err':'Could not load courses.',
+'lessons.err':'Could not load lessons.','lessons.none':'No lessons yet.','lessons.badvideo':'This video link is invalid.','lessons.preparing':'Preparing your link...','lessons.errfile':'Could not open this file.','lessons.openpdf':'Open PDF','lessons.expires':'This link expires in 5 minutes.',
+'admin.users':'Registered users','admin.users.sub':'Admin only. Every account that has registered.','admin.total':'total','admin.err':'Could not load users: ',
+'col.name':'Name','col.email':'Email','col.role':'Role','col.joined':'Joined','col.sub':'Subscription','col.loc':'Location','col.dev':'Device','col.ip':'IP',
+'roles.title':'Roles','roles.sub':'What each role can access. Changes apply immediately and are enforced in the database.','roles.new':'New role','roles.name':'Role name','roles.ph':'e.g. VIP',
+'roles.c1':'Can view courses','roles.c2':'Can view lessons','roles.c3':'Can open paid courses','roles.add':'Add role','roles.full':'full access',
+'roles.err.name':'Enter a role name.','roles.err.charset':'Use letters and numbers for the name.','roles.err.exists':'That role already exists.','roles.err.change':'Could not change role: ','roles.saved':'Saved.','roles.rolefor':'Role for ','roles.thisuser':'this user',
+'pay.title':'Subscriptions & payments','pay.sub':'Plans, the payment details students see, and proofs waiting for review.','pay.details':'Payment details students see',
+'pay.vod':'Vodafone Cash number','pay.ins':'InstaPay handle','pay.insl':'InstaPay payment link (from the app: request money, then share link)','pay.note':'Instruction line (optional)',
+'pay.save':'Save','pay.saved':'Saved.','pay.delete':'Delete',
+'pay.prices':'Course prices','pay.prices.hint':'Leave a price empty to make a course free for all registered students.','pay.free':'Free','pay.nocourses':'No courses yet.',
+'pay.pending':'Pending payments','pay.none':'No pending payments.','pay.approve':'Approve','pay.reject':'Reject','pay.reject.confirm':'Confirm reject','pay.reject.ph':'Reason for the student (optional)','pay.proof':'Payment proof','pay.courseremoved':'Course removed',
+'sub.locked':'This course is for subscribers.','sub.how':'Send the amount with Vodafone Cash or InstaPay, then upload a screenshot of the transfer. Access opens as soon as it is approved.',
+'sub.full':'Full course access','sub.btn':'Subscribe','sub.pending':'Your payment proof is waiting for review.','sub.rejected':'Last payment was rejected',
+'sub.step1':'1. Send the money with one of these:','sub.soon':'Payment details coming soon. Check back shortly.','sub.step2':'2. Upload a screenshot of the transfer:',
+'sub.choose':'Choose screenshot','sub.upload':'Upload proof','sub.back':'Back','sub.payins':'Pay with InstaPay',
+'sub.err.nofile':'Choose the screenshot first.','sub.err.type':'The proof must be an image.','sub.err.size':'Image must be 10 MB or smaller.',
+'sub.ok':'Proof received','sub.ok.sub':'Your payment is waiting for review. Access opens automatically when it is approved. Check back soon.','sub.err.up':'Upload failed. Try again.',
+'egp':'EGP','copy':'Copy','copied':'Copied','days':'days',
+'manage.title':'Manage courses','manage.sub':'Create courses, add lessons, then publish. Drafts are visible to admins only.','manage.create':'Create course','manage.pick':'Pick a course and press Lessons.','manage.none':'No courses yet.','manage.addl':'Add lesson',
+'manage.cover.type':'Cover must be JPG, PNG or WebP.','manage.cover.size':'Cover must be 2 MB or smaller.','manage.err.title':'Enter a title.','manage.err.ltitle':'Enter a lesson title.','manage.err.pdf':'Choose a PDF file.','manage.err.pdfonly':'Only PDF files are allowed.','manage.err.pdfsize':'PDF must be 50 MB or smaller.','manage.del.course':' and all its lessons? This cannot be undone.','manage.del.lesson':'Delete lesson ',
+'manage.draft':'Draft','manage.published':'Published','manage.lessons':'Lessons'
+},
+ar:{
+'nav.courses':'الكورسات','nav.teacher':'المدرّس','nav.skills':'المهارات','nav.contact':'تواصل','nav.account':'حسابي',
+'nav.dark':'الوضع الليلي','nav.login':'تسجيل الدخول','nav.register':'إنشاء حساب','nav.logout':'تسجيل الخروج','nav.menu':'القائمة','nav.toggle':'تبديل الوضع الليلي','nav.lang':'English',
+'hero.eyebrow':'// تعلّم البرمجة','hero.browse':'تصفّح الكورسات','hero.teacherb':'تعرّف على المدرّس',
+'skills.langs':'لغات البرمجة','skills.cs':'علوم الحاسب','skills.tools':'الأدوات',
+'contact.whatsapp':'تواصل واتساب',
+'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'المقر','facts.learning':'يتعلّم حاليًا',
+'footer.made':'من صنع',
+'auth.welcome':'أهلًا بعودتك.','auth.join':'سجّل للوصول إلى الكورسات.','auth.fullname':'الاسم الكامل','auth.email':'البريد الإلكتروني','auth.password':'كلمة المرور',
+'auth.privacy':'عند التسجيل نحفظ نوع جهازك وموقعك التقريبي (المدينة/الدولة) مع حسابك.','auth.close':'إغلاق',
+'auth.soon':'التسجيل غير متاح حاليًا. قريبًا.',
+'auth.err.load':'تعذّر تحميل خدمة الدخول. تحقّق من اتصالك.','auth.err.email':'أدخل بريدًا إلكترونيًا صحيحًا.','auth.err.pass':'كلمة المرور 8 أحرف على الأقل.','auth.err.name':'أدخل اسمك.','auth.ok.created':'تم إنشاء الحساب. راجع بريدك للتأكيد ثم سجّل الدخول.','auth.err.generic':'حدث خطأ ما.',
+'account.welcome':'أهلًا بك.','account.email':'البريد الإلكتروني','account.role':'الصلاحية',
+'courses.login':'سجّل الدخول أو أنشئ حسابًا لفتح الدروس.','courses.none':'لا توجد كورسات متاحة لحسابك بعد.','courses.soon':'الكورسات قادمة قريبًا.','courses.err':'تعذّر تحميل الكورسات.',
+'lessons.err':'تعذّر تحميل الدروس.','lessons.none':'لا توجد دروس بعد.','lessons.badvideo':'رابط الفيديو غير صالح.','lessons.preparing':'جاري تجهيز الرابط...','lessons.errfile':'تعذّر فتح هذا الملف.','lessons.openpdf':'فتح الملف','lessons.expires':'تنتهي صلاحية هذا الرابط خلال 5 دقائق.',
+'admin.users':'المستخدمون المسجّلون','admin.users.sub':'للمشرف فقط. كل حساب تم تسجيله.','admin.total':'مستخدم','admin.err':'تعذّر تحميل المستخدمين: ',
+'col.name':'الاسم','col.email':'البريد','col.role':'الصلاحية','col.joined':'التسجيل','col.sub':'الاشتراك','col.loc':'الموقع','col.dev':'الجهاز','col.ip':'IP',
+'roles.title':'الصلاحيات','roles.sub':'ما يمكن لكل صلاحية الوصول إليه. التغييرات تسري فورًا وتُفرض في قاعدة البيانات.','roles.new':'صلاحية جديدة','roles.name':'اسم الصلاحية','roles.ph':'مثال: VIP',
+'roles.c1':'يمكنه رؤية الكورسات','roles.c2':'يمكنه فتح الدروس','roles.c3':'يمكنه فتح الكورسات المدفوعة','roles.add':'إضافة صلاحية','roles.full':'وصول كامل',
+'roles.err.name':'أدخل اسم الصلاحية.','roles.err.charset':'استخدم حروفًا وأرقامًا للاسم.','roles.err.exists':'هذه الصلاحية موجودة بالفعل.','roles.err.change':'تعذّر تغيير الصلاحية: ','roles.saved':'تم الحفظ.','roles.rolefor':'صلاحية ','roles.thisuser':'هذا المستخدم',
+'pay.title':'الاشتراكات والمدفوعات','pay.sub':'الخطط وبيانات الدفع التي يراها الطلاب وإثباتات بانتظار المراجعة.','pay.details':'بيانات الدفع التي يراها الطلاب',
+'pay.vod':'رقم فودافون كاش','pay.ins':'حساب إنستاباي','pay.insl':'رابط الدفع بإنستاباي (من التطبيق: اطلب فلوس ثم شارك الرابط)','pay.note':'سطر تعليمات (اختياري)',
+'pay.save':'حفظ','pay.saved':'تم الحفظ.','pay.delete':'حذف',
+'pay.prices':'أسعار الكورسات','pay.prices.hint':'اترك السعر فارغًا ليكون الكورس مجانيًا لكل الطلاب المسجّلين.','pay.free':'مجاني','pay.nocourses':'لا توجد كورسات بعد.',
+'pay.pending':'مدفوعات بانتظار المراجعة','pay.none':'لا توجد مدفوعات بانتظار المراجعة.','pay.approve':'قبول','pay.reject':'رفض','pay.reject.confirm':'تأكيد الرفض','pay.reject.ph':'سبب الرفض للطالب (اختياري)','pay.proof':'إثبات الدفع','pay.courseremoved':'كورس محذوف',
+'sub.locked':'هذا الكورس للمشتركين.','sub.how':'حوّل المبلغ بفودافون كاش أو إنستاباي، ثم ارفع صورة التحويل. يتفتح الوصول فور الموافقة.',
+'sub.full':'وصول كامل للكورس','sub.btn':'اشترك','sub.pending':'إثبات الدفع الخاص بك بانتظار المراجعة.','sub.rejected':'تم رفض آخر عملية دفع',
+'sub.step1':'1. حوّل المبلغ بإحدى الطرق التالية:','sub.soon':'بيانات الدفع ستتوفر قريبًا. عد لاحقًا.','sub.step2':'2. ارفع صورة التحويل:',
+'sub.choose':'اختر الصورة','sub.upload':'رفع الإثبات','sub.back':'رجوع','sub.payins':'ادفع بإنستاباي',
+'sub.err.nofile':'اختر الصورة أولًا.','sub.err.type':'الإثبات يجب أن يكون صورة.','sub.err.size':'الصورة يجب ألا تتجاوز 10 ميجابايت.',
+'sub.ok':'تم استلام الإثبات','sub.ok.sub':'مدفوعتك بانتظار المراجعة. يتفتح الوصول تلقائيًا فور الموافقة. عد قريبًا.','sub.err.up':'فشل الرفع. حاول مرة أخرى.',
+'egp':'جنيه','copy':'نسخ','copied':'تم النسخ','days':'يوم',
+'manage.title':'إدارة الكورسات','manage.sub':'أنشئ كورسات وأضف دروسًا ثم انشر. المسودات يراها المشرفون فقط.','manage.create':'إنشاء كورس','manage.pick':'اختر كورسًا ثم اضغط دروس.','manage.none':'لا توجد كورسات بعد.','manage.addl':'إضافة درس',
+'manage.cover.type':'الغلاف يجب أن يكون JPG أو PNG أو WebP.','manage.cover.size':'الغلاف يجب ألا يتجاوز 2 ميجابايت.','manage.err.title':'أدخل عنوانًا.','manage.err.ltitle':'أدخل عنوان الدرس.','manage.err.pdf':'اختر ملف PDF.','manage.err.pdfonly':'ملفات PDF فقط مسموحة.','manage.err.pdfsize':'الملف يجب ألا يتجاوز 50 ميجابايت.','manage.del.course':' وكل دروسه؟ لا يمكن التراجع.','manage.del.lesson':'حذف الدرس ',
+'manage.draft':'مسودة','manage.published':'منشور','manage.lessons':'الدروس'
+}};
+window.MXMK={/* MARKETING COPY: swap values here once approved. Until then both languages keep the current English. */
+en:{'hero.sub':'Programming courses in C++ and data structures, explained simply. Video lessons, PDF notes you can keep, and new material added as I study Computer Science at Nahda University, Beni Suef.','sec.courses':'Start learning.','sec.about':'I write code and study how it works.','about.p1':"I'm Abdelrahman Mahmoud, a programmer and Computer Science student at Nahda University in Beni Suef, Egypt. Right now I'm working through Data Structures in C++, learning how lists, trees, and graphs behave in memory, and I turn what I learn into the courses on this site.",'about.p2':'Follow me on GitHub, or say hi on Instagram or Facebook.','contact.title':"Let's build something.",'contact.blurb':'Open to internships, collaborations, and programming work. Call or message any time.'},
+ar:{'hero.sub':'Programming courses in C++ and data structures, explained simply. Video lessons, PDF notes you can keep, and new material added as I study Computer Science at Nahda University, Beni Suef.','sec.courses':'Start learning.','sec.about':'I write code and study how it works.','about.p1':"I'm Abdelrahman Mahmoud, a programmer and Computer Science student at Nahda University in Beni Suef, Egypt. Right now I'm working through Data Structures in C++, learning how lists, trees, and graphs behave in memory, and I turn what I learn into the courses on this site.",'about.p2':'Follow me on GitHub, or say hi on Instagram or Facebook.','contact.title':"Let's build something.",'contact.blurb':'Open to internships, collaborations, and programming work. Call or message any time.'}};
+window.mxLang=function(){try{return localStorage.getItem('mx-lang')==='ar'?'ar':'en'}catch(e){return 'en'}};
+window.t=function(k){var l=window.mxLang();return (window.MXL[l]&&window.MXL[l][k])||window.MXL.en[k]||k};
+window.applyI18n=function(){
+ document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=window.t(e.getAttribute('data-i'))});
+ document.querySelectorAll('[data-ip]').forEach(function(e){e.placeholder=window.t(e.getAttribute('data-ip'))});
+ document.querySelectorAll('[data-ia]').forEach(function(e){e.setAttribute('aria-label',window.t(e.getAttribute('data-ia')))});
+ document.querySelectorAll('[data-mk]').forEach(function(e){var l=window.mxLang(),v=(window.MXMK[l]||window.MXMK.en)[e.getAttribute('data-mk')];if(v==null)return;e.textContent=v;e.setAttribute('dir',/[\u0600-\u06FF]/.test(v)?'rtl':'ltr')});
+ document.querySelectorAll('[data-il]').forEach(function(e){e.textContent=window.t(e.getAttribute('data-il'))});
+};
+window.setLang=function(l){
+ try{localStorage.setItem('mx-lang',l)}catch(e){}
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ window.applyI18n();
+ document.dispatchEvent(new CustomEvent('langchange'));
+};
+document.addEventListener('DOMContentLoaded',function(){window.applyI18n();document.querySelectorAll('[data-lang-toggle]').forEach(function(b){b.addEventListener('click',function(){window.setLang(window.mxLang()==='ar'?'en':'ar')})})});
+</script>
+<script>
+Object.assign(window.MXL.en,{'courses.open':'Open course \u2192','courses.openlogin':'Log in to open \u2192','auth.create':'Create account','account.hello':'Welcome, ','account.dot':'.','roles.added':'Role added.','sub.loading':'Loading...','manage.courses':'Courses','manage.unpublish':'Unpublish','manage.publish':'Publish','manage.newcourse':'New course','manage.ftitle':'Title','manage.fdesc':'Description','manage.fcover':'Cover image (optional, JPG/PNG/WebP, max 2 MB)','manage.kvideo':'Video (YouTube link)','manage.kpdf':'PDF file','manage.fyt':'YouTube link','manage.fpdf':'PDF file (max 50 MB)','manage.ftype':'Type','manage.err.yt':'Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).','manage.published':'published','manage.draft':'draft','pay.saved':'Saved'});
+Object.assign(window.MXL.ar,{'courses.open':'\u2190 افتح الكورس','courses.openlogin':'\u2190 سجّل الدخول للفتح','auth.create':'إنشاء حساب','account.hello':'أهلًا ','account.dot':'.','roles.added':'تمت إضافة الصلاحية.','sub.loading':'جاري التحميل...','manage.courses':'الكورسات','manage.unpublish':'إلغاء النشر','manage.publish':'نشر','manage.newcourse':'كورس جديد','manage.ftitle':'العنوان','manage.fdesc':'الوصف','manage.fcover':'صورة الغلاف (اختياري، JPG/PNG/WebP، حتى 2 ميجابايت)','manage.kvideo':'فيديو (رابط يوتيوب)','manage.kpdf':'ملف PDF','manage.fyt':'رابط يوتيوب','manage.fpdf':'ملف PDF (حتى 50 ميجابايت)','manage.ftype':'النوع','manage.err.yt':'الصق رابط يوتيوب صحيح (youtu.be/... أو youtube.com/watch?v=...).','manage.published':'منشور','manage.draft':'مسودة','pay.saved':'تم الحفظ'});
+</script>
 <nav><div class="wrap"><a href="#top" class="logo"><img src="favicon.png" alt=""><span>MOLOTOF <b>X</b></span></a>
-<ul><li><a href="#courses">Courses</a></li><li><a href="#about">Teacher</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account">Account</a></li><li class="trow"><button class="tbtn sheet" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Dark mode</span></button></li></ul>
-<div class="authbtns" id="authOut"><button class="nbtn" data-auth="login">Log in</button><button class="nbtn p" data-auth="register">Register</button></div>
-<div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn">Log out</button></div><button class="tbtn" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
+<ul><li><a href="#courses" data-i="nav.courses">Courses</a></li><li><a href="#about" data-i="nav.teacher">Teacher</a></li><li><a href="#skills" data-i="nav.skills">Skills</a></li><li><a href="#contact" data-i="nav.contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account" data-i="nav.account">Account</a></li><li class="trow"><button class="tbtn sheet" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="nav.dark">Dark mode</span></button></li><li class="trow"><button class="tbtn sheet" data-lang-toggle aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-il="nav.lang">العربية</span></button></li></ul>
+<div class="authbtns" id="authOut"><button class="nbtn" data-auth="login" data-i="nav.login">Log in</button><button class="nbtn p" data-auth="register" data-i="nav.register">Register</button></div>
+<div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn" data-i="nav.logout">Log out</button></div><button class="tbtn" data-lang-toggle aria-label="Language" style="font-weight:800;font-size:.8rem;width:auto;min-width:38px;padding:0 12px"><span data-il="nav.lang">العربية</span></button><button class="tbtn" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="burger" id="burger" data-ia="nav.menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
 
 <header class="hero" id="top"><div class="wrap hero-grid">
 <div>
-<span class="eyebrow">// learn programming</span>
+<span class="eyebrow" data-i="hero.eyebrow">// learn programming</span>
 <h1>MOLOTOF <em>X</em></h1>
-<p class="lead">Programming courses in C++ and data structures, explained simply. Video lessons, PDF notes you can keep, and new material added as I study Computer Science at Nahda University, Beni Suef.</p>
-<div class="btns"><a class="btn p" href="#courses">Browse courses</a><a class="btn" href="#about">Meet your teacher</a></div>
+<p class="lead" data-mk="hero.sub">Programming courses in C++ and data structures, explained simply. Video lessons, PDF notes you can keep, and new material added as I study Computer Science at Nahda University, Beni Suef.</p>
+<div class="btns"><a class="btn p" href="#courses" data-i="hero.browse">Browse courses</a><a class="btn" href="#about" data-i="hero.teacherb">Meet your teacher</a></div>
 <div class="chips"><span>C++</span><span>Data Structures</span><span>Algorithms</span><span>PDF notes</span></div>
 </div>
 <div class="visual"><img class="h-light" src="hero.svg" width="640" height="560" alt="Code editor window showing a small C++ program, with the name MOLOTOF X typeset below it"><img class="h-dark" src="hero-dark.svg" width="640" height="560" alt="" aria-hidden="true"></div>
 </div><span class="fx am" style="left:8px;bottom:3%;font-size:6.5rem;animation-duration:19s">{;}</span><span class="fx desk" style="right:1%;top:8%;font-size:4rem;animation-duration:15s;animation-delay:-7s">&lt;/&gt;</span></header>
 
 <section id="courses"><span class="fx desk" style="right:3%;top:28px;font-size:4.6rem;animation-duration:17s;animation-delay:-4s">++</span><div class="wrap">
-<span class="eyebrow">01 / courses</span><h2>Start learning.</h2>
+<span class="eyebrow">01 / courses</span><h2 data-mk="sec.courses">Start learning.</h2>
 <div id="cList" class="ccards"></div>
 <p id="cNote" style="color:var(--mute);margin-top:16px;font-size:.9rem"></p>
 </div></section>
 
 <section id="about"><span class="fx am desk" style="right:2%;bottom:6%;font-size:4.8rem;animation-duration:20s;animation-delay:-9s">==</span><div class="wrap">
-<span class="eyebrow">02 / your teacher</span><h2>I write code and study how it works.</h2>
+<span class="eyebrow">02 / your teacher</span><h2 data-mk="sec.about">I write code and study how it works.</h2>
 <div class="about rv">
-<div><p>I'm Abdelrahman Mahmoud, a programmer and Computer Science student at Nahda University in Beni Suef, Egypt. Right now I'm working through Data Structures in C++, learning how lists, trees, and graphs behave in memory, and I turn what I learn into the courses on this site.</p>
-<p>Follow me on GitHub, or say hi on Instagram or Facebook.</p>
+<div><p data-mk="about.p1">I'm Abdelrahman Mahmoud, a programmer and Computer Science student at Nahda University in Beni Suef, Egypt. Right now I'm working through Data Structures in C++, learning how lists, trees, and graphs behave in memory, and I turn what I learn into the courses on this site.</p>
+<p data-mk="about.p2">Follow me on GitHub, or say hi on Instagram or Facebook.</p>
 <div class="code"><div class="bar"><i></i><i></i><i></i><span>about.cpp</span></div>
 <pre><span class="k">struct</span> <span class="t">Developer</span> {
   <span class="t">string</span> name  = <span class="s">"MOLOTOF X"</span>;
@@ -309,74 +429,74 @@ tr:last-child td{border-bottom:0}
 };
 <span class="c">// next: build things worth sharing</span><span class="cur"></span></pre></div></div>
 <div class="facts">
-<div class="fact"><span>University</span><span>Nahda University (NUB)</span></div>
-<div class="fact"><span>Specialty</span><span>Programming / Software</span></div>
-<div class="fact"><span>Based in</span><span>Beni Suef, Egypt</span></div>
-<div class="fact"><span>Currently learning</span><span>Data Structures in C++</span></div>
+<div class="fact"><span data-i="facts.university">University</span><span>Nahda University (NUB)</span></div>
+<div class="fact"><span data-i="facts.specialty">Specialty</span><span>Programming / Software</span></div>
+<div class="fact"><span data-i="facts.based">Based in</span><span>Beni Suef, Egypt</span></div>
+<div class="fact"><span data-i="facts.learning">Currently learning</span><span>Data Structures in C++</span></div>
 </div></div></div></section>
 
 <section id="skills"><span class="fx desk" style="right:2.5%;top:24px;font-size:4rem;animation-duration:16s;animation-delay:-2s">();</span><div class="wrap">
 <span class="eyebrow">03 / what you will learn</span><h2>Topics covered here.</h2>
 <div class="skills rv">
-<div class="card"><h3>Languages</h3><div class="tags"><span class="on">C++</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span></div></div>
-<div class="card"><h3>Computer Science</h3><div class="tags"><span class="on">Data Structures</span><span>Algorithms</span><span>Problem Solving</span><span>OOP</span><span>Memory Mgmt</span></div></div>
-<div class="card"><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Linux</span></div></div>
+<div class="card"><h3 data-i="skills.langs">Languages</h3><div class="tags"><span class="on">C++</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span></div></div>
+<div class="card"><h3 data-i="skills.cs">Computer Science</h3><div class="tags"><span class="on">Data Structures</span><span>Algorithms</span><span>Problem Solving</span><span>OOP</span><span>Memory Mgmt</span></div></div>
+<div class="card"><h3 data-i="skills.tools">Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Linux</span></div></div>
 </div></div></section>
 
 <section id="account" class="hide"><div class="wrap">
-<span class="eyebrow">Account</span><h2 id="hello">Welcome.</h2>
-<div class="me"><div class="fact"><span>Email</span><span id="meEmail"></span></div><div class="fact"><span>Role</span><span id="meRole" class="role"></span></div></div>
-<div id="adminBox" class="hide"><h2 style="font-size:1.5rem;margin-bottom:8px">Registered users <span id="uCount" class="role admin"></span></h2>
-<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Admin only. Every account that has registered.</p>
-<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Subscription</th><th>Location</th><th>Device</th><th>IP</th></tr></thead><tbody id="uBody"></tbody></table></div>
+<span class="eyebrow" data-i="nav.account">Account</span><h2 id="hello" data-i="account.welcome">Welcome.</h2>
+<div class="me"><div class="fact"><span data-i="account.email">Email</span><span id="meEmail" class="v"></span></div><div class="fact"><span data-i="account.role">Role</span><span id="meRole" class="role"></span></div></div>
+<div id="adminBox" class="hide"><h2 style="font-size:1.5rem;margin-bottom:8px"><span data-i="admin.users">Registered users</span> <span id="uCount" class="role admin"></span></h2>
+<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem" data-i="admin.users.sub">Admin only. Every account that has registered.</p>
+<div class="tw"><table><thead><tr><th data-i="col.name">Name</th><th data-i="col.email">Email</th><th data-i="col.role">Role</th><th data-i="col.joined">Joined</th><th data-i="col.sub">Subscription</th><th data-i="col.loc">Location</th><th data-i="col.dev">Device</th><th data-i="col.ip">IP</th></tr></thead><tbody id="uBody"></tbody></table></div>
 <div class="msg err hide" id="uErr"></div>
-<div id="rolesBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px">Roles</h2>
-<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">What each role can access. Changes apply immediately and are enforced in the database.</p>
+<div id="rolesBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px" data-i="roles.title">Roles</h2>
+<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem" data-i="roles.sub">What each role can access. Changes apply immediately and are enforced in the database.</p>
 <div id="rList"></div>
-<div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px;font-size:1.05rem">New role</h3>
-<label for="rName" style="font-size:.82rem;color:var(--mute);font-weight:600">Role name</label>
-<input id="rName" maxlength="40" placeholder="e.g. VIP" style="width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);margin:6px 0 6px;box-sizing:border-box">
-<label class="chk"><input type="checkbox" id="rC" checked> Can view courses</label>
-<label class="chk"><input type="checkbox" id="rL" checked> Can view lessons</label>
-<label class="chk"><input type="checkbox" id="rP"> Can open paid courses</label>
-<button class="btn p" id="rAdd" style="margin-top:14px">Add role</button>
+<div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px;font-size:1.05rem" data-i="roles.new">New role</h3>
+<label for="rName" style="font-size:.82rem;color:var(--mute);font-weight:600" data-i="roles.name">Role name</label>
+<input id="rName" maxlength="40" data-ip="roles.ph" placeholder="e.g. VIP" style="width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);margin:6px 0 6px;box-sizing:border-box">
+<label class="chk"><input type="checkbox" id="rC" checked> <span data-i="roles.c1">Can view courses</span></label>
+<label class="chk"><input type="checkbox" id="rL" checked> <span data-i="roles.c2">Can view lessons</span></label>
+<label class="chk"><input type="checkbox" id="rP"> <span data-i="roles.c3">Can open paid courses</span></label>
+<button class="btn p" id="rAdd" style="margin-top:14px" data-i="roles.add">Add role</button>
 <div class="msg hide" id="rMsg" style="margin-top:12px"></div></div></div>
-<div id="payBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px">Subscriptions & payments</h2>
-<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Plans, the payment details students see, and proofs waiting for review.</p>
-<h3 class="ah">Payment details students see</h3>
+<div id="payBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px" data-i="pay.title">Subscriptions & payments</h2>
+<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem" data-i="pay.sub">Plans, the payment details students see, and proofs waiting for review.</p>
+<h3 class="ah" data-i="pay.details">Payment details students see</h3>
 <div class="card">
-<label class="albl" for="sVod">Vodafone Cash number</label><input id="sVod" class="ainp" autocomplete="off">
-<label class="albl" for="sIns">InstaPay handle</label><input id="sIns" class="ainp" autocomplete="off">
-<label class="albl" for="sInsL">InstaPay payment link (from the app: request money, then share link)</label><input id="sInsL" class="ainp" placeholder="https://ipn.eg/S/..." autocomplete="off">
-<label class="albl" for="sNote">Instruction line (optional)</label><input id="sNote" class="ainp" autocomplete="off">
-<button class="btn p" id="sSave" style="margin-top:14px">Save</button>
+<label class="albl" for="sVod" data-i="pay.vod">Vodafone Cash number</label><input id="sVod" class="ainp" autocomplete="off">
+<label class="albl" for="sIns" data-i="pay.ins">InstaPay handle</label><input id="sIns" class="ainp" autocomplete="off">
+<label class="albl" for="sInsL" data-i="pay.insl">InstaPay payment link (from the app: request money, then share link)</label><input id="sInsL" class="ainp" placeholder="https://ipn.eg/S/..." autocomplete="off">
+<label class="albl" for="sNote" data-i="pay.note">Instruction line (optional)</label><input id="sNote" class="ainp" autocomplete="off">
+<button class="btn p" id="sSave" style="margin-top:14px" data-i="pay.save">Save</button>
 <div class="msg hide" id="sMsg" style="margin-top:12px"></div></div>
-<h3 class="ah">Course prices</h3>
+<h3 class="ah" data-i="pay.prices">Course prices</h3>
 <div id="priceList"></div>
-<p class="mute2" style="margin-top:8px">Leave a price empty to make a course free for all registered students.</p>
-<h3 class="ah">Pending payments</h3>
-<div id="preqList"><p class="mute2">No pending payments.</p></div></div>
+<p class="mute2" style="margin-top:8px" data-i="pay.prices.hint">Leave a price empty to make a course free for all registered students.</p>
+<h3 class="ah" data-i="pay.pending">Pending payments</h3>
+<div id="preqList"><p class="mute2" data-i="pay.none">No pending payments.</p></div></div>
 <div id="manageBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="contact rv">
 <span class="eyebrow">04 / contact</span>
-<h2>Let's build something.</h2>
-<p>Open to internships, collaborations, and programming work. Call or message any time.</p>
-<a class="btn wa" href="https://wa.me/201013206016" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg><span>Chat on WhatsApp</span></a>
+<h2 data-mk="contact.title">Let's build something.</h2>
+<p data-mk="contact.blurb" >Open to internships, collaborations, and programming work. Call or message any time.</p>
+<a class="btn wa" href="https://wa.me/201013206016" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg><span data-i="contact.whatsapp">Chat on WhatsApp</span></a>
 <div class="links"><a class="soc" href="https://github.com/bm404275" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.7 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.3.7.9.7 1.900v2.800c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a><a class="soc" href="https://www.instagram.com/molotof_0" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg><span>Instagram</span></a><a class="soc" href="https://www.facebook.com/a.mahmoud2007" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4 1.800-4 4v2H7.500v3.500H10V22h4v-10.500h2.800L17.300 8z"/></svg><span>Facebook</span></a></div>
 </div></div></section>
 
 <div class="modal hide" id="authModal" role="dialog" aria-modal="true" aria-labelledby="amT"><div class="box">
-<button class="x" id="amX" aria-label="Close">&times;</button>
-<h3 id="amT">Log in</h3><p class="sub" id="amS">Welcome back.</p>
-<div class="tabs"><button data-tab="login" class="on">Log in</button><button data-tab="register">Register</button></div>
+<button class="x" id="amX" data-ia="auth.close" aria-label="Close">&times;</button>
+<h3 id="amT" data-i="nav.login">Log in</h3><p class="sub" id="amS" data-i="auth.welcome">Welcome back.</p>
+<div class="tabs"><button data-tab="login" class="on" data-i="nav.login">Log in</button><button data-tab="register" data-i="nav.register">Register</button></div>
 <form id="authForm" novalidate>
-<div id="nameRow" class="hide"><label for="fName">Full name</label><input id="fName" autocomplete="name" maxlength="100"></div>
-<label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required>
-<label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
-<button class="go" id="amGo" type="submit">Log in</button>
-<p class="privnote hide" id="privNote">Registering stores your device and approximate location (city/country) with your account.</p>
+<div id="nameRow" class="hide"><label for="fName" data-i="auth.fullname">Full name</label><input id="fName" autocomplete="name" maxlength="100"></div>
+<label for="fEmail" data-i="auth.email">Email</label><input id="fEmail" type="email" autocomplete="email" required>
+<label for="fPass" data-i="auth.password">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
+<button class="go" id="amGo" type="submit" data-i="nav.login">Log in</button>
+<p class="privnote hide" id="privNote" data-i="auth.privacy">Registering stores your device and approximate location (city/country) with your account.</p>
 </form><div class="msg hide" id="amMsg"></div></div></div>
 <div class="modal hide" id="courseModal" role="dialog" aria-modal="true"><div class="box wide">
 <button class="x" id="cmX" aria-label="Close">&times;</button>
@@ -384,7 +504,7 @@ tr:last-child td{border-bottom:0}
 <div id="cmPlayer" class="player hide"></div>
 <div id="cmLessons"></div>
 </div></div>
-<footer>Made by Abdelrahman Mahmoud</footer>
+<footer><span data-i="footer.made">Made by</span> <bdi>Abdelrahman Mahmoud</bdi></footer>
 <script>
 document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('bg-paused',document.hidden)});
 /* ---- Auth (Supabase) ---- */
@@ -399,11 +519,11 @@ function show(t,k){msg.className='msg '+k;msg.textContent=t}
 function clearMsg(){msg.className='msg hide';msg.textContent=''}
 function setMode(m){mode=m;const reg=m==='register';
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));
- $('nameRow').classList.toggle('hide',!reg);$('privNote').classList.toggle('hide',!reg);$('amT').textContent=reg?'Create account':'Log in';
- $('amS').textContent=reg?'Join to access the courses.':'Welcome back.';$('amGo').textContent=reg?'Register':'Log in';
+ $('nameRow').classList.toggle('hide',!reg);$('privNote').classList.toggle('hide',!reg);$('amT').textContent=window.t(reg?'auth.create':'nav.login');
+ $('amS').textContent=window.t(reg?'auth.join':'auth.welcome');$('amGo').textContent=window.t(reg?'nav.register':'nav.login');
  $('fPass').autocomplete=reg?'new-password':'current-password';clearMsg()}
 window.__openAuth=m=>open(m);
-function open(m){setMode(m);modal.classList.remove('hide');if(!configured)show('Accounts are not switched on yet. Coming soon.','err');setTimeout(()=>$('fEmail').focus(),30)}
+function open(m){setMode(m);modal.classList.remove('hide');if(!configured)show(window.t('auth.soon'),'err');setTimeout(()=>$('fEmail').focus(),30)}
 function close(){modal.classList.add('hide')}
 document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.auth)));
 const navEl=document.querySelector('nav'),burger=$('burger');
@@ -427,11 +547,11 @@ function ready(cb){if(sb)return cb();loadLib(()=>{sb=window.supabase.createClien
 
 $('authForm').addEventListener('submit',e=>{
  e.preventDefault();clearMsg();
- if(!configured)return show('Accounts are not switched on yet. Coming soon.','err');
+ if(!configured)return show(window.t('auth.soon'),'err');
  const email=$('fEmail').value.trim(),pass=$('fPass').value,name=$('fName').value.trim();
- if(!/^\S+@\S+\.\S+$/.test(email))return show('Enter a valid email.','err');
+ if(!/^\S+@\S+\.\S+$/.test(email))return show(window.t('auth.err.email'),'err');
  if(pass.length<8)return show('Password must be at least 8 characters.','err');
- if(mode==='register'&&!name)return show('Enter your name.','err');
+ if(mode==='register'&&!name)return show(window.t('auth.err.name'),'err');
  const go=$('amGo');go.disabled=true;
  ready(async()=>{
   try{
@@ -443,7 +563,7 @@ $('authForm').addEventListener('submit',e=>{
     const {error}=await sb.auth.signInWithPassword({email,password:pass});
     if(error)throw error;close();
    }
-  }catch(err){show(err.message||'Something went wrong.','err')}
+  }catch(err){show(err.message||window.t('auth.err.generic'),'err')}
   go.disabled=false});
 });
 $('logoutBtn').addEventListener('click',()=>ready(async()=>{await sb.auth.signOut()}));
@@ -456,48 +576,51 @@ async function render(session){
  if(out){$('adminBox').classList.add('hide');document.dispatchEvent(new CustomEvent('authchange',{detail:{session:null,isAdmin:false}}));return}
  const {data:me,error}=await sb.from('profiles').select('full_name,email,role,ip').eq('id',session.user.id).single();
  const p=me||{full_name:'',email:session.user.email,role:'student'};
- $('hello').textContent='Welcome, '+(p.full_name||p.email)+'.';
+ window.__helloName=(p.full_name||p.email);window.__renderHello=function(){$('hello').textContent=window.t('account.hello')+window.__helloName+window.t('account.dot')};window.__renderHello();
  $('meEmail').textContent=p.email||session.user.email;
  const r=$('meRole');r.textContent=p.role;r.className='role'+(p.role==='admin'?' admin':'');
  const isAdmin=!error&&p.role==='admin';
  $('adminBox').classList.toggle('hide',!isAdmin);
  if(isAdmin)loadUsers();if(!error&&me&&!me.ip)captureMeta(session.access_token);document.dispatchEvent(new CustomEvent('authchange',{detail:{session,isAdmin}}))}
 let roles=[];
+function h(tag,attrs){const e=document.createElement(tag);const a=attrs||{};for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
+ for(let i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(c=>{if(c==null||c===false)return;e.append(c)})}return e}
 function rmsg(t,k){const m=$('rMsg');m.className='msg '+k;m.textContent=t}
 async function loadRoles(){const {data,error}=await sb.from('roles').select('*').order('created_at');if(!error)roles=data||[]}
 async function chRole(u,sel){const err=$('uErr');const r=await sb.rpc('set_user_role',{target:u.id,new_role:sel.value});
- if(r.error){sel.value=u.role;err.textContent='Could not change role: '+r.error.message;err.classList.remove('hide')}
+ if(r.error){sel.value=u.role;err.textContent=window.t('roles.err.change')+r.error.message;err.classList.remove('hide')}
  else{u.role=sel.value;err.classList.add('hide')}}
 function renderRoles(){
  const box=$('rList');box.textContent='';
  roles.forEach(r=>{
   const fixed=r.id==='admin';
-  const mk=(key,label)=>{const cb=h('input',{type:'checkbox',checked:r[key],disabled:fixed,onchange:async e=>{const {error}=await sb.from('roles').update({[key]:e.target.checked}).eq('id',r.id);if(error){e.target.checked=!e.target.checked;rmsg(error.message,'err')}else{r[key]=e.target.checked;rmsg('Saved.','ok')}}});return h('label',{class:'chk'},cb,document.createTextNode(label))};
-  const head=fixed?h('h4',{},r.name+' \u00b7 full access'):(()=>{const inp=h('input',{class:'ainp',value:r.name,maxlength:40,style:'font-weight:700;margin-bottom:4px'});
+  const mk=(key,label)=>{const cb=h('input',{type:'checkbox',checked:r[key],disabled:fixed,onchange:async e=>{const {error}=await sb.from('roles').update({[key]:e.target.checked}).eq('id',r.id);if(error){e.target.checked=!e.target.checked;rmsg(error.message,'err')}else{r[key]=e.target.checked;rmsg(window.t('roles.saved'),'ok')}}});return h('label',{class:'chk'},cb,document.createTextNode(label))};
+  const head=fixed?h('h4',{},h('bdi',{},r.name),' \u00b7 '+window.t('roles.full')):(()=>{const inp=h('input',{class:'ainp',value:r.name,maxlength:40,style:'font-weight:700;margin-bottom:4px'});
    inp.addEventListener('change',async()=>{const v=inp.value.trim();if(!v||v===r.name){inp.value=r.name;return}
     const {error}=await sb.from('roles').update({name:v}).eq('id',r.id);
-    if(error){inp.value=r.name;rmsg(error.message,'err')}else{r.name=v;rmsg('Saved.','ok')}});
+    if(error){inp.value=r.name;rmsg(error.message,'err')}else{r.name=v;rmsg(window.t('roles.saved'),'ok')}});
    return inp})();
-  box.append(h('div',{class:'rolec'},head,h('div',{class:'rid'},r.id),mk('can_view_courses','Can view courses'),mk('can_view_lessons','Can view lessons'),mk('can_open_paid','Can open paid courses')))})}
+  box.append(h('div',{class:'rolec'},head,h('div',{class:'rid'},r.id),mk('can_view_courses',window.t('roles.c1')),mk('can_view_lessons',window.t('roles.c2')),mk('can_open_paid',window.t('roles.c3'))))})}
 $('rAdd').addEventListener('click',async()=>{
- const name=$('rName').value.trim();if(!name)return rmsg('Enter a role name.','err');
+ const name=$('rName').value.trim();if(!name)return rmsg(window.t('roles.err.name'),'err');
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
- if(!id)return rmsg('Use letters and numbers for the name.','err');
+ if(!id)return rmsg(window.t('roles.err.charset'),'err');
  const {error}=await sb.from('roles').insert({id,name,can_view_courses:$('rC').checked,can_view_lessons:$('rL').checked,can_open_paid:$('rP').checked});
- if(error)return rmsg(error.code==='23505'?'That role already exists.':error.message,'err');
- $('rName').value='';rmsg('Role added.','ok');await loadRoles();renderRoles()});
+ if(error)return rmsg(error.code==='23505'?window.t('roles.err.exists'):error.message,'err');
+ $('rName').value='';rmsg(window.t('roles.added'),'ok');await loadRoles();renderRoles()});
 async function loadUsers(){
  const err=$('uErr');err.classList.add('hide');
  const {data,error}=await sb.from('profiles').select('id,full_name,email,role,created_at,location,device,ip').order('created_at',{ascending:false});
  const {data:subs}=await sb.from('subscriptions').select('user_id,status,expires_at,courses(title)').eq('status','active');
  const nowIso=new Date().toISOString();const bySub={};(subs||[]).forEach(x=>{if(x.expires_at&&x.expires_at<nowIso)return;if(!bySub[x.user_id])bySub[x.user_id]=x.courses&&x.courses.title?x.courses.title:'Active'});
- if(error){err.textContent='Could not load users: '+error.message;err.classList.remove('hide');return}
+ if(error){err.textContent=window.t('admin.err')+error.message;err.classList.remove('hide');return}
  await loadRoles();renderRoles();
- $('uCount').textContent=data.length+' total';
+ $('uCount').textContent=data.length+' '+window.t('admin.total');
  const tb=$('uBody');tb.textContent='';
  data.forEach(u=>{const tr=document.createElement('tr');
-  const sel=h('select',{class:'rolesel','aria-label':'Role for '+(u.email||'this user'),onchange:e=>chRole(u,e.target)},roles.map(r=>h('option',{value:r.id,selected:r.id===u.role},r.name)));
-  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',sel],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Subscription',bySub[u.id]||'-'],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
+  const sel=h('select',{class:'rolesel','aria-label':window.t('roles.rolefor')+(u.email||window.t('roles.thisuser')),onchange:e=>chRole(u,e.target)},roles.map(r=>h('option',{value:r.id,selected:r.id===u.role},r.name)));
+  [['col.name',u.full_name||'-'],['col.email',u.email||'-'],['col.role',sel],['col.joined',new Date(u.created_at).toLocaleDateString('en-GB')],['col.sub',bySub[u.id]||'-'],['col.loc',u.location||'-'],['col.dev',u.device||'-'],['col.ip',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',window.t(kv[0]));td.setAttribute('data-lk',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else{td.textContent=kv[1];if(/^(col\.(email|joined|loc|dev|ip))$/.test(kv[0]))td.style.cssText='direction:ltr;unicode-bidi:isolate'}tr.appendChild(td)});tb.appendChild(tr)})}
+document.addEventListener('langchange',()=>{setMode(mode);if(window.__renderHello)window.__renderHello();document.querySelectorAll('td[data-lk]').forEach(td=>td.setAttribute('data-label',window.t(td.getAttribute('data-lk'))));if(sb&&sb.auth&&!$('adminBox').classList.contains('hide'))loadUsers()});
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 
@@ -519,14 +642,14 @@ async function loadList(){
  const {data,error}=await sb().from('courses').select('*').eq('published',true).order('position').order('created_at');
  if(my!==ver)return;
  const box=$('cList');box.textContent='';
- if(error){box.append(h('div',{class:'empty'},'Could not load courses.'));return}
- $('cNote').textContent=user?'':'Log in or register to open the lessons.';
- if(!data.length){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},user?'No courses available for your account yet.':'Courses are coming soon.'));return}
+ if(error){box.append(h('div',{class:'empty'},window.t('courses.err')));return}
+ $('cNote').textContent=user?'':window.t('courses.login');
+ if(!data.length){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},window.t(user?'courses.none':'courses.soon')));return}
  data.forEach(c=>{
   const cv=h('div',{class:'cv'},'</>');
   const u=pubCover(c.cover_path);if(u){const im=h('img',{src:u,alt:'',loading:'lazy',width:'640',height:'360'});cv.textContent='';cv.append(im)}
   box.append(h('button',{class:'card ccard',type:'button',onclick:()=>openCourse(c)},cv,
-   h('div',{class:'cb'},h('h3',{},c.title),h('p',{},c.description||''),h('span',{class:'go2'},user?'Open course \u2192':'Log in to open \u2192'))))});
+   h('div',{class:'cb'},h('h3',{},c.title),h('p',{},c.description||''),h('span',{class:'go2'},window.t(user?'courses.open':'courses.openlogin')))))});
 }
 
 /* ----- course modal ----- */
@@ -538,16 +661,16 @@ async function openCourse(c){
  if(!user){window.__openAuth('login');return}
  $('cmT').textContent=c.title;$('cmD').textContent=c.description||'';
  const pl=$('cmPlayer');pl.textContent='';pl.classList.add('hide');
- const box=$('cmLessons');box.textContent='Loading...';cm.classList.remove('hide');
+ const box=$('cmLessons');box.textContent=window.t('sub.loading');cm.classList.remove('hide');
  const {data,error}=await sb().from('lessons').select('*').eq('course_id',c.id).order('position').order('created_at');
  box.textContent='';
- if(error)return box.append(h('div',{class:'msg err'},'Could not load lessons.'));
+ if(error)return box.append(h('div',{class:'msg err'},window.t('lessons.err')));
  if(!data.length){
   if(c.price_egp&&c.price_egp>0){
    const ok=await myCourseAccess(c.id);
    if(!ok)return renderSubscribe(box,c);
   }
-  return box.append(h('div',{class:'empty'},'No lessons yet.'));
+  return box.append(h('div',{class:'empty'},window.t('lessons.none')));
  }
  data.forEach(l=>{
   const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1'},l.title));
@@ -558,14 +681,14 @@ async function play(l,pl){
  pl.textContent='';pl.classList.remove('hide');
  if(l.kind==='video'){
   const id=ytId(l.youtube_url);
-  if(!id)return pl.append(h('div',{class:'msg err'},'This video link is invalid.'));
+  if(!id)return pl.append(h('div',{class:'msg err'},window.t('lessons.badvideo')));
   pl.append(h('iframe',{src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0',title:l.title,allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin',loading:'lazy'}));
  }else{
-  pl.append(h('div',{class:'pdfbox'},'Preparing your link...'));
+  pl.append(h('div',{class:'pdfbox'},window.t('lessons.preparing')));
   const {data,error}=await sb().storage.from('course-files').createSignedUrl(l.file_path,300);
   pl.textContent='';
-  if(error||!data)return pl.append(h('div',{class:'msg err'},'Could not open this file.'));
-  pl.append(h('div',{class:'pdfbox'},h('p',{style:'margin-bottom:14px'},l.title),h('a',{class:'btn p',href:data.signedUrl,target:'_blank',rel:'noopener'},'Open PDF'),h('p',{style:'color:var(--mute);font-size:.8rem;margin-top:12px'},'This link expires in 5 minutes.')));
+  if(error||!data)return pl.append(h('div',{class:'msg err'},window.t('lessons.errfile')));
+  pl.append(h('div',{class:'pdfbox'},h('p',{style:'margin-bottom:14px'},l.title),h('a',{class:'btn p',href:data.signedUrl,target:'_blank',rel:'noopener'},window.t('lessons.openpdf')),h('p',{style:'color:var(--mute);font-size:.8rem;margin-top:12px'},window.t('lessons.expires'))));
  }
  pl.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -579,30 +702,30 @@ async function manage(){
  const {data:courses,error}=await sb().from('courses').select('*').order('position').order('created_at');
  if(my!==mver)return;
  box.textContent='';
- box.append(h('h2',{style:'font-size:1.5rem;margin-bottom:8px'},'Manage courses'),h('p',{style:'color:var(--mute);margin-bottom:18px;font-size:.92rem'},'Create courses, add lessons, then publish. Drafts are visible to admins only.'));
+ box.append(h('h2',{style:'font-size:1.5rem;margin-bottom:8px'},window.t('manage.title')),h('p',{style:'color:var(--mute);margin-bottom:18px;font-size:.92rem'},window.t('manage.sub')));
  if(error)return box.append(h('div',{class:'msg err'},error.message));
- const left=h('div',{class:'mcard'},h('h4',{},'Courses'));
+ const left=h('div',{class:'mcard'},h('h4',{},window.t('manage.courses')));
  courses.forEach((c,i)=>{
   left.append(h('div',{class:'mrow'+(sel===c.id?' sel':'')},
-   h('span',{class:'mt'},c.title),h('span',{class:'role'+(c.published?' admin':'')},c.published?'published':'draft'),
-   h('button',{class:'sbtn',type:'button',onclick:()=>{sel=c.id;manage()}},'Lessons'),
+   h('span',{class:'mt'},c.title),h('span',{class:'role'+(c.published?' admin':'')},window.t(c.published?'manage.published':'manage.draft')),
+   h('button',{class:'sbtn',type:'button',onclick:()=>{sel=c.id;manage()}},window.t('manage.lessons')),
    h('button',{class:'sbtn',type:'button',disabled:i===0,onclick:()=>move(courses,i,-1,'courses')},'\u2191'),
    h('button',{class:'sbtn',type:'button',disabled:i===courses.length-1,onclick:()=>move(courses,i,1,'courses')},'\u2193'),
-   h('button',{class:'sbtn',type:'button',onclick:()=>pub(c)},c.published?'Unpublish':'Publish'),
-   h('button',{class:'sbtn d',type:'button',onclick:()=>delCourse(c)},'Delete')))});
- if(!courses.length)left.append(h('div',{class:'empty'},'No courses yet.'));
- const f=h('form',{class:'frm',novalidate:true,style:'margin-top:16px'},h('h4',{},'New course'),
-  h('label',{for:'ncT'},'Title'),h('input',{id:'ncT',maxlength:'150'}),
-  h('label',{for:'ncD'},'Description'),h('textarea',{id:'ncD',maxlength:'2000'}),
-  h('label',{for:'ncC'},'Cover image (optional, JPG/PNG/WebP, max 2 MB)'),h('input',{id:'ncC',type:'file',accept:'image/jpeg,image/png,image/webp'}),
-  h('button',{class:'nbtn p',type:'submit',style:'margin-top:14px'},'Create course'));
+   h('button',{class:'sbtn',type:'button',onclick:()=>pub(c)},window.t(c.published?'manage.unpublish':'manage.publish')),
+   h('button',{class:'sbtn d',type:'button',onclick:()=>delCourse(c)},window.t('pay.delete'))))});
+ if(!courses.length)left.append(h('div',{class:'empty'},window.t('manage.none')));
+ const f=h('form',{class:'frm',novalidate:true,style:'margin-top:16px'},h('h4',{},window.t('manage.newcourse')),
+  h('label',{for:'ncT'},window.t('manage.ftitle')),h('input',{id:'ncT',maxlength:'150'}),
+  h('label',{for:'ncD'},window.t('manage.fdesc')),h('textarea',{id:'ncD',maxlength:'2000'}),
+  h('label',{for:'ncC'},window.t('manage.fcover')),h('input',{id:'ncC',type:'file',accept:'image/jpeg,image/png,image/webp'}),
+  h('button',{class:'nbtn p',type:'submit',style:'margin-top:14px'},window.t('manage.create')));
  f.addEventListener('submit',e=>{e.preventDefault();createCourse(f,courses)});
  left.append(f);
  const right=h('div',{class:'mcard'});
  const c=courses.find(x=>x.id===sel);
- if(!c)right.append(h('h4',{},'Lessons'),h('div',{class:'empty'},'Pick a course and press Lessons.'));
+ if(!c)right.append(h('h4',{},window.t('manage.lessons')),h('div',{class:'empty'},window.t('manage.pick')));
  else{
-  right.append(h('h4',{},'Lessons: '+c.title));
+  right.append(h('h4',{},window.t('manage.lessons')+': '+c.title));
   const {data:ls,error:le}=await sb().from('lessons').select('*').eq('course_id',c.id).order('position').order('created_at');
   if(my!==mver)return;
   if(le)right.append(h('div',{class:'msg err'},le.message));
@@ -610,13 +733,13 @@ async function manage(){
    ls.forEach((l,i)=>right.append(h('div',{class:'mrow'},h('span',{class:'k',style:'font-family:JetBrains Mono,monospace;font-size:.7rem'},l.kind.toUpperCase()),h('span',{class:'mt'},l.title),
     h('button',{class:'sbtn',type:'button',disabled:i===0,onclick:()=>move(ls,i,-1,'lessons')},'\u2191'),
     h('button',{class:'sbtn',type:'button',disabled:i===ls.length-1,onclick:()=>move(ls,i,1,'lessons')},'\u2193'),
-    h('button',{class:'sbtn d',type:'button',onclick:()=>delLesson(l)},'Delete'))));
-   if(!ls.length)right.append(h('div',{class:'empty'},'No lessons yet.'));
-   const kind=h('select',{id:'nlK'},h('option',{value:'video'},'Video (YouTube link)'),h('option',{value:'pdf'},'PDF file'));
-   const yt=h('div',{id:'nlYW'},h('label',{for:'nlY'},'YouTube link'),h('input',{id:'nlY',placeholder:'https://youtu.be/...'}));
-   const pf=h('div',{id:'nlPW',class:'hide'},h('label',{for:'nlP'},'PDF file (max 50 MB)'),h('input',{id:'nlP',type:'file',accept:'application/pdf'}));
+    h('button',{class:'sbtn d',type:'button',onclick:()=>delLesson(l)},window.t('pay.delete')))));
+   if(!ls.length)right.append(h('div',{class:'empty'},window.t('lessons.none')));
+   const kind=h('select',{id:'nlK'},h('option',{value:'video'},window.t('manage.kvideo')),h('option',{value:'pdf'},window.t('manage.kpdf')));
+   const yt=h('div',{id:'nlYW'},h('label',{for:'nlY'},window.t('manage.fyt')),h('input',{id:'nlY',placeholder:'https://youtu.be/...'}));
+   const pf=h('div',{id:'nlPW',class:'hide'},h('label',{for:'nlP'},window.t('manage.fpdf')),h('input',{id:'nlP',type:'file',accept:'application/pdf'}));
    kind.addEventListener('change',()=>{yt.classList.toggle('hide',kind.value!=='video');pf.classList.toggle('hide',kind.value!=='pdf')});
-   const lf=h('form',{class:'frm',novalidate:true,style:'margin-top:16px'},h('h4',{},'Add lesson'),h('label',{for:'nlT'},'Title'),h('input',{id:'nlT',maxlength:'150'}),h('label',{for:'nlK'},'Type'),kind,yt,pf,h('button',{class:'nbtn p',type:'submit',style:'margin-top:14px'},'Add lesson'));
+   const lf=h('form',{class:'frm',novalidate:true,style:'margin-top:16px'},h('h4',{},window.t('manage.addl')),h('label',{for:'nlT'},window.t('manage.ftitle')),h('input',{id:'nlT',maxlength:'150'}),h('label',{for:'nlK'},window.t('manage.ftype')),kind,yt,pf,h('button',{class:'nbtn p',type:'submit',style:'margin-top:14px'},window.t('manage.addl')));
    lf.addEventListener('submit',e=>{e.preventDefault();addLesson(c,ls,lf)});
    right.append(lf);
   }
@@ -631,35 +754,35 @@ async function move(list,i,d,table){return run(async()=>{
 async function pub(c){return run(async()=>{const {error}=await sb().from('courses').update({published:!c.published}).eq('id',c.id);if(error)throw error;await manage();loadList()})}
 async function createCourse(f,courses){return run(async()=>{
  const t=$('ncT').value.trim(),d=$('ncD').value.trim(),file=$('ncC').files[0];
- if(!t)throw new Error('Enter a title.');
+ if(!t)throw new Error(window.t('manage.err.title'));
  let cover=null;
  if(file){
-  if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error('Cover must be JPG, PNG or WebP.');
-  if(file.size>2*1024*1024)throw new Error('Cover must be 2 MB or smaller.');
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error(window.t('manage.cover.type'));
+  if(file.size>2*1024*1024)throw new Error(window.t('manage.cover.size'));
   cover=crypto.randomUUID()+'.'+(file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg');
   const up=await sb().storage.from('covers').upload(cover,file,{contentType:file.type});if(up.error)throw up.error}
  const pos=courses.reduce((m,x)=>Math.max(m,x.position+1),0);
  const {data,error}=await sb().from('courses').insert({title:t,description:d,cover_path:cover,position:pos}).select().single();
  if(error){if(cover)await sb().storage.from('covers').remove([cover]);throw error}
  sel=data.id;await manage();loadList()})}
-async function delCourse(c){if(!confirm('Delete "'+c.title+'" and all its lessons? This cannot be undone.'))return;return run(async()=>{
+async function delCourse(c){if(!confirm(window.t('pay.delete')+' "'+c.title+'"'+window.t('manage.del.course')))return;return run(async()=>{
  const {data:ls}=await sb().from('lessons').select('file_path').eq('course_id',c.id).eq('kind','pdf');
  const {error}=await sb().from('courses').delete().eq('id',c.id);if(error)throw error;
  const files=(ls||[]).map(x=>x.file_path).filter(Boolean);if(files.length)await sb().storage.from('course-files').remove(files);
  if(c.cover_path)await sb().storage.from('covers').remove([c.cover_path]);
  if(sel===c.id)sel=null;await manage();loadList()})}
 async function addLesson(c,ls,f){return run(async()=>{
- const t=$('nlT').value.trim(),kind=$('nlK').value;if(!t)throw new Error('Enter a lesson title.');
+ const t=$('nlT').value.trim(),kind=$('nlK').value;if(!t)throw new Error(window.t('manage.err.ltitle'));
  const pos=ls.reduce((m,x)=>Math.max(m,x.position+1),0);let row={course_id:c.id,title:t,kind,position:pos},path=null;
- if(kind==='video'){const u=$('nlY').value.trim();if(!ytId(u))throw new Error('Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).');row.youtube_url=u}
- else{const file=$('nlP').files[0];if(!file)throw new Error('Choose a PDF file.');
-  if(file.type!=='application/pdf')throw new Error('Only PDF files are allowed.');
-  if(file.size>50*1024*1024)throw new Error('PDF must be 50 MB or smaller.');
+ if(kind==='video'){const u=$('nlY').value.trim();if(!ytId(u))throw new Error(window.t('manage.err.yt'));row.youtube_url=u}
+ else{const file=$('nlP').files[0];if(!file)throw new Error(window.t('manage.err.pdf'));
+  if(file.type!=='application/pdf')throw new Error(window.t('manage.err.pdfonly'));
+  if(file.size>50*1024*1024)throw new Error(window.t('manage.err.pdfsize'));
   path=c.id+'/'+crypto.randomUUID()+'.pdf';const up=await sb().storage.from('course-files').upload(path,file,{contentType:'application/pdf'});if(up.error)throw up.error;row.file_path=path}
  const {error}=await sb().from('lessons').insert(row);
  if(error){if(path)await sb().storage.from('course-files').remove([path]);throw error}
  await manage()})}
-async function delLesson(l){if(!confirm('Delete lesson "'+l.title+'"?'))return;return run(async()=>{
+async function delLesson(l){if(!confirm(window.t('manage.del.lesson')+'"'+l.title+'"?'))return;return run(async()=>{
  const {error}=await sb().from('lessons').delete().eq('id',l.id);if(error)throw error;
  if(l.kind==='pdf'&&l.file_path)await sb().storage.from('course-files').remove([l.file_path]);await manage()})}
 
@@ -668,50 +791,50 @@ async function myCourseAccess(cid){
  return !!(data&&data.length)}catch(e){return false}}
 let paySettings=null;
 async function loadSettings(){const {data}=await sb().from('settings').select('*');paySettings={};(data||[]).forEach(r=>paySettings[r.key]=r.value);return paySettings}
-function copyText(t,btn){const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1600)};
+function copyText(t,btn){const done=()=>{btn.textContent=window.t('copied');setTimeout(()=>btn.textContent=window.t('copy'),1600)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);
  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
 function mrow(label,value,link,logo){
  const row=h('div',{class:'mrow2'},
-  h('div',{class:'mhead'},logo?h('img',{class:'mlogo',src:logo,alt:label+' logo'}):null,h('span',{class:'mute2'},label)),
-  h('div',{class:'mval'},h('span',{class:'v'},value),h('button',{class:'cpy',type:'button',onclick:e=>copyText(value,e.target)},'Copy')));
- if(link)return h('div',{},h('a',{class:'btn p',style:'width:100%;text-align:center;margin:4px 0 2px',href:link,target:'_blank',rel:'noopener'},'Pay with InstaPay'),row);
+  h('div',{class:'mhead'},logo?h('img',{class:'mlogo',src:logo,alt:label}):null,h('span',{class:'mute2'},label)),
+  h('div',{class:'mval'},h('span',{class:'v'},value),h('button',{class:'cpy',type:'button',onclick:e=>copyText(value,e.target)},window.t('copy'))));
  return row}
 async function renderSubscribe(box,c){
  const [S,{data:reqs}]=await Promise.all([loadSettings(),sb().from('payment_requests').select('*').eq('course_id',c.id).order('created_at',{ascending:false}).limit(3)]);
- box.append(h('div',{class:'lockt'},'This course is for subscribers.'));
- box.append(h('p',{class:'mute2',style:'margin-bottom:14px'},'Send the amount with Vodafone Cash or InstaPay, then upload a screenshot of the transfer. Access opens as soon as it is approved.'));
- box.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},c.title),h('div',{class:'mute2'},'Full course access')),h('div',{class:'price'},(c.price_egp||0)+' EGP'),h('button',{class:'btn p',type:'button',onclick:()=>payFor(box,c)},'Subscribe')));
- (reqs||[]).forEach(r=>{if(r.status==='pending')box.append(h('div',{class:'msg ok',style:'margin-top:8px'},'Your payment proof is waiting for review.'));else if(r.status==='rejected')box.append(h('div',{class:'msg err',style:'margin-top:8px'},'Last payment was rejected'+(r.reject_reason?': '+r.reject_reason:'.')))})}
+ box.append(h('div',{class:'lockt'},window.t('sub.locked')));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:14px'},window.t('sub.how')));
+ box.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},c.title),h('div',{class:'mute2'},window.t('sub.full'))),h('div',{class:'price'},(c.price_egp||0)+' '+window.t('egp')),h('button',{class:'btn p',type:'button',onclick:()=>payFor(box,c)},window.t('sub.btn'))));
+ (reqs||[]).forEach(r=>{if(r.status==='pending')box.append(h('div',{class:'msg ok',style:'margin-top:8px'},window.t('sub.pending')));else if(r.status==='rejected')box.append(h('div',{class:'msg err',style:'margin-top:8px'},window.t('sub.rejected')+(r.reject_reason?': '+r.reject_reason:'.')))})}
 function payFor(box,c){
  box.textContent='';const S=paySettings||{};
- box.append(h('div',{class:'lockt'},c.title+' - '+(c.price_egp||0)+' EGP'));
- box.append(h('p',{class:'mute2',style:'margin-bottom:6px'},'1. Send the money with one of these:'));
+ box.append(h('div',{class:'lockt'},h('bdi',{},c.title),' - ',h('bdi',{},(c.price_egp||0)+' '+window.t('egp'))));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:6px'},window.t('sub.step1')));
  const pm=h('div',{class:'paym'});let has=false;
+ if(S.instapay&&S.instapay_link)pm.append(h('a',{class:'btn p',style:'width:100%;text-align:center;margin:4px 0 8px;box-sizing:border-box',href:S.instapay_link,target:'_blank',rel:'noopener'},window.t('sub.payins')));
  if(S.vodafone_cash){has=true;pm.append(mrow('Vodafone Cash',S.vodafone_cash,null,'brand-vodafone.svg'))}
- if(S.instapay){has=true;pm.append(mrow('InstaPay',S.instapay,S.instapay_link||null,'brand-instapay.png'))}
- if(!has)pm.append(h('p',{class:'mute2'},'Payment details coming soon. Check back shortly.'));
+ if(S.instapay){has=true;pm.append(mrow('InstaPay',S.instapay,null,'brand-instapay.png'))}
+ if(!has)pm.append(h('p',{class:'mute2'},window.t('sub.soon')));
  if(S.payment_instructions)pm.append(h('p',{class:'mute2'},S.payment_instructions));
  box.append(pm);
- if(!has)return box.append(h('button',{class:'btn',type:'button',style:'width:100%',onclick:()=>{box.textContent='';renderSubscribe(box,c)}},'Back'));
- box.append(h('p',{class:'mute2',style:'margin-bottom:8px'},'2. Upload a screenshot of the transfer:'));
+ if(!has)return box.append(h('button',{class:'btn',type:'button',style:'width:100%',onclick:()=>{box.textContent='';renderSubscribe(box,c)}},window.t('sub.back')));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:8px'},window.t('sub.step2')));
  const ms=h('select',{class:'rolesel',style:'width:100%;margin-bottom:10px'});
  if(S.vodafone_cash)ms.append(h('option',{value:'Vodafone Cash'},'Vodafone Cash'));
  if(S.instapay)ms.append(h('option',{value:'InstaPay'},'InstaPay'));
  const fi=h('input',{type:'file',accept:'image/*',id:'proofFile',style:'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0'});
- const fname=h('span',{class:'mute2',style:'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},'No screenshot yet');
- fi.addEventListener('change',()=>{fname.textContent=fi.files[0]?fi.files[0].name:'No screenshot yet'});
- const fbtn=h('label',{class:'btn',for:'proofFile',tabindex:'0',role:'button',style:'flex-shrink:0;cursor:pointer'},'Choose screenshot');
+ const fname=h('span',{class:'mute2',style:'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},'');
+ fi.addEventListener('change',()=>{fname.textContent=fi.files[0]?fi.files[0].name:'';fname.style.direction='ltr';fname.style.unicodeBidi='isolate'});
+ const fbtn=h('label',{class:'btn',for:'proofFile',tabindex:'0',role:'button',style:'flex-shrink:0;cursor:pointer'},window.t('sub.choose'));
  fbtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
  const fwrap=h('div',{style:'display:flex;align-items:center;gap:10px;margin-bottom:12px'},fbtn,fname,fi);
  const msg=h('div',{class:'msg hide'});
- const up=h('button',{class:'btn p',type:'button',style:'width:100%'},'Upload proof');
+ const up=h('button',{class:'btn p',type:'button',style:'width:100%'},window.t('sub.upload'));
  up.addEventListener('click',()=>uploadProof(box,c,ms.value,fi.files[0],msg,up));
- box.append(ms,fwrap,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box,c)}},'Back'))}
+ box.append(ms,fwrap,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box,c)}},window.t('sub.back')))}
 async function uploadProof(box,c,method,file,msg,up){
- if(!file){msg.className='msg err';msg.textContent='Choose the screenshot first.';return}
- if(!file.type||!file.type.startsWith('image/')){msg.className='msg err';msg.textContent='The proof must be an image.';return}
- if(file.size>10*1024*1024){msg.className='msg err';msg.textContent='Image must be 10 MB or smaller.';return}
+ if(!file){msg.className='msg err';msg.textContent=window.t('sub.err.nofile');return}
+ if(!file.type||!file.type.startsWith('image/')){msg.className='msg err';msg.textContent=window.t('sub.err.type');return}
+ if(file.size>10*1024*1024){msg.className='msg err';msg.textContent=window.t('sub.err.size');return}
  up.disabled=true;msg.className='msg hide';
  try{
   const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
@@ -723,9 +846,9 @@ async function uploadProof(box,c,method,file,msg,up){
   const {data:ses}=await sb().auth.getSession();
   fetch(SUPABASE_URL+'/functions/v1/notify-payment',{method:'POST',headers:{authorization:'Bearer '+(ses&&ses.session?ses.session.access_token:''),'Content-Type':'application/json'},body:JSON.stringify({reqId:pr.id})}).catch(()=>{});
   box.textContent='';
-  box.append(h('div',{class:'lockt'},'Proof received'));
-  box.append(h('p',{class:'mute2'},'Your payment is waiting for review. Access opens automatically when it is approved, and it lasts until the end of the plan. Check back soon.'));
- }catch(e){msg.className='msg err';msg.textContent=(e&&e.message)||'Upload failed. Try again.'}
+  box.append(h('div',{class:'lockt'},window.t('sub.ok')));
+  box.append(h('p',{class:'mute2'},window.t('sub.ok.sub')));
+ }catch(e){msg.className='msg err';msg.textContent=(e&&e.message)||window.t('sub.err.up')}
  up.disabled=false}
 let payWired=false;
 async function loadPayAdmin(){
@@ -733,46 +856,47 @@ async function loadPayAdmin(){
   $('sSave').addEventListener('click',async()=>{
    const m=$('sMsg');m.className='msg hide';
    const pairs=[['vodafone_cash',$('sVod').value.trim()],['instapay',$('sIns').value.trim()],['instapay_link',$('sInsL').value.trim()],['payment_instructions',$('sNote').value.trim()]];
-   for(const [k,v] of pairs){const {error}=await sb.from('settings').update({value:v}).eq('key',k);if(error){m.className='msg err';m.textContent=error.message;return}}
-   m.className='msg ok';m.textContent='Saved.'});
+   for(const [k,v] of pairs){const {error}=await sb().from('settings').update({value:v}).eq('key',k);if(error){m.className='msg err';m.textContent=error.message;return}}
+   m.className='msg ok';m.textContent=window.t('pay.saved')});
 }
  loadSettings().then(()=>{$('sVod').value=paySettings.vodafone_cash||'';$('sIns').value=paySettings.instapay||'';$('sInsL').value=paySettings.instapay_link||'';$('sNote').value=paySettings.payment_instructions||''});
- const {data:clist}=await sb.from('courses').select('id,title,price_egp').order('position').order('created_at');
+ const {data:clist}=await sb().from('courses').select('id,title,price_egp').order('position').order('created_at');
  const pl=$('priceList');pl.textContent='';
  (clist||[]).forEach(c=>{
-  const inp=h('input',{class:'ainp',type:'number',min:'0',step:'1',value:(c.price_egp==null?'':c.price_egp),placeholder:'Free',style:'max-width:110px;padding:8px 12px'});
+  const inp=h('input',{class:'ainp',type:'number',min:'0',step:'1',value:(c.price_egp==null?'':c.price_egp),placeholder:window.t('pay.free'),style:'max-width:110px;padding:8px 12px'});
   const msg=h('span',{class:'mute2',style:'margin-left:4px'});
-  const save=h('button',{class:'cpy',type:'button'},'Save');
+  const save=h('button',{class:'cpy',type:'button'},window.t('pay.save'));
   save.addEventListener('click',async()=>{
    const v=inp.value.trim();const price=v===''?null:Math.max(0,parseFloat(v)||0);
-   const {error}=await sb.from('courses').update({price_egp:price}).eq('id',c.id);
-   msg.textContent=error?error.message:'Saved';setTimeout(()=>msg.textContent='',2000)});
-  pl.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},c.title),h('div',{class:'mute2'},(c.price_egp&&c.price_egp>0)?c.price_egp+' EGP':'Free'))),inp,save,msg)});
- if(!clist||!clist.length)pl.append(h('p',{class:'mute2'},'No courses yet.'));
- const {data:reqs}=await sb.from('payment_requests').select('*,profiles(full_name,email),courses(title,price_egp)').eq('status','pending').order('created_at');
+   const {error}=await sb().from('courses').update({price_egp:price}).eq('id',c.id);
+   msg.textContent=error?error.message:window.t('pay.saved');setTimeout(()=>msg.textContent='',2000)});
+  pl.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},c.title),h('div',{class:'mute2'},(c.price_egp&&c.price_egp>0)?c.price_egp+' '+window.t('egp'):window.t('pay.free')))),inp,save,msg)});
+ if(!clist||!clist.length)pl.append(h('p',{class:'mute2'},window.t('pay.nocourses')));
+ const {data:reqs}=await sb().from('payment_requests').select('*,profiles(full_name,email),courses(title,price_egp)').eq('status','pending').order('created_at');
  const rl=$('preqList');rl.textContent='';
- if(!reqs||!reqs.length){rl.append(h('p',{class:'mute2'},'No pending payments.'));return}
+ if(!reqs||!reqs.length){rl.append(h('p',{class:'mute2'},window.t('pay.none')));return}
  reqs.forEach(r=>{
   const card=h('div',{class:'rolec'});
   card.append(h('h4',{},(r.profiles&&r.profiles.full_name)||'-'),h('div',{class:'rid'},(r.profiles&&r.profiles.email)||''));
-  card.append(h('p',{class:'mute2',style:'margin-top:4px'},(r.courses&&r.courses.title?r.courses.title+' - '+r.courses.price_egp+' EGP':'Course removed')+' - '+(r.method||'-')+' - '+new Date(r.created_at).toLocaleString('en-GB')));
-  const img=h('img',{class:'proof',alt:'Payment proof'});
-  sb.storage.from('payment-proofs').createSignedUrl(r.proof_path,600).then(({data})=>{if(data)img.src=data.signedUrl});
+  card.append(h('p',{class:'mute2',style:'margin-top:4px'},h('bdi',{},r.courses&&r.courses.title?r.courses.title:window.t('pay.courseremoved')),r.courses&&r.courses.title?[' \u00b7 ',h('bdi',{},r.courses.price_egp+' '+window.t('egp'))]:null,' \u00b7 ',h('bdi',{},r.method||'-'),' \u00b7 ',h('bdi',{style:'direction:ltr'},new Date(r.created_at).toLocaleString('en-GB'))));
+  const img=h('img',{class:'proof',alt:window.t('pay.proof')});
+  sb().storage.from('payment-proofs').createSignedUrl(r.proof_path,600).then(({data})=>{if(data)img.src=data.signedUrl});
   card.append(img);
   const row=h('div',{style:'display:flex;gap:10px;margin-top:12px;flex-wrap:wrap'});
-  const ok=h('button',{class:'btn p',type:'button'},'Approve');
-  const no=h('button',{class:'btn',type:'button'},'Reject');
-  const rej=h('input',{class:'ainp',placeholder:'Reason for the student (optional)',style:'margin-top:10px;display:none'});
+  const ok=h('button',{class:'btn p',type:'button'},window.t('pay.approve'));
+  const no=h('button',{class:'btn',type:'button'},window.t('pay.reject'));
+  const rej=h('input',{class:'ainp',placeholder:window.t('pay.reject.ph'),style:'margin-top:10px;display:none'});
   ok.addEventListener('click',async()=>{ok.disabled=true;no.disabled=true;
-   const {error}=await sb.rpc('decide_payment',{req:r.id,approve:true});
+   const {error}=await sb().rpc('decide_payment',{req:r.id,approve:true});
    if(error){card.append(h('div',{class:'msg err',style:'margin-top:10px'},error.message));ok.disabled=false;no.disabled=false}else loadPayAdmin()});
   no.addEventListener('click',async()=>{
-   if(rej.style.display==='none'){rej.style.display='block';no.textContent='Confirm reject';return}
+   if(rej.style.display==='none'){rej.style.display='block';no.textContent=window.t('pay.reject.confirm');return}
    ok.disabled=true;no.disabled=true;
-   const {error}=await sb.rpc('decide_payment',{req:r.id,approve:false,reason:rej.value.trim()||null});
+   const {error}=await sb().rpc('decide_payment',{req:r.id,approve:false,reason:rej.value.trim()||null});
    if(error){card.append(h('div',{class:'msg err',style:'margin-top:10px'},error.message));ok.disabled=false;no.disabled=false}else loadPayAdmin()});
   row.append(ok,no);card.append(row,rej);
   rl.append(card)})}
+document.addEventListener('langchange',()=>{loadList();manage();if(isAdmin)loadPayAdmin()});
 document.addEventListener('authchange',e=>{user=e.detail.session&&e.detail.session.user;isAdmin=!!e.detail.isAdmin;if(!isAdmin)sel=null;loadList();manage();if(isAdmin)loadPayAdmin()});
 })();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
