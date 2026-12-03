@@ -389,11 +389,11 @@ window.setLang=function(l){
 document.addEventListener('DOMContentLoaded',function(){window.applyI18n();document.querySelectorAll('[data-lang-toggle]').forEach(function(b){b.addEventListener('click',function(){window.setLang(window.mxLang()==='ar'?'en':'ar')})})});
 </script>
 <script>
-Object.assign(window.MXL.en,{'topics.head':'Topics covered here.','eb.courses':'01 / courses','eb.teacher':'02 / your teacher','eb.learn':'03 / what you will learn','eb.contact':'04 / contact','courses.open':'Open course \u2192','courses.openlogin':'Log in to open \u2192','auth.create':'Create account','account.hello':'Welcome, ','account.dot':'.','roles.added':'Role added.','sub.loading':'Loading...','manage.courses':'Courses','manage.unpublish':'Unpublish','manage.publish':'Publish','manage.newcourse':'New course','manage.ftitle':'Title','manage.fdesc':'Description','manage.fcover':'Cover image (optional, JPG/PNG/WebP, max 2 MB)','manage.kvideo':'Video (YouTube link)','manage.kpdf':'PDF file','manage.fyt':'YouTube link','manage.fpdf':'PDF file (max 50 MB)','manage.ftype':'Type','manage.err.yt':'Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).','manage.published':'published','manage.draft':'draft','pay.saved':'Saved'});
-Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيها الكورسات.','eb.courses':'01 / الكورسات','eb.teacher':'02 / مدرّسك','eb.learn':'03 / ما ستتعلّمه','eb.contact':'04 / تواصل','courses.open':'\u2190 افتح الكورس','courses.openlogin':'← سجّل الدخول لفتح الدروس','auth.create':'إنشاء حساب','account.hello':'أهلًا ','account.dot':'.','roles.added':'تمت إضافة الصلاحية.','sub.loading':'جاري التحميل...','manage.courses':'الكورسات','manage.unpublish':'إلغاء النشر','manage.publish':'نشر','manage.newcourse':'كورس جديد','manage.ftitle':'العنوان','manage.fdesc':'الوصف','manage.fcover':'صورة الغلاف (اختياري، JPG/PNG/WebP، حتى 2 ميجابايت)','manage.kvideo':'فيديو (رابط يوتيوب)','manage.kpdf':'ملف PDF','manage.fyt':'رابط يوتيوب','manage.fpdf':'ملف PDF (حتى 50 ميجابايت)','manage.ftype':'النوع','manage.err.yt':'الصق رابط يوتيوب صحيح (youtu.be/... أو youtube.com/watch?v=...).','manage.published':'منشور','manage.draft':'مسودة','pay.saved':'تم الحفظ'});
+Object.assign(window.MXL.en,{'topics.head':'Topics covered here.','eb.courses':'01 / courses','eb.teacher':'03 / your teacher','eb.learn':'02 / what you will learn','eb.contact':'04 / contact','courses.open':'Open course \u2192','courses.openlogin':'Log in to open \u2192','auth.create':'Create account','account.hello':'Welcome, ','account.dot':'.','roles.added':'Role added.','sub.loading':'Loading...','manage.courses':'Courses','manage.unpublish':'Unpublish','manage.publish':'Publish','manage.newcourse':'New course','manage.ftitle':'Title','manage.fdesc':'Description','manage.fcover':'Cover image (optional, JPG/PNG/WebP, max 2 MB)','manage.kvideo':'Video (YouTube link)','manage.kpdf':'PDF file','manage.fyt':'YouTube link','manage.fpdf':'PDF file (max 50 MB)','manage.ftype':'Type','manage.err.yt':'Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).','manage.published':'published','manage.draft':'draft','pay.saved':'Saved'});
+Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيها الكورسات.','eb.courses':'01 / الكورسات','eb.teacher':'03 / مدرّسك','eb.learn':'02 / ما ستتعلّمه','eb.contact':'04 / تواصل','courses.open':'\u2190 افتح الكورس','courses.openlogin':'← سجّل الدخول لفتح الدروس','auth.create':'إنشاء حساب','account.hello':'أهلًا ','account.dot':'.','roles.added':'تمت إضافة الصلاحية.','sub.loading':'جاري التحميل...','manage.courses':'الكورسات','manage.unpublish':'إلغاء النشر','manage.publish':'نشر','manage.newcourse':'كورس جديد','manage.ftitle':'العنوان','manage.fdesc':'الوصف','manage.fcover':'صورة الغلاف (اختياري، JPG/PNG/WebP، حتى 2 ميجابايت)','manage.kvideo':'فيديو (رابط يوتيوب)','manage.kpdf':'ملف PDF','manage.fyt':'رابط يوتيوب','manage.fpdf':'ملف PDF (حتى 50 ميجابايت)','manage.ftype':'النوع','manage.err.yt':'الصق رابط يوتيوب صحيح (youtu.be/... أو youtube.com/watch?v=...).','manage.published':'منشور','manage.draft':'مسودة','pay.saved':'تم الحفظ'});
 </script>
 <nav><div class="wrap"><a href="#top" class="logo"><img src="favicon.png" alt=""><span>MOLOTOF <b>X</b></span></a>
-<ul><li><a href="#courses" data-i="nav.courses">Courses</a></li><li><a href="#about" data-i="nav.teacher">Teacher</a></li><li><a href="#skills" data-i="nav.skills">Skills</a></li><li><a href="#contact" data-i="nav.contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account" data-i="nav.account">Account</a></li><li class="trow"><button class="tbtn sheet" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="nav.dark">Dark mode</span></button></li><li class="trow"><button class="tbtn sheet" data-lang-toggle aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-il="nav.lang">العربية</span></button></li></ul>
+<ul><li><a href="#courses" data-i="nav.courses">Courses</a></li><li><a href="#skills" data-i="nav.skills">Skills</a></li><li><a href="#about" data-i="nav.teacher">Teacher</a></li><li><a href="#contact" data-i="nav.contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account" data-i="nav.account">Account</a></li><li class="trow"><button class="tbtn sheet" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="nav.dark">Dark mode</span></button></li><li class="trow"><button class="tbtn sheet" data-lang-toggle aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-il="nav.lang">العربية</span></button></li></ul>
 <div class="authbtns" id="authOut"><button class="nbtn" data-auth="login" data-i="nav.login">Log in</button><button class="nbtn p" data-auth="register" data-i="nav.register">Register</button></div>
 <div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn" data-i="nav.logout">Log out</button></div><button class="tbtn" data-lang-toggle aria-label="Language" style="font-weight:800;font-size:.8rem;width:auto;min-width:38px;padding:0 12px"><span data-il="nav.lang">العربية</span></button><button class="tbtn" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="burger" id="burger" data-ia="nav.menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
 
@@ -414,30 +414,9 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <p id="cNote" style="color:var(--mute);margin-top:16px;font-size:.9rem"></p>
 </div></section>
 
-<section id="about"><span class="fx am desk" style="right:2%;bottom:6%;font-size:4.8rem;animation-duration:20s;animation-delay:-9s">==</span><div class="wrap">
-<span class="eyebrow" data-i="eb.teacher">02 / your teacher</span><h2 data-mk="sec.about">I write code and study how it works.</h2>
-<div class="about rv">
-<div><p data-mk="about.p1">Certified by Cisco and Huawei Academy, with distinction.</p>
-<p data-mk="about.p2">Follow me on GitHub, or say hi on Instagram or Facebook.</p>
-<div class="code"><div class="bar"><i></i><i></i><i></i><span>about.cpp</span></div>
-<pre><span class="k">struct</span> <span class="t">Developer</span> {
-  <span class="t">string</span> name  = <span class="s">"MOLOTOF X"</span>;
-  <span class="t">string</span> role  = <span class="s">"Programmer"</span>;
-  <span class="t">string</span> study = <span class="s">"Computer Science"</span>;
-  <span class="t">string</span> lang  = <span class="s">"C++"</span>;
-  <span class="t">string</span> now   = <span class="s">"Data Structures"</span>;
-  <span class="k">bool</span>   curious = <span class="k">true</span>;
-};
-<span class="c">// next: build things worth sharing</span><span class="cur"></span></pre></div></div>
-<div class="facts">
-<div class="fact"><span data-i="facts.university">University</span><span>Nahda University (NUB)</span></div>
-<div class="fact"><span data-i="facts.specialty">Specialty</span><span>Programming / Software</span></div>
-<div class="fact"><span data-i="facts.based">Based in</span><span>Beni Suef, Egypt</span></div>
-<div class="fact"><span data-i="facts.learning">Currently learning</span><span>Data Structures in C++</span></div>
-</div></div></div></section>
 
 <section id="skills"><span class="fx desk" style="right:2.5%;top:24px;font-size:4rem;animation-duration:16s;animation-delay:-2s">();</span><div class="wrap">
-<span class="eyebrow" data-i="eb.learn">03 / what you will learn</span><h2 data-i="topics.head">Topics covered here.</h2>
+<span class="eyebrow" data-i="eb.learn">02 / what you will learn</span><h2 data-i="topics.head">Topics covered here.</h2>
 <div class="skills rv">
 <div class="card"><h3 data-i="skills.langs">Languages</h3><div class="tags"><span class="on">C++</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span></div></div>
 <div class="card"><h3 data-i="skills.cs">Computer Science</h3><div class="tags"><span class="on">Data Structures</span><span>Algorithms</span><span>Problem Solving</span><span>OOP</span><span>Memory Mgmt</span></div></div>
@@ -479,6 +458,28 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <div id="preqList"><p class="mute2" data-i="pay.none">No pending payments.</p></div></div>
 <div id="manageBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
+
+<section id="about"><span class="fx am desk" style="right:2%;bottom:6%;font-size:4.8rem;animation-duration:20s;animation-delay:-9s">==</span><div class="wrap">
+<span class="eyebrow" data-i="eb.teacher">03 / your teacher</span><h2 data-mk="sec.about">I write code and study how it works.</h2>
+<div class="about rv">
+<div><p data-mk="about.p1">Certified by Cisco and Huawei Academy, with distinction.</p>
+<p data-mk="about.p2">Follow me on GitHub, or say hi on Instagram or Facebook.</p>
+<div class="code"><div class="bar"><i></i><i></i><i></i><span>about.cpp</span></div>
+<pre><span class="k">struct</span> <span class="t">Developer</span> {
+  <span class="t">string</span> name  = <span class="s">"MOLOTOF X"</span>;
+  <span class="t">string</span> role  = <span class="s">"Programmer"</span>;
+  <span class="t">string</span> study = <span class="s">"Computer Science"</span>;
+  <span class="t">string</span> lang  = <span class="s">"C++"</span>;
+  <span class="t">string</span> now   = <span class="s">"Data Structures"</span>;
+  <span class="k">bool</span>   curious = <span class="k">true</span>;
+};
+<span class="c">// next: build things worth sharing</span><span class="cur"></span></pre></div></div>
+<div class="facts">
+<div class="fact"><span data-i="facts.university">University</span><span>Nahda University (NUB)</span></div>
+<div class="fact"><span data-i="facts.specialty">Specialty</span><span>Programming / Software</span></div>
+<div class="fact"><span data-i="facts.based">Based in</span><span>Beni Suef, Egypt</span></div>
+<div class="fact"><span data-i="facts.learning">Currently learning</span><span>Data Structures in C++</span></div>
+</div></div></div></section>
 
 <section id="contact"><div class="wrap"><div class="contact rv">
 <span class="eyebrow" data-i="eb.contact">04 / contact</span>
