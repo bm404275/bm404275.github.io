@@ -175,6 +175,8 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .me{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:28px}
 .role{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid var(--tag-line);color:var(--tag-text);background:var(--tag-bg)}
 .role.admin{color:var(--tagon-text);border-color:var(--tagon-line);background:var(--tagon-bg)}
+.tw table{min-width:780px}
+.privnote{margin:14px 0 0;font-size:.78rem;color:var(--mute);text-align:center;line-height:1.5}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -288,7 +290,7 @@ tr:last-child td{border-bottom:0}
 <div class="me"><div class="fact"><span>Email</span><span id="meEmail"></span></div><div class="fact"><span>Role</span><span id="meRole" class="role"></span></div></div>
 <div id="adminBox" class="hide"><h2 style="font-size:1.5rem;margin-bottom:8px">Registered users <span id="uCount" class="role admin"></span></h2>
 <p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Admin only. Every account that has registered.</p>
-<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody id="uBody"></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Location</th><th>Device</th><th>IP</th></tr></thead><tbody id="uBody"></tbody></table></div>
 <div class="msg err hide" id="uErr"></div>
 <div id="manageBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
@@ -310,6 +312,7 @@ tr:last-child td{border-bottom:0}
 <label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required>
 <label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
 <button class="go" id="amGo" type="submit">Log in</button>
+<p class="privnote hide" id="privNote">Registering stores your device and approximate location (city/country) with your account.</p>
 </form><div class="msg hide" id="amMsg"></div></div></div>
 <div class="modal hide" id="courseModal" role="dialog" aria-modal="true"><div class="box wide">
 <button class="x" id="cmX" aria-label="Close">&times;</button>
@@ -332,7 +335,7 @@ function show(t,k){msg.className='msg '+k;msg.textContent=t}
 function clearMsg(){msg.className='msg hide';msg.textContent=''}
 function setMode(m){mode=m;const reg=m==='register';
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));
- $('nameRow').classList.toggle('hide',!reg);$('amT').textContent=reg?'Create account':'Log in';
+ $('nameRow').classList.toggle('hide',!reg);$('privNote').classList.toggle('hide',!reg);$('amT').textContent=reg?'Create account':'Log in';
  $('amS').textContent=reg?'Join to access the courses.':'Welcome back.';$('amGo').textContent=reg?'Register':'Log in';
  $('fPass').autocomplete=reg?'new-password':'current-password';clearMsg()}
 window.__openAuth=m=>open(m);
@@ -371,7 +374,7 @@ $('authForm').addEventListener('submit',e=>{
    if(mode==='register'){
     const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});
     if(error)throw error;
-    if(data.session){close()}else show('Account created. Check your email to confirm it, then log in.','ok');
+    if(data.session){captureMeta(data.session.access_token);close()}else show('Account created. Check your email to confirm it, then log in.','ok');
    }else{
     const {error}=await sb.auth.signInWithPassword({email,password:pass});
     if(error)throw error;close();
@@ -380,28 +383,29 @@ $('authForm').addEventListener('submit',e=>{
   go.disabled=false});
 });
 $('logoutBtn').addEventListener('click',()=>ready(async()=>{await sb.auth.signOut()}));
+function captureMeta(token){try{fetch(SUPABASE_URL+'/functions/v1/signup-meta',{method:'POST',headers:{authorization:'Bearer '+token}}).catch(()=>{})}catch(e){}}
 
 async function render(session){
  const out=!session;
  $('authOut').classList.toggle('hide',!out);$('authIn').classList.toggle('hide',out);
  $('navAcc').classList.toggle('hide',out);$('account').classList.toggle('hide',out);
  if(out){$('adminBox').classList.add('hide');document.dispatchEvent(new CustomEvent('authchange',{detail:{session:null,isAdmin:false}}));return}
- const {data:me,error}=await sb.from('profiles').select('full_name,email,role').eq('id',session.user.id).single();
+ const {data:me,error}=await sb.from('profiles').select('full_name,email,role,ip').eq('id',session.user.id).single();
  const p=me||{full_name:'',email:session.user.email,role:'student'};
  $('hello').textContent='Welcome, '+(p.full_name||p.email)+'.';
  $('meEmail').textContent=p.email||session.user.email;
  const r=$('meRole');r.textContent=p.role;r.className='role'+(p.role==='admin'?' admin':'');
  const isAdmin=!error&&p.role==='admin';
  $('adminBox').classList.toggle('hide',!isAdmin);
- if(isAdmin)loadUsers();document.dispatchEvent(new CustomEvent('authchange',{detail:{session,isAdmin}}))}
+ if(isAdmin)loadUsers();if(!error&&me&&!me.ip)captureMeta(session.access_token);document.dispatchEvent(new CustomEvent('authchange',{detail:{session,isAdmin}}))}
 async function loadUsers(){
  const err=$('uErr');err.classList.add('hide');
- const {data,error}=await sb.from('profiles').select('full_name,email,role,created_at').order('created_at',{ascending:false});
+ const {data,error}=await sb.from('profiles').select('full_name,email,role,created_at,location,device,ip').order('created_at',{ascending:false});
  if(error){err.textContent='Could not load users: '+error.message;err.classList.remove('hide');return}
  $('uCount').textContent=data.length+' total';
  const tb=$('uBody');tb.textContent='';
  data.forEach(u=>{const tr=document.createElement('tr');
-  [u.full_name||'-',u.email||'-',u.role,new Date(u.created_at).toLocaleDateString('en-GB')].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
+  [u.full_name||'-',u.email||'-',u.role,new Date(u.created_at).toLocaleDateString('en-GB'),u.location||'-',u.device||'-',u.ip||'-'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 
