@@ -95,7 +95,7 @@ tr:last-child td{border-bottom:0}
 .player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
 .pdfbox{padding:24px;border:1px solid var(--line);border-radius:14px;text-align:center}
 .mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.03)}
-.mrow .t{flex:1;min-width:140px}
+.mrow .mt{flex:1;min-width:140px}
 .mrow.sel{border-color:var(--acc)}
 .sbtn{font:inherit;font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer}
 .sbtn:hover{border-color:var(--acc);color:var(--acc)}
@@ -163,7 +163,7 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.visual img,.visual:before{animation:none}.rv{transition:none}}
 @media(max-width:860px){.hero-grid,.about{grid-template-columns:1fr}.visual{order:-1}.visual img{max-width:420px}nav ul{gap:16px;font-size:.78rem}section{padding:64px 0}.hero{padding-top:32px}}
-@media(max-width:480px){.logo span{display:none}}
+@media(max-width:480px){.logo span{display:none}nav ul li:nth-child(-n+2){display:none}nav ul{gap:12px}.nbtn{padding:7px 12px;font-size:.74rem}nav .wrap{gap:8px}}
 </style>
 </head>
 <body>
@@ -379,7 +379,7 @@ async function loadList(){
   const cv=h('div',{class:'cv'},'</>');
   const u=pubCover(c.cover_path);if(u){const im=h('img',{src:u,alt:'',loading:'lazy',width:'640',height:'360'});cv.textContent='';cv.append(im)}
   box.append(h('button',{class:'card ccard',type:'button',onclick:()=>openCourse(c)},cv,
-   h('div',{class:'cb'},h('h3',{},c.title),h('p',{},c.description||''),h('span',{class:'go2'},user?'Open course \u2192':'\ud83d\udd12 Log in to open'))))});
+   h('div',{class:'cb'},h('h3',{},c.title),h('p',{},c.description||''),h('span',{class:'go2'},user?'Open course \u2192':'Log in to open \u2192'))))});
 }
 
 /* ----- course modal ----- */
@@ -431,7 +431,7 @@ async function manage(){
  const left=h('div',{class:'mcard'},h('h4',{},'Courses'));
  courses.forEach((c,i)=>{
   left.append(h('div',{class:'mrow'+(sel===c.id?' sel':'')},
-   h('span',{class:'t'},c.title),h('span',{class:'role'+(c.published?' admin':'')},c.published?'published':'draft'),
+   h('span',{class:'mt'},c.title),h('span',{class:'role'+(c.published?' admin':'')},c.published?'published':'draft'),
    h('button',{class:'sbtn',type:'button',onclick:()=>{sel=c.id;manage()}},'Lessons'),
    h('button',{class:'sbtn',type:'button',disabled:i===0,onclick:()=>move(courses,i,-1,'courses')},'\u2191'),
    h('button',{class:'sbtn',type:'button',disabled:i===courses.length-1,onclick:()=>move(courses,i,1,'courses')},'\u2193'),
@@ -454,7 +454,7 @@ async function manage(){
   if(my!==mver)return;
   if(le)right.append(h('div',{class:'msg err'},le.message));
   else{
-   ls.forEach((l,i)=>right.append(h('div',{class:'mrow'},h('span',{class:'k',style:'font-family:JetBrains Mono,monospace;font-size:.7rem'},l.kind.toUpperCase()),h('span',{class:'t'},l.title),
+   ls.forEach((l,i)=>right.append(h('div',{class:'mrow'},h('span',{class:'k',style:'font-family:JetBrains Mono,monospace;font-size:.7rem'},l.kind.toUpperCase()),h('span',{class:'mt'},l.title),
     h('button',{class:'sbtn',type:'button',disabled:i===0,onclick:()=>move(ls,i,-1,'lessons')},'\u2191'),
     h('button',{class:'sbtn',type:'button',disabled:i===ls.length-1,onclick:()=>move(ls,i,1,'lessons')},'\u2193'),
     h('button',{class:'sbtn d',type:'button',onclick:()=>delLesson(l)},'Delete'))));
