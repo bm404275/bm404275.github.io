@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f7fb;--surface:#ffffff;--panel:#ffffff;--line:#e2e8f2;--line2:#c4cfdf;--text:#0f1c2e;--mute:#5b6b7f;--acc:#1d4ed8;--acc2:#f59e0b;--amber-d:#b45309;--navy:#0d1526;--r:16px;--nav-bg:rgba(255,255,255,.88);--band:#edf2fa;--input-bg:#f8fafd;--tint:#eff4ff;--tag-bg:#eff4ff;--tag-line:#c7d6f5;--tag-text:#1e40af;--tagon-bg:#fdf3e3;--tagon-line:#f3d29b;--tagon-text:#b45309;--dots:rgba(29,78,216,.07);--err-bg:#fdeaea;--err-tx:#b3261e;--ok-bg:#e7f7ef;--ok-tx:#146c43}
-html[data-theme="dark"]{--bg:#0b1220;--surface:#131c2e;--panel:#131c2e;--line:#243449;--line2:#31445f;--text:#e8eef8;--mute:#93a3ba;--acc:#4f8cff;--amber-d:#fbbf24;--nav-bg:rgba(11,18,32,.88);--band:#0d1524;--input-bg:#0e1728;--tint:#1a2a45;--tag-bg:#16233a;--tag-line:#2b3f5f;--tag-text:#8fb8ff;--tagon-bg:#2b2413;--tagon-line:#6b5316;--tagon-text:#fbbf24;--dots:rgba(96,165,250,.1);--err-bg:#3a1518;--err-tx:#ff9a9a;--ok-bg:#12291d;--ok-tx:#8ef0c8}
+:root{--bg:#f5f7fb;--surface:#ffffff;--panel:#ffffff;--line:#e2e8f2;--line2:#c4cfdf;--text:#0f1c2e;--mute:#5b6b7f;--acc:#1d4ed8;--acc2:#f59e0b;--amber-d:#b45309;--navy:#0d1526;--r:16px;--nav-bg:rgba(255,255,255,.88);--band:#edf2fa;--input-bg:#f8fafd;--tint:#eff4ff;--tag-bg:#eff4ff;--tag-line:#c7d6f5;--tag-text:#1e40af;--tagon-bg:#fdf3e3;--tagon-line:#f3d29b;--tagon-text:#b45309;--dots:rgba(29,78,216,.07);--glowA:rgba(29,78,216,.08);--glowB:rgba(245,158,11,.07);--err-bg:#fdeaea;--err-tx:#b3261e;--ok-bg:#e7f7ef;--ok-tx:#146c43}
+html[data-theme="dark"]{--bg:#0b1220;--surface:#131c2e;--panel:#131c2e;--line:#243449;--line2:#31445f;--text:#e8eef8;--mute:#93a3ba;--acc:#4f8cff;--amber-d:#fbbf24;--nav-bg:rgba(11,18,32,.88);--band:#0d1524;--input-bg:#0e1728;--tint:#1a2a45;--tag-bg:#16233a;--tag-line:#2b3f5f;--tag-text:#8fb8ff;--tagon-bg:#2b2413;--tagon-line:#6b5316;--tagon-text:#fbbf24;--dots:rgba(96,165,250,.1);--glowA:rgba(79,140,255,.14);--glowB:rgba(245,158,11,.09);--err-bg:#3a1518;--err-tx:#ff9a9a;--ok-bg:#12291d;--ok-tx:#8ef0c8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
@@ -53,9 +53,24 @@ nav ul li{padding:9px 0}
 nav ul li+li{border-top:1px solid var(--line)}
 nav ul a:hover{color:var(--acc)}
 
+/* ---- ambient fx ---- */
+body::before{content:"";position:fixed;inset:-52px;z-index:-1;pointer-events:none;background:radial-gradient(var(--dots) 1px,transparent 1.6px) 0 0/26px 26px;animation:drift 80s linear infinite}
+@keyframes drift{to{transform:translate3d(52px,26px,0)}}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 50% at 74% 24%,var(--glowA),transparent 72%),radial-gradient(40% 40% at 10% 84%,var(--glowB),transparent 70%);animation:glowp 12s ease-in-out infinite alternate}
+@keyframes glowp{from{opacity:.55}to{opacity:1}}
+.hero .wrap,section .wrap{position:relative;z-index:1}
+h2{position:relative;z-index:0}
+h2::before{content:"";position:absolute;left:-46px;top:-34px;width:280px;height:130px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--glowB),transparent 72%);animation:glowp 15s ease-in-out infinite alternate-reverse}
+section{position:relative}
+.fx{position:absolute;z-index:0;pointer-events:none;user-select:none;font-family:'JetBrains Mono',monospace;font-weight:700;line-height:1;color:var(--acc);opacity:.09;animation:floaty 16s ease-in-out infinite alternate}
+.fx.am{color:var(--acc2)}
+html[data-theme="dark"] .fx{opacity:.16}
+@keyframes floaty{from{transform:translate3d(0,-10px,0) rotate(-4deg)}to{transform:translate3d(0,12px,0) rotate(5deg)}}
+html.bg-paused body::before,html.bg-paused .hero::before,html.bg-paused h2::before,html.bg-paused .fx{animation-play-state:paused}
+@media(max-width:860px){.fx{font-size:3.1rem!important}.fx.desk{display:none}}
+
 /* ---- hero ---- */
-.hero{padding:52px 0 60px;background:
-radial-gradient(var(--dots) 1px,transparent 1px) 0 0/26px 26px}
+.hero{padding:52px 0 60px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
 .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--amber-d);font-size:.82rem;margin-bottom:14px;display:block;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
 h1{font-size:clamp(2.7rem,10vw,4.8rem);line-height:1.02;letter-spacing:-.02em;font-weight:800;text-transform:uppercase;color:var(--text)}
@@ -182,7 +197,7 @@ tr:last-child td{border-bottom:0}
 
 /* ---- reveal ---- */
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{transition:none}.visual img{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}.visual img{animation:none}.fx,.hero::before,h2::before,body::before{animation:none}}
 
 /* ---- tablet / desktop ---- */
 @media(max-width:480px){
@@ -230,15 +245,15 @@ tr:last-child td{border-bottom:0}
 <div class="chips"><span>C++</span><span>Data Structures</span><span>Algorithms</span><span>PDF notes</span></div>
 </div>
 <div class="visual"><img class="h-light" src="hero.svg" width="640" height="560" alt="Code editor window showing a small C++ program, with the name MOLOTOF X typeset below it"><img class="h-dark" src="hero-dark.svg" width="640" height="560" alt="" aria-hidden="true"></div>
-</div></header>
+</div><span class="fx am" style="left:8px;bottom:3%;font-size:6.5rem;animation-duration:19s">{;}</span><span class="fx desk" style="right:1%;top:8%;font-size:4rem;animation-duration:15s;animation-delay:-7s">&lt;/&gt;</span></header>
 
-<section id="courses"><div class="wrap">
+<section id="courses"><span class="fx desk" style="right:3%;top:28px;font-size:4.6rem;animation-duration:17s;animation-delay:-4s">++</span><div class="wrap">
 <span class="eyebrow">01 / courses</span><h2>Start learning.</h2>
 <div id="cList" class="ccards"></div>
 <p id="cNote" style="color:var(--mute);margin-top:16px;font-size:.9rem"></p>
 </div></section>
 
-<section id="about"><div class="wrap">
+<section id="about"><span class="fx am desk" style="right:2%;bottom:6%;font-size:4.8rem;animation-duration:20s;animation-delay:-9s">==</span><div class="wrap">
 <span class="eyebrow">02 / your teacher</span><h2>I write code and study how it works.</h2>
 <div class="about rv">
 <div><p>I'm Abdelrahman Mahmoud, a programmer and Computer Science student at Nahda University in Beni Suef, Egypt. Right now I'm working through Data Structures in C++, learning how lists, trees, and graphs behave in memory, and I turn what I learn into the courses on this site.</p>
@@ -260,7 +275,7 @@ tr:last-child td{border-bottom:0}
 <div class="fact"><span>Currently learning</span><span>Data Structures in C++</span></div>
 </div></div></div></section>
 
-<section id="skills"><div class="wrap">
+<section id="skills"><span class="fx desk" style="right:2.5%;top:24px;font-size:4rem;animation-duration:16s;animation-delay:-2s">();</span><div class="wrap">
 <span class="eyebrow">03 / what you will learn</span><h2>Topics covered here.</h2>
 <div class="skills rv">
 <div class="card"><h3>Languages</h3><div class="tags"><span class="on">C++</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span></div></div>
@@ -304,6 +319,7 @@ tr:last-child td{border-bottom:0}
 </div></div>
 <footer>Made by Abdelrahman Mahmoud</footer>
 <script>
+document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('bg-paused',document.hidden)});
 /* ---- Auth (Supabase) ---- */
 const SUPABASE_URL='https://oebglionvdksryrgivtv.supabase.co';
 const SUPABASE_KEY='sb_publishable_MIfhUmME9NgT57Vcg-fwzQ__k_rQ1am';
