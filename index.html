@@ -766,7 +766,7 @@ async function openCourse(c){
   return box.append(h('div',{class:'empty'},window.t('lessons.none')));
  }
  data.forEach(l=>{
-  const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1'},l.title));
+  const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1',dir:'auto'},l.title));
   row.addEventListener('click',()=>{box.querySelectorAll('.lrow').forEach(x=>x.classList.remove('on'));row.classList.add('on');play(l,pl)});
   box.append(row)});
 }
@@ -781,7 +781,7 @@ async function play(l,pl){
   const {data,error}=await sb().storage.from('course-files').createSignedUrl(l.file_path,300);
   pl.textContent='';
   if(error||!data)return pl.append(h('div',{class:'msg err'},window.t('lessons.errfile')));
-  pl.append(h('div',{class:'pdfbox'},h('p',{style:'margin-bottom:14px'},l.title),h('a',{class:'btn p',href:data.signedUrl,target:'_blank',rel:'noopener'},window.t('lessons.openpdf')),h('p',{style:'color:var(--mute);font-size:.8rem;margin-top:12px'},window.t('lessons.expires'))));
+  pl.append(h('div',{class:'pdfbox'},h('p',{style:'margin-bottom:14px',dir:'auto'},l.title),h('a',{class:'btn p',href:data.signedUrl,target:'_blank',rel:'noopener'},window.t('lessons.openpdf')),h('p',{style:'color:var(--mute);font-size:.8rem;margin-top:12px'},window.t('lessons.expires'))));
  }
  pl.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
