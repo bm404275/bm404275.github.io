@@ -284,6 +284,14 @@ html[dir=rtl] .hero h1,html[dir=rtl] .hero .lead,html[dir=rtl] .eyebrow{text-ali
 html[dir=rtl] .btns,html[dir=rtl] .chips{justify-content:flex-start}
 .chips span,.tags span,.cc,.fl{direction:ltr;unicode-bidi:isolate}
 .appdl{display:inline-flex;align-items:center;gap:8px}
+#app{padding:24px 0 8px}
+.appcard{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-left:3px solid var(--acc)}
+.appcard img{width:64px;height:64px;border-radius:16px;flex:none}
+.appcard .at{flex:1;min-width:200px}
+.appcard h3{margin:0 0 4px;font-size:1.2rem}
+.appcard p{margin:0;color:var(--mute)}
+html[dir=rtl] .appcard{border-left:1px solid var(--line);border-right:3px solid var(--acc)}
+@media(max-width:600px){.appcard{padding:22px}.appcard .btn{width:100%;text-align:center;justify-content:center}}
 #fEmail,#fPass{direction:ltr;text-align:left}
 html[dir=rtl] h2:not([data-mk]),html[dir=rtl] .fact span:last-child,html[dir=rtl] .card h3{unicode-bidi:plaintext}
 #uCount{white-space:nowrap;display:inline-block}
@@ -305,7 +313,7 @@ en:{
 'hero.eyebrow':'// learn programming','hero.browse':'Browse courses','hero.teacherb':'Meet your teacher',
 'skills.langs':'Languages','skills.cs':'Computer Science','skills.tools':'Tools',
 'contact.whatsapp':'Chat on WhatsApp',
-'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in','hero.app':'Download the app','auth.e.rate':'Too many attempts right now. Please try again in a little while.','auth.e.email':'That email address does not look valid. Check it and try again.','auth.e.weak':'That password is too weak. Use at least 8 characters.','auth.e.exists':'An account with this email already exists. Try logging in instead.','auth.e.net':'Connection problem. Check your internet and try again.','auth.e.creds':'Wrong email or password.','auth.e.unconf':'Please confirm your email first. Check your inbox.',
+'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in','hero.app':'Download the app','app.title':'Get the app','app.line':'Install the MOLOTOF X app on your Android phone.','auth.e.rate':'Too many attempts right now. Please try again in a little while.','auth.e.email':'That email address does not look valid. Check it and try again.','auth.e.weak':'That password is too weak. Use at least 8 characters.','auth.e.exists':'An account with this email already exists. Try logging in instead.','auth.e.net':'Connection problem. Check your internet and try again.','auth.e.creds':'Wrong email or password.','auth.e.unconf':'Please confirm your email first. Check your inbox.',
 'footer.made':'Made by',
 'auth.welcome':'Welcome back.','auth.join':'Join to access the courses.','auth.fullname':'Full name','auth.email':'Email','auth.password':'Password',
 'auth.privacy':'Registering stores your device and approximate location (city/country) with your account.','auth.close':'Close',
@@ -341,7 +349,7 @@ ar:{
 'hero.eyebrow':'// تعلّم البرمجة','hero.browse':'تصفّح الكورسات','hero.teacherb':'تعرّف على المدرّس',
 'skills.langs':'لغات البرمجة','skills.cs':'علوم الحاسب','skills.tools':'الأدوات',
 'contact.whatsapp':'كلّمني على واتساب',
-'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'مقيم في','hero.app':'تحميل التطبيق','auth.e.rate':'محاولات كتير في وقت قصير. جرّب تاني بعد شوية.','auth.e.email':'البريد الإلكتروني غير صحيح. راجعه وجرّب تاني.','auth.e.weak':'كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.','auth.e.exists':'فيه حساب بنفس البريد ده. جرّب تسجّل دخول.','auth.e.net':'مشكلة في الاتصال. تأكد من الإنترنت وجرّب تاني.','auth.e.creds':'البريد أو كلمة المرور غلط.','auth.e.unconf':'أكّد بريدك الإلكتروني الأول. شوف صندوق الوارد.',
+'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'مقيم في','hero.app':'تحميل التطبيق','app.title':'ثبّت التطبيق','app.line':'ثبّت تطبيق MOLOTOF X على موبايل أندرويد.','auth.e.rate':'محاولات كتير في وقت قصير. جرّب تاني بعد شوية.','auth.e.email':'البريد الإلكتروني غير صحيح. راجعه وجرّب تاني.','auth.e.weak':'كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.','auth.e.exists':'فيه حساب بنفس البريد ده. جرّب تسجّل دخول.','auth.e.net':'مشكلة في الاتصال. تأكد من الإنترنت وجرّب تاني.','auth.e.creds':'البريد أو كلمة المرور غلط.','auth.e.unconf':'أكّد بريدك الإلكتروني الأول. شوف صندوق الوارد.',
 'footer.made':'صنعه',
 'auth.welcome':'أهلًا بعودتك.','auth.join':'سجّل للوصول إلى الكورسات.','auth.fullname':'الاسم الكامل','auth.email':'البريد الإلكتروني','auth.password':'كلمة المرور',
 'auth.privacy':'عند التسجيل نحفظ نوع جهازك وموقعك التقريبي (المدينة/الدولة) مع حسابك.','auth.close':'إغلاق',
@@ -425,6 +433,8 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <div class="card"><h3 data-i="skills.cs">Computer Science</h3><div class="tags"><span class="on">Data Structures</span><span>Algorithms</span><span>Problem Solving</span><span>OOP</span><span>Memory Mgmt</span></div></div>
 <div class="card"><h3 data-i="skills.tools">Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Linux</span></div></div>
 </div></div></section>
+
+<section id="app"><div class="wrap"><div class="card appcard rv"><img src="favicon.png" alt="MOLOTOF X" width="64" height="64"><div class="at"><h3 data-i="app.title">Get the app</h3><p data-i="app.line">Install the MOLOTOF X app on your Android phone.</p></div><a class="btn p appdl" href="/molotofx.apk" download="molotofx.apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span data-i="hero.app">Download the app</span></a></div></div></section>
 
 <section id="account" class="hide"><div class="wrap">
 <span class="eyebrow" data-i="nav.account">Account</span><h2 id="hello" data-i="account.welcome">Welcome.</h2>
