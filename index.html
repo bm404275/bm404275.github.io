@@ -78,10 +78,14 @@ html.bg-paused body::before,html.bg-paused .hero::before,html.bg-paused h2::befo
  .mute2{color:var(--mute);font-size:.85rem}
  .paym{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
  .mrow{display:flex;align-items:center;gap:10px;padding:7px 0}
+ .mhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+ .mval{display:flex;align-items:center;gap:10px}
+ .mval .v{flex:1;min-width:0;word-break:break-all}
  .mrow .v{font-family:'JetBrains Mono',monospace;font-size:.92rem;word-break:break-all}
  .cpy{flex-shrink:0;font:inherit;font-size:.78rem;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .3s,color .3s}
  .cpy:hover{border-color:var(--acc);color:var(--acc)}
  .lockt{font-weight:800;font-size:1.15rem;margin-bottom:8px}
+ .mlogo{height:30px;width:auto;max-width:76px;background:#fff;padding:3px 7px;border-radius:8px;object-fit:contain;flex-shrink:0}
  .proof{display:block;width:100%;max-width:220px;border-radius:12px;border:1px solid var(--line);margin-top:10px}
 /* ---- hero ---- */
 .hero{padding:52px 0 60px;position:relative}
@@ -332,6 +336,7 @@ tr:last-child td{border-bottom:0}
 <input id="rName" maxlength="40" placeholder="e.g. VIP" style="width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);margin:6px 0 6px;box-sizing:border-box">
 <label class="chk"><input type="checkbox" id="rC" checked> Can view courses</label>
 <label class="chk"><input type="checkbox" id="rL" checked> Can view lessons</label>
+<label class="chk"><input type="checkbox" id="rP"> Can open paid courses</label>
 <button class="btn p" id="rAdd" style="margin-top:14px">Add role</button>
 <div class="msg hide" id="rMsg" style="margin-top:12px"></div></div></div>
 <div id="payBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px">Subscriptions & payments</h2>
@@ -344,14 +349,9 @@ tr:last-child td{border-bottom:0}
 <label class="albl" for="sNote">Instruction line (optional)</label><input id="sNote" class="ainp" autocomplete="off">
 <button class="btn p" id="sSave" style="margin-top:14px">Save</button>
 <div class="msg hide" id="sMsg" style="margin-top:12px"></div></div>
-<h3 class="ah">Plans</h3>
-<div id="planList"></div>
-<div class="card" style="margin-top:12px">
-<label class="albl" for="pName">Plan name</label><input id="pName" class="ainp" placeholder="e.g. Monthly" autocomplete="off">
-<label class="albl" for="pPrice">Price (EGP)</label><input id="pPrice" class="ainp" type="number" min="0" step="1" placeholder="150" autocomplete="off">
-<label class="albl" for="pDays">Duration (days)</label><input id="pDays" class="ainp" type="number" min="1" step="1" placeholder="30" autocomplete="off">
-<button class="btn p" id="pAdd" style="margin-top:14px">Add plan</button>
-<div class="msg hide" id="pMsg" style="margin-top:12px"></div></div>
+<h3 class="ah">Course prices</h3>
+<div id="priceList"></div>
+<p class="mute2" style="margin-top:8px">Leave a price empty to make a course free for all registered students.</p>
 <h3 class="ah">Pending payments</h3>
 <div id="preqList"><p class="mute2">No pending payments.</p></div></div>
 <div id="manageBox" class="hide" style="margin-top:44px"></div></div>
@@ -471,26 +471,31 @@ function renderRoles(){
  roles.forEach(r=>{
   const fixed=r.id==='admin';
   const mk=(key,label)=>{const cb=h('input',{type:'checkbox',checked:r[key],disabled:fixed,onchange:async e=>{const {error}=await sb.from('roles').update({[key]:e.target.checked}).eq('id',r.id);if(error){e.target.checked=!e.target.checked;rmsg(error.message,'err')}else{r[key]=e.target.checked;rmsg('Saved.','ok')}}});return h('label',{class:'chk'},cb,document.createTextNode(label))};
-  box.append(h('div',{class:'rolec'},h('h4',{},r.name+(fixed?' \u00b7 full access':'')),h('div',{class:'rid'},r.id),mk('can_view_courses','Can view courses'),mk('can_view_lessons','Can view lessons')))})}
+  const head=fixed?h('h4',{},r.name+' \u00b7 full access'):(()=>{const inp=h('input',{class:'ainp',value:r.name,maxlength:40,style:'font-weight:700;margin-bottom:4px'});
+   inp.addEventListener('change',async()=>{const v=inp.value.trim();if(!v||v===r.name){inp.value=r.name;return}
+    const {error}=await sb.from('roles').update({name:v}).eq('id',r.id);
+    if(error){inp.value=r.name;rmsg(error.message,'err')}else{r.name=v;rmsg('Saved.','ok')}});
+   return inp})();
+  box.append(h('div',{class:'rolec'},head,h('div',{class:'rid'},r.id),mk('can_view_courses','Can view courses'),mk('can_view_lessons','Can view lessons'),mk('can_open_paid','Can open paid courses')))})}
 $('rAdd').addEventListener('click',async()=>{
  const name=$('rName').value.trim();if(!name)return rmsg('Enter a role name.','err');
  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
  if(!id)return rmsg('Use letters and numbers for the name.','err');
- const {error}=await sb.from('roles').insert({id,name,can_view_courses:$('rC').checked,can_view_lessons:$('rL').checked});
+ const {error}=await sb.from('roles').insert({id,name,can_view_courses:$('rC').checked,can_view_lessons:$('rL').checked,can_open_paid:$('rP').checked});
  if(error)return rmsg(error.code==='23505'?'That role already exists.':error.message,'err');
  $('rName').value='';rmsg('Role added.','ok');await loadRoles();renderRoles()});
 async function loadUsers(){
  const err=$('uErr');err.classList.add('hide');
  const {data,error}=await sb.from('profiles').select('id,full_name,email,role,created_at,location,device,ip').order('created_at',{ascending:false});
- const {data:subs}=await sb.from('subscriptions').select('user_id,expires_at').eq('status','active').gt('expires_at',new Date().toISOString());
- const bySub={};(subs||[]).forEach(x=>{if(!bySub[x.user_id]||bySub[x.user_id]<x.expires_at)bySub[x.user_id]=x.expires_at});
+ const {data:subs}=await sb.from('subscriptions').select('user_id,status,expires_at,courses(title)').eq('status','active');
+ const nowIso=new Date().toISOString();const bySub={};(subs||[]).forEach(x=>{if(x.expires_at&&x.expires_at<nowIso)return;if(!bySub[x.user_id])bySub[x.user_id]=x.courses&&x.courses.title?x.courses.title:'Active'});
  if(error){err.textContent='Could not load users: '+error.message;err.classList.remove('hide');return}
  await loadRoles();renderRoles();
  $('uCount').textContent=data.length+' total';
  const tb=$('uBody');tb.textContent='';
  data.forEach(u=>{const tr=document.createElement('tr');
   const sel=h('select',{class:'rolesel','aria-label':'Role for '+(u.email||'this user'),onchange:e=>chRole(u,e.target)},roles.map(r=>h('option',{value:r.id,selected:r.id===u.role},r.name)));
-  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',sel],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Subscription',bySub[u.id]?'until '+new Date(bySub[u.id]).toLocaleDateString('en-GB'):'-'],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
+  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',sel],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Subscription',bySub[u.id]||'-'],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 
@@ -536,9 +541,11 @@ async function openCourse(c){
  box.textContent='';
  if(error)return box.append(h('div',{class:'msg err'},'Could not load lessons.'));
  if(!data.length){
-  const sub=await myActiveSub();
-  if(sub)return box.append(h('div',{class:'empty'},'No lessons yet.'));
-  return renderSubscribe(box);
+  if(c.price_egp&&c.price_egp>0){
+   const ok=await myCourseAccess(c.id);
+   if(!ok)return renderSubscribe(box,c);
+  }
+  return box.append(h('div',{class:'empty'},'No lessons yet.'));
  }
  data.forEach(l=>{
   const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1'},l.title));
@@ -654,36 +661,37 @@ async function delLesson(l){if(!confirm('Delete lesson "'+l.title+'"?'))return;r
  const {error}=await sb().from('lessons').delete().eq('id',l.id);if(error)throw error;
  if(l.kind==='pdf'&&l.file_path)await sb().storage.from('course-files').remove([l.file_path]);await manage()})}
 
-async function myActiveSub(){
- try{const {data}=await sb().from('subscriptions').select('id').eq('status','active').gt('expires_at',new Date().toISOString()).limit(1);
+async function myCourseAccess(cid){
+ try{const {data}=await sb().from('subscriptions').select('id').eq('course_id',cid).eq('status','active').or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).limit(1);
  return !!(data&&data.length)}catch(e){return false}}
 let paySettings=null;
 async function loadSettings(){const {data}=await sb().from('settings').select('*');paySettings={};(data||[]).forEach(r=>paySettings[r.key]=r.value);return paySettings}
 function copyText(t,btn){const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1600)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);
  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
-function mrow(label,value,link){
- const row=h('div',{class:'mrow'},h('div',{style:'flex:1;min-width:0'},h('div',{class:'mute2'},label),h('div',{class:'v'},value)),h('button',{class:'cpy',type:'button',onclick:e=>copyText(value,e.target)},'Copy'));
+function mrow(label,value,link,logo){
+ const row=h('div',{style:'padding:8px 0'},
+  h('div',{class:'mhead'},logo?h('img',{class:'mlogo',src:logo,alt:label+' logo'}):null,h('span',{class:'mute2'},label)),
+  h('div',{class:'mval'},h('span',{class:'v'},value),h('button',{class:'cpy',type:'button',onclick:e=>copyText(value,e.target)},'Copy')));
  if(link)return h('div',{},h('a',{class:'btn p',style:'width:100%;text-align:center;margin:4px 0 2px',href:link,target:'_blank',rel:'noopener'},'Pay with InstaPay'),row);
  return row}
-async function renderSubscribe(box){
- const [{data:plans},S,{data:reqs}]=await Promise.all([sb().from('plans').select('*').eq('active',true).order('price_egp'),loadSettings(),sb().from('payment_requests').select('*,plans(name)').order('created_at',{ascending:false}).limit(3)]);
+async function renderSubscribe(box,c){
+ const [S,{data:reqs}]=await Promise.all([loadSettings(),sb().from('payment_requests').select('*').eq('course_id',c.id).order('created_at',{ascending:false}).limit(3)]);
  box.append(h('div',{class:'lockt'},'This course is for subscribers.'));
- box.append(h('p',{class:'mute2',style:'margin-bottom:14px'},'Pick a plan, send the amount with Vodafone Cash or InstaPay, then upload a screenshot of the transfer. Access opens as soon as it is approved.'));
- (plans||[]).forEach(p=>box.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},p.name),h('div',{class:'mute2'},p.duration_days+' days access')),h('div',{class:'price'},(p.price_egp||0)+' EGP'),h('button',{class:'btn p',type:'button',onclick:()=>payFor(box,p)},'Subscribe'))));
- if(!plans||!plans.length)box.append(h('p',{class:'mute2'},'Plans are coming soon.'));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:14px'},'Send the amount with Vodafone Cash or InstaPay, then upload a screenshot of the transfer. Access opens as soon as it is approved.'));
+ box.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},c.title),h('div',{class:'mute2'},'Full course access')),h('div',{class:'price'},(c.price_egp||0)+' EGP'),h('button',{class:'btn p',type:'button',onclick:()=>payFor(box,c)},'Subscribe')));
  (reqs||[]).forEach(r=>{if(r.status==='pending')box.append(h('div',{class:'msg ok',style:'margin-top:8px'},'Your payment proof is waiting for review.'));else if(r.status==='rejected')box.append(h('div',{class:'msg err',style:'margin-top:8px'},'Last payment was rejected'+(r.reject_reason?': '+r.reject_reason:'.')))})}
-function payFor(box,p){
+function payFor(box,c){
  box.textContent='';const S=paySettings||{};
- box.append(h('div',{class:'lockt'},p.name+' - '+(p.price_egp||0)+' EGP'));
+ box.append(h('div',{class:'lockt'},c.title+' - '+(c.price_egp||0)+' EGP'));
  box.append(h('p',{class:'mute2',style:'margin-bottom:6px'},'1. Send the money with one of these:'));
  const pm=h('div',{class:'paym'});let has=false;
- if(S.vodafone_cash){has=true;pm.append(mrow('Vodafone Cash',S.vodafone_cash))}
- if(S.instapay){has=true;pm.append(mrow('InstaPay',S.instapay,S.instapay_link||null))}
+ if(S.vodafone_cash){has=true;pm.append(mrow('Vodafone Cash',S.vodafone_cash,null,'brand-vodafone.svg'))}
+ if(S.instapay){has=true;pm.append(mrow('InstaPay',S.instapay,S.instapay_link||null,'brand-instapay.png'))}
  if(!has)pm.append(h('p',{class:'mute2'},'Payment details coming soon. Check back shortly.'));
  if(S.payment_instructions)pm.append(h('p',{class:'mute2'},S.payment_instructions));
  box.append(pm);
- if(!has)return box.append(h('button',{class:'btn',type:'button',style:'width:100%',onclick:()=>{box.textContent='';renderSubscribe(box)}},'Back'));
+ if(!has)return box.append(h('button',{class:'btn',type:'button',style:'width:100%',onclick:()=>{box.textContent='';renderSubscribe(box,c)}},'Back'));
  box.append(h('p',{class:'mute2',style:'margin-bottom:8px'},'2. Upload a screenshot of the transfer:'));
  const ms=h('select',{class:'rolesel',style:'width:100%;margin-bottom:10px'});
  if(S.vodafone_cash)ms.append(h('option',{value:'Vodafone Cash'},'Vodafone Cash'));
@@ -696,9 +704,9 @@ function payFor(box,p){
  const fwrap=h('div',{style:'display:flex;align-items:center;gap:10px;margin-bottom:12px'},fbtn,fname,fi);
  const msg=h('div',{class:'msg hide'});
  const up=h('button',{class:'btn p',type:'button',style:'width:100%'},'Upload proof');
- up.addEventListener('click',()=>uploadProof(box,p,ms.value,fi.files[0],msg,up));
- box.append(ms,fwrap,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box)}},'Back'))}
-async function uploadProof(box,p,method,file,msg,up){
+ up.addEventListener('click',()=>uploadProof(box,c,ms.value,fi.files[0],msg,up));
+ box.append(ms,fwrap,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box,c)}},'Back'))}
+async function uploadProof(box,c,method,file,msg,up){
  if(!file){msg.className='msg err';msg.textContent='Choose the screenshot first.';return}
  if(!file.type||!file.type.startsWith('image/')){msg.className='msg err';msg.textContent='The proof must be an image.';return}
  if(file.size>10*1024*1024){msg.className='msg err';msg.textContent='Image must be 10 MB or smaller.';return}
@@ -708,7 +716,7 @@ async function uploadProof(box,p,method,file,msg,up){
   const path=user.id+'/'+Date.now()+'.'+ext;
   const {error:ue}=await sb().storage.from('payment-proofs').upload(path,file);
   if(ue)throw ue;
-  const {data:pr,error:ie}=await sb().from('payment_requests').insert({user_id:user.id,plan_id:p.id,method,proof_path:path}).select('id').single();
+  const {data:pr,error:ie}=await sb().from('payment_requests').insert({user_id:user.id,course_id:c.id,method,proof_path:path}).select('id').single();
   if(ie)throw ie;
   const {data:ses}=await sb().auth.getSession();
   fetch(SUPABASE_URL+'/functions/v1/notify-payment',{method:'POST',headers:{authorization:'Bearer '+(ses&&ses.session?ses.session.access_token:''),'Content-Type':'application/json'},body:JSON.stringify({reqId:pr.id})}).catch(()=>{});
@@ -725,28 +733,27 @@ async function loadPayAdmin(){
    const pairs=[['vodafone_cash',$('sVod').value.trim()],['instapay',$('sIns').value.trim()],['instapay_link',$('sInsL').value.trim()],['payment_instructions',$('sNote').value.trim()]];
    for(const [k,v] of pairs){const {error}=await sb.from('settings').update({value:v}).eq('key',k);if(error){m.className='msg err';m.textContent=error.message;return}}
    m.className='msg ok';m.textContent='Saved.'});
-  $('pAdd').addEventListener('click',async()=>{
-   const m=$('pMsg');m.className='msg hide';
-   const name=$('pName').value.trim(),price=parseFloat($('pPrice').value)||0,days=parseInt($('pDays').value)||0;
-   if(!name){m.className='msg err';m.textContent='Enter a plan name.';return}
-   if(days<1){m.className='msg err';m.textContent='Duration must be at least 1 day.';return}
-   const {error}=await sb.from('plans').insert({name,price_egp:price,duration_days:days});
-   m.className='msg '+(error?'err':'ok');m.textContent=error?error.message:'Plan added.';
-   if(!error){$('pName').value='';$('pPrice').value='';$('pDays').value='';loadPayAdmin()}})}
+}
  loadSettings().then(()=>{$('sVod').value=paySettings.vodafone_cash||'';$('sIns').value=paySettings.instapay||'';$('sInsL').value=paySettings.instapay_link||'';$('sNote').value=paySettings.payment_instructions||''});
- const {data:plans}=await sb.from('plans').select('*').order('price_egp');
- const pl=$('planList');pl.textContent='';
- (plans||[]).forEach(p=>pl.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},p.name),h('div',{class:'mute2'},(p.price_egp||0)+' EGP - '+p.duration_days+' days'+(p.active?'':' - hidden'))),
-  h('label',{class:'chk',style:'padding:0'},h('input',{type:'checkbox',checked:p.active,onchange:async e=>{await sb.from('plans').update({active:e.target.checked}).eq('id',p.id)}}),'Visible'),
-  h('button',{class:'cpy',type:'button',onclick:async()=>{await sb.from('plans').delete().eq('id',p.id);loadPayAdmin()}},'Delete'))));
- if(!plans||!plans.length)pl.append(h('p',{class:'mute2'},'No plans yet. Add the first one below.'));
- const {data:reqs}=await sb.from('payment_requests').select('*,profiles(full_name,email),plans(name,price_egp)').eq('status','pending').order('created_at');
+ const {data:clist}=await sb.from('courses').select('id,title,price_egp').order('position').order('created_at');
+ const pl=$('priceList');pl.textContent='';
+ (clist||[]).forEach(c=>{
+  const inp=h('input',{class:'ainp',type:'number',min:'0',step:'1',value:(c.price_egp==null?'':c.price_egp),placeholder:'Free',style:'max-width:110px;padding:8px 12px'});
+  const msg=h('span',{class:'mute2',style:'margin-left:4px'});
+  const save=h('button',{class:'cpy',type:'button'},'Save');
+  save.addEventListener('click',async()=>{
+   const v=inp.value.trim();const price=v===''?null:Math.max(0,parseFloat(v)||0);
+   const {error}=await sb.from('courses').update({price_egp:price}).eq('id',c.id);
+   msg.textContent=error?error.message:'Saved';setTimeout(()=>msg.textContent='',2000)});
+  pl.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},c.title),h('div',{class:'mute2'},(c.price_egp&&c.price_egp>0)?c.price_egp+' EGP':'Free'))),inp,save,msg)});
+ if(!clist||!clist.length)pl.append(h('p',{class:'mute2'},'No courses yet.'));
+ const {data:reqs}=await sb.from('payment_requests').select('*,profiles(full_name,email),courses(title,price_egp)').eq('status','pending').order('created_at');
  const rl=$('preqList');rl.textContent='';
  if(!reqs||!reqs.length){rl.append(h('p',{class:'mute2'},'No pending payments.'));return}
  reqs.forEach(r=>{
   const card=h('div',{class:'rolec'});
   card.append(h('h4',{},(r.profiles&&r.profiles.full_name)||'-'),h('div',{class:'rid'},(r.profiles&&r.profiles.email)||''));
-  card.append(h('p',{class:'mute2',style:'margin-top:4px'},(r.plans&&r.plans.name?r.plans.name+' - '+r.plans.price_egp+' EGP':'Plan removed')+' - '+(r.method||'-')+' - '+new Date(r.created_at).toLocaleString('en-GB')));
+  card.append(h('p',{class:'mute2',style:'margin-top:4px'},(r.courses&&r.courses.title?r.courses.title+' - '+r.courses.price_egp+' EGP':'Course removed')+' - '+(r.method||'-')+' - '+new Date(r.created_at).toLocaleString('en-GB')));
   const img=h('img',{class:'proof',alt:'Payment proof'});
   sb.storage.from('payment-proofs').createSignedUrl(r.proof_path,600).then(({data})=>{if(data)img.src=data.signedUrl});
   card.append(img);
