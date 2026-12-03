@@ -9,6 +9,24 @@
 <meta property="og:image" content="logo.jpg">
 <link rel="icon" href="favicon.png">
 <script>(function(){var t=null;try{t=localStorage.getItem('mx-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var l=null;try{l=localStorage.getItem('mx-lang')}catch(e){}if(l!=='ar')l='en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'})();</script>
+<style id="mxi-css">
+#mxi{display:none}
+html.mxi #mxi{display:flex;position:fixed;inset:0;z-index:99999;direction:ltr;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,26px);background:radial-gradient(60% 45% at 85% 8%,var(--glowA),transparent 70%),radial-gradient(60% 45% at 10% 95%,var(--glowB),transparent 70%),var(--bg);overflow:hidden;animation:mxiOut .3s ease 1.5s forwards}
+#mxi::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dots) 1.4px,transparent 1.4px);background-size:26px 26px}
+#mxi.mxi-skip{animation:mxiOut .18s ease forwards!important}
+.mxi-mark{position:relative;width:min(46vw,230px);aspect-ratio:1}
+.mxi-mark i{position:absolute;inset:0;background:url(mx-mark.png) center/100% 100% no-repeat}
+.mxi-m{animation:mxiM .5s cubic-bezier(.2,.8,.2,1) .05s both}
+.mxi-b1{animation:mxiB1 .4s cubic-bezier(.2,.8,.2,1) .45s both}
+.mxi-b2{animation:mxiB2 .4s cubic-bezier(.2,.8,.2,1) .62s both}
+.mxi-w{position:relative;font-weight:800;font-size:clamp(26px,7.4vw,44px);letter-spacing:.02em;color:var(--text);opacity:0;animation:mxiW .55s cubic-bezier(.2,.8,.2,1) .95s both}
+.mxi-w b{color:var(--acc);font-weight:800}
+@keyframes mxiM{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,52.5% 0,52.5% 100%,0 100%)}}
+@keyframes mxiB1{from{clip-path:polygon(44% 26%,64% 26%,64% 26%,44% 26%);opacity:0}to{clip-path:polygon(44% 26%,64% 26%,101% 74%,82% 74%);opacity:1}}
+@keyframes mxiB2{from{clip-path:polygon(82% 26%,102% 26%,102% 26%,82% 26%);opacity:0}to{clip-path:polygon(82% 26%,102% 26%,63% 74%,43% 74%);opacity:1}}
+@keyframes mxiW{from{opacity:0;transform:translateY(8px);letter-spacing:.14em}to{opacity:1;transform:none;letter-spacing:.02em}}
+@keyframes mxiOut{to{opacity:0;visibility:hidden}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -304,6 +322,14 @@ html[dir=rtl] .rolesel{direction:rtl}
 </style>
 </head>
 <body>
+<div id="mxi" aria-hidden="true"><div class="mxi-mark"><i class="mxi-m"></i><i class="mxi-b1"></i><i class="mxi-b2"></i></div><div class="mxi-w">MOLOTOF <b>X</b></div></div>
+<script>(function(){var d=document.documentElement,o=document.getElementById('mxi');function rm(){d.classList.remove('mxi');if(o&&o.parentNode)o.parentNode.removeChild(o);o=null;['pointerdown','wheel','touchmove','keydown','scroll'].forEach(function(e){removeEventListener(e,sk,true)})}
+function sk(){if(!o||o.className.indexOf('mxi-skip')>-1)return;o.className='mxi-skip';setTimeout(rm,200)}
+var skip=false;try{if(sessionStorage.getItem('mx-intro'))skip=true;sessionStorage.setItem('mx-intro','1')}catch(e){}
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)skip=true;var n=performance.getEntriesByType('navigation')[0];if(n&&(n.type==='reload'||n.type==='back_forward'))skip=true}catch(e){}
+if(skip){rm();return}
+d.classList.add('mxi');['pointerdown','wheel','touchmove','keydown','scroll'].forEach(function(e){addEventListener(e,sk,{capture:true,passive:true})});
+o.addEventListener('animationend',function(e){if(e.animationName==='mxiOut')rm()});setTimeout(rm,2400)})();</script>
 <script>
 /* ---- i18n ---- */
 window.MXL={
