@@ -177,6 +177,12 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .me{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:28px}
 .role{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid var(--tag-line);color:var(--tag-text);background:var(--tag-bg)}
 .role.admin{color:var(--tagon-text);border-color:var(--tagon-line);background:var(--tagon-bg)}
+.rolec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.rolec h4{margin:0 0 4px;font-size:1.02rem}
+.rolec .rid{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--mute);margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:10px;font-size:.95rem;padding:8px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc);flex-shrink:0}
+.rolesel{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);max-width:100%}
 .tw table{min-width:780px}
 @media(max-width:600px){
  .tw{border:0;background:none;border-radius:0;overflow-x:visible}
@@ -304,6 +310,16 @@ tr:last-child td{border-bottom:0}
 <p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Admin only. Every account that has registered.</p>
 <div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Location</th><th>Device</th><th>IP</th></tr></thead><tbody id="uBody"></tbody></table></div>
 <div class="msg err hide" id="uErr"></div>
+<div id="rolesBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px">Roles</h2>
+<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">What each role can access. Changes apply immediately and are enforced in the database.</p>
+<div id="rList"></div>
+<div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px;font-size:1.05rem">New role</h3>
+<label for="rName" style="font-size:.82rem;color:var(--mute);font-weight:600">Role name</label>
+<input id="rName" maxlength="40" placeholder="e.g. VIP" style="width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);margin:6px 0 6px;box-sizing:border-box">
+<label class="chk"><input type="checkbox" id="rC" checked> Can view courses</label>
+<label class="chk"><input type="checkbox" id="rL" checked> Can view lessons</label>
+<button class="btn p" id="rAdd" style="margin-top:14px">Add role</button>
+<div class="msg hide" id="rMsg" style="margin-top:12px"></div></div></div>
 <div id="manageBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
 
@@ -410,14 +426,35 @@ async function render(session){
  const isAdmin=!error&&p.role==='admin';
  $('adminBox').classList.toggle('hide',!isAdmin);
  if(isAdmin)loadUsers();if(!error&&me&&!me.ip)captureMeta(session.access_token);document.dispatchEvent(new CustomEvent('authchange',{detail:{session,isAdmin}}))}
+let roles=[];
+function rmsg(t,k){const m=$('rMsg');m.className='msg '+k;m.textContent=t}
+async function loadRoles(){const {data,error}=await sb.from('roles').select('*').order('created_at');if(!error)roles=data||[]}
+async function chRole(u,sel){const err=$('uErr');const r=await sb.rpc('set_user_role',{target:u.id,new_role:sel.value});
+ if(r.error){sel.value=u.role;err.textContent='Could not change role: '+r.error.message;err.classList.remove('hide')}
+ else{u.role=sel.value;err.classList.add('hide')}}
+function renderRoles(){
+ const box=$('rList');box.textContent='';
+ roles.forEach(r=>{
+  const fixed=r.id==='admin';
+  const mk=(key,label)=>{const cb=h('input',{type:'checkbox',checked:r[key],disabled:fixed,onchange:async e=>{const {error}=await sb.from('roles').update({[key]:e.target.checked}).eq('id',r.id);if(error){e.target.checked=!e.target.checked;rmsg(error.message,'err')}else{r[key]=e.target.checked;rmsg('Saved.','ok')}}});return h('label',{class:'chk'},cb,document.createTextNode(label))};
+  box.append(h('div',{class:'rolec'},h('h4',{},r.name+(fixed?' \u00b7 full access':'')),h('div',{class:'rid'},r.id),mk('can_view_courses','Can view courses'),mk('can_view_lessons','Can view lessons')))})}
+$('rAdd').addEventListener('click',async()=>{
+ const name=$('rName').value.trim();if(!name)return rmsg('Enter a role name.','err');
+ const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+ if(!id)return rmsg('Use letters and numbers for the name.','err');
+ const {error}=await sb.from('roles').insert({id,name,can_view_courses:$('rC').checked,can_view_lessons:$('rL').checked});
+ if(error)return rmsg(error.code==='23505'?'That role already exists.':error.message,'err');
+ $('rName').value='';rmsg('Role added.','ok');await loadRoles();renderRoles()});
 async function loadUsers(){
  const err=$('uErr');err.classList.add('hide');
- const {data,error}=await sb.from('profiles').select('full_name,email,role,created_at,location,device,ip').order('created_at',{ascending:false});
+ const {data,error}=await sb.from('profiles').select('id,full_name,email,role,created_at,location,device,ip').order('created_at',{ascending:false});
  if(error){err.textContent='Could not load users: '+error.message;err.classList.remove('hide');return}
+ await loadRoles();renderRoles();
  $('uCount').textContent=data.length+' total';
  const tb=$('uBody');tb.textContent='';
  data.forEach(u=>{const tr=document.createElement('tr');
-  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',u.role],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
+  const sel=h('select',{class:'rolesel','aria-label':'Role for '+(u.email||'this user'),onchange:e=>chRole(u,e.target)},roles.map(r=>h('option',{value:r.id,selected:r.id===u.role},r.name)));
+  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',sel],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 
@@ -441,7 +478,7 @@ async function loadList(){
  const box=$('cList');box.textContent='';
  if(error){box.append(h('div',{class:'empty'},'Could not load courses.'));return}
  $('cNote').textContent=user?'':'Log in or register to open the lessons.';
- if(!data.length){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},'Courses are coming soon.'));return}
+ if(!data.length){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},user?'No courses available for your account yet.':'Courses are coming soon.'));return}
  data.forEach(c=>{
   const cv=h('div',{class:'cv'},'</>');
   const u=pubCover(c.cover_path);if(u){const im=h('img',{src:u,alt:'',loading:'lazy',width:'640',height:'360'});cv.textContent='';cv.append(im)}
