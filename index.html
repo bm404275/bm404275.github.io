@@ -47,6 +47,8 @@ repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);
 .nbtn:hover{border-color:var(--acc);color:var(--acc)}
 .nbtn.p{background:linear-gradient(135deg,#ffb347,#ff7a00);color:#160a00;border-color:transparent}
 .hide{display:none!important}
+.burger{display:none;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;flex-direction:column;gap:4px}
+.burger i{display:block;width:18px;height:2px;background:var(--text);border-radius:2px}
 .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,2,8,.78);backdrop-filter:blur(6px)}
 .box{width:100%;max-width:420px;background:#0d0b18;border:1px solid rgba(255,157,28,.35);border-radius:20px;padding:28px;box-shadow:0 0 60px rgba(139,92,246,.25)}
 .box h3{font-size:1.4rem;margin-bottom:4px}
@@ -162,8 +164,8 @@ h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.02em;margin-bottom:40px;l
 footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.visual img,.visual:before{animation:none}.rv{transition:none}}
-@media(max-width:860px){.hero-grid,.about{grid-template-columns:1fr}.visual{order:-1}.visual img{max-width:420px}nav ul{gap:16px;font-size:.78rem}section{padding:64px 0}.hero{padding-top:32px}}
-@media(max-width:480px){.logo span{display:none}nav ul li:nth-child(-n+2){display:none}nav ul{gap:12px}.nbtn{padding:7px 12px;font-size:.74rem}nav .wrap{gap:8px}}
+@media(max-width:860px){.hero-grid,.about{grid-template-columns:1fr}.visual{order:-1}.visual img{max-width:420px}section{padding:64px 0}.hero{padding-top:32px}.burger{display:flex}.authbtns{margin-left:auto}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:2px;background:rgba(6,6,14,.98);border-bottom:1px solid var(--line);padding:10px 24px 16px;font-size:.9rem}nav.open ul{display:flex}nav ul li{padding:9px 0}nav ul li+li{border-top:1px solid rgba(255,255,255,.06)}}
+@media(max-width:480px){.logo span{display:none}.nbtn{padding:7px 12px;font-size:.74rem}nav .wrap{gap:8px}}
 </style>
 </head>
 <body>
@@ -171,7 +173,7 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <nav><div class="wrap"><a href="#top" class="logo"><img src="favicon.png" alt=""><span>MOLOTOF <b>X</b></span></a>
 <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#courses">Courses</a></li><li><a href="#contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account">Account</a></li></ul>
 <div class="authbtns" id="authOut"><button class="nbtn" data-auth="login">Log in</button><button class="nbtn p" data-auth="register">Register</button></div>
-<div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn">Log out</button></div></div></nav>
+<div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn">Log out</button></div><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
 
 <header class="hero" id="top"><div class="wrap hero-grid">
 <div>
@@ -296,6 +298,10 @@ window.__openAuth=m=>open(m);
 function open(m){setMode(m);modal.classList.remove('hide');if(!configured)show('Accounts are not switched on yet. Coming soon.','err');setTimeout(()=>$('fEmail').focus(),30)}
 function close(){modal.classList.add('hide')}
 document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.auth)));
+const navEl=document.querySelector('nav'),burger=$('burger');
+burger.addEventListener('click',()=>{const o=navEl.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+navEl.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',()=>{navEl.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+window.addEventListener('resize',()=>{if(innerWidth>860){navEl.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.tab)));
 $('amX').addEventListener('click',close);
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
