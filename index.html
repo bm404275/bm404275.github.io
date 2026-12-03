@@ -249,6 +249,36 @@ tr:last-child td{border-bottom:0}
 .sbtn{font:inherit;font-weight:600;font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .sbtn:hover{border-color:var(--acc);color:var(--acc)}
 .sbtn.d:hover{border-color:#e11d48;color:#e11d48}
+.qcard .cb{padding:20px}
+.qpill{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:3px 10px;border-radius:999px;border:1px solid var(--tag-line);color:var(--tag-text);background:var(--tag-bg)}
+.qprog{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mute);margin-bottom:8px;font-weight:600}
+.qbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:20px}
+.qbar i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
+.qq{font-size:1.15rem;font-weight:700;line-height:1.7;margin-bottom:16px}
+.qopt{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:start;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--input-bg);cursor:pointer;margin-bottom:10px;line-height:1.6}
+.qopt:hover{border-color:var(--acc)}
+.qopt.on{border-color:var(--acc);background:var(--tint)}
+.qopt .ql{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--mute)}
+.qopt.on .ql{background:var(--acc);border-color:var(--acc);color:#fff}
+.qopt.ok{border-color:#16a34a;background:var(--ok-bg)}
+.qopt.bad{border-color:#e11d48;background:var(--err-bg)}
+.qopt.ok .ql{background:#16a34a;border-color:#16a34a;color:#fff}
+.qopt.bad .ql{background:#e11d48;border-color:#e11d48;color:#fff}
+.qnav{display:flex;gap:10px;margin-top:18px}
+.qnav .btn{flex:1;text-align:center;cursor:pointer;font:inherit;font-weight:700}
+.qnav .btn:disabled{opacity:.5;cursor:not-allowed}
+.qres{text-align:center;padding:10px 0 22px}
+.qpct{font-family:'Manrope',sans-serif;font-weight:800;font-size:4rem;line-height:1.1;color:var(--acc);direction:ltr}
+.qrev{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.qrev .qq{font-size:1rem;margin-bottom:10px}
+.qrev .qopt{cursor:default;padding:10px 14px;margin-bottom:8px;font-size:.92rem}
+.qex{font-size:.88rem;color:var(--mute);margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--tint)}
+.qed{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;background:var(--input-bg)}
+.qed .orow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qed .orow input[type=text],.qed .orow input:not([type]){flex:1}
+.qed .orow input[type=radio]{width:auto;accent-color:var(--acc)}
+.qtab{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.qtab table{min-width:520px}
 .mgrid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:8px}
 .mcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface)}
 .mcard h4{margin-bottom:10px;font-size:1rem}
@@ -426,11 +456,15 @@ window.setLang=function(l){
 document.addEventListener('DOMContentLoaded',function(){window.applyI18n();document.querySelectorAll('[data-lang-toggle]').forEach(function(b){b.addEventListener('click',function(){window.setLang(window.mxLang()==='ar'?'en':'ar')})})});
 </script>
 <script>
-Object.assign(window.MXL.en,{'topics.head':'Topics covered here.','eb.courses':'01 / courses','eb.teacher':'03 / your teacher','eb.learn':'02 / what you will learn','eb.contact':'04 / contact','courses.open':'Open course \u2192','courses.openlogin':'Log in to open \u2192','auth.create':'Create account','account.hello':'Welcome, ','account.dot':'.','roles.added':'Role added.','sub.loading':'Loading...','manage.courses':'Courses','manage.unpublish':'Unpublish','manage.publish':'Publish','manage.newcourse':'New course','manage.ftitle':'Title','manage.fdesc':'Description','manage.fcover':'Cover image (optional, JPG/PNG/WebP, max 2 MB)','manage.kvideo':'Video (YouTube link)','manage.kpdf':'PDF file','manage.fyt':'YouTube link','manage.fpdf':'PDF file (max 50 MB)','manage.ftype':'Type','manage.err.yt':'Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).','manage.published':'published','manage.draft':'draft','pay.saved':'Saved'});
-Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيها الكورسات.','eb.courses':'01 / الكورسات','eb.teacher':'03 / مدرّسك','eb.learn':'02 / ما ستتعلّمه','eb.contact':'04 / تواصل','courses.open':'\u2190 افتح الكورس','courses.openlogin':'← سجّل الدخول لفتح الدروس','auth.create':'إنشاء حساب','account.hello':'أهلًا ','account.dot':'.','roles.added':'تمت إضافة الصلاحية.','sub.loading':'جاري التحميل...','manage.courses':'الكورسات','manage.unpublish':'إلغاء النشر','manage.publish':'نشر','manage.newcourse':'كورس جديد','manage.ftitle':'العنوان','manage.fdesc':'الوصف','manage.fcover':'صورة الغلاف (اختياري، JPG/PNG/WebP، حتى 2 ميجابايت)','manage.kvideo':'فيديو (رابط يوتيوب)','manage.kpdf':'ملف PDF','manage.fyt':'رابط يوتيوب','manage.fpdf':'ملف PDF (حتى 50 ميجابايت)','manage.ftype':'النوع','manage.err.yt':'الصق رابط يوتيوب صحيح (youtu.be/... أو youtube.com/watch?v=...).','manage.published':'منشور','manage.draft':'مسودة','pay.saved':'تم الحفظ'});
+Object.assign(window.MXL.en,{'topics.head':'Topics covered here.','eb.courses':'01 / courses','eb.teacher':'04 / your teacher','eb.learn':'03 / what you will learn','eb.contact':'05 / contact','courses.open':'Open course \u2192','courses.openlogin':'Log in to open \u2192','auth.create':'Create account','account.hello':'Welcome, ','account.dot':'.','roles.added':'Role added.','sub.loading':'Loading...','manage.courses':'Courses','manage.unpublish':'Unpublish','manage.publish':'Publish','manage.newcourse':'New course','manage.ftitle':'Title','manage.fdesc':'Description','manage.fcover':'Cover image (optional, JPG/PNG/WebP, max 2 MB)','manage.kvideo':'Video (YouTube link)','manage.kpdf':'PDF file','manage.fyt':'YouTube link','manage.fpdf':'PDF file (max 50 MB)','manage.ftype':'Type','manage.err.yt':'Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).','manage.published':'published','manage.draft':'draft','pay.saved':'Saved'});
+Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيها الكورسات.','eb.courses':'01 / الكورسات','eb.teacher':'04 / مدرّسك','eb.learn':'03 / ما ستتعلّمه','eb.contact':'05 / تواصل','courses.open':'\u2190 افتح الكورس','courses.openlogin':'← سجّل الدخول لفتح الدروس','auth.create':'إنشاء حساب','account.hello':'أهلًا ','account.dot':'.','roles.added':'تمت إضافة الصلاحية.','sub.loading':'جاري التحميل...','manage.courses':'الكورسات','manage.unpublish':'إلغاء النشر','manage.publish':'نشر','manage.newcourse':'كورس جديد','manage.ftitle':'العنوان','manage.fdesc':'الوصف','manage.fcover':'صورة الغلاف (اختياري، JPG/PNG/WebP، حتى 2 ميجابايت)','manage.kvideo':'فيديو (رابط يوتيوب)','manage.kpdf':'ملف PDF','manage.fyt':'رابط يوتيوب','manage.fpdf':'ملف PDF (حتى 50 ميجابايت)','manage.ftype':'النوع','manage.err.yt':'الصق رابط يوتيوب صحيح (youtu.be/... أو youtube.com/watch?v=...).','manage.published':'منشور','manage.draft':'مسودة','pay.saved':'تم الحفظ'});
+</script>
+<script>
+Object.assign(window.MXL.en,{"nav.quizzes": "Quizzes", "eb.quizzes": "02 / quizzes", "q.title": "Test yourself.", "q.sub": "Short multiple-choice quizzes. No account needed.", "q.none": "No quizzes yet.", "q.err.list": "Could not load the quizzes.", "q.start": "Start the quiz", "q.open": "Take the quiz", "q.name": "Your name", "q.email": "Email", "q.gate": "No account needed. Your name and email are saved with your score.", "q.err.name": "Enter your name.", "q.err.email": "Enter a valid email.", "q.err.load": "Could not load the quiz. Try again.", "q.err.submit": "Could not submit your answers. Try again.", "q.err.empty": "This quiz has no questions yet.", "q.question": "Question", "q.next": "Next", "q.prev": "Previous", "q.submit": "Submit answers", "q.score": "Your score", "q.of": "out of", "q.review": "Review", "q.yours": "Your answer", "q.right": "Correct answer", "q.skipped": "Not answered", "q.retake": "Try again", "q.close": "Close", "q.course": "Course", "aq.title": "Quizzes", "aq.sub": "Create multiple-choice quizzes and see who took them.", "aq.new": "New quiz", "aq.edit": "Edit", "aq.results": "Results", "aq.general": "General (no course)", "aq.course": "Course", "aq.qtext": "Question", "aq.opt": "Option", "aq.correct": "Correct answer", "aq.expl": "Explanation (optional)", "aq.addq": "Add question", "aq.rmq": "Remove question", "aq.save": "Save quiz", "aq.cancel": "Cancel", "aq.back": "Back", "aq.err.noq": "Add at least one question.", "aq.err.q": "Every question needs text, four options and a marked correct answer. Check question ", "aq.del": "\" and all its results?", "aq.saved": "Saved.", "aq.attempts": "attempts", "aq.none": "No quizzes yet.", "aq.res.title": "Results", "aq.res.none": "Nobody has taken this quiz yet.", "aq.th.name": "Name", "aq.th.email": "Email", "aq.th.score": "Score", "aq.th.date": "Date", "aq.avg": "Average", "aq.delattempt": "Delete this result?"});
+Object.assign(window.MXL.ar,{"nav.quizzes": "الاختبارات", "eb.quizzes": "02 / الاختبارات", "q.title": "اختبر نفسك.", "q.sub": "اختبارات قصيرة اختيار من متعدد. من غير حساب.", "q.none": "لا توجد اختبارات بعد.", "q.err.list": "تعذّر تحميل الاختبارات.", "q.start": "ابدأ الاختبار", "q.open": "ادخل الاختبار", "q.name": "اسمك", "q.email": "البريد الإلكتروني", "q.gate": "لا تحتاج إلى حساب. يُحفظ اسمك وبريدك مع نتيجتك.", "q.err.name": "اكتب اسمك.", "q.err.email": "اكتب بريدًا إلكترونيًا صحيحًا.", "q.err.load": "تعذّر تحميل الاختبار. حاول مرة أخرى.", "q.err.submit": "تعذّر إرسال إجاباتك. حاول مرة أخرى.", "q.err.empty": "لا توجد أسئلة في هذا الاختبار بعد.", "q.question": "السؤال", "q.next": "التالي", "q.prev": "السابق", "q.submit": "إرسال الإجابات", "q.score": "نتيجتك", "q.of": "من", "q.review": "مراجعة الإجابات", "q.yours": "إجابتك", "q.right": "الإجابة الصحيحة", "q.skipped": "بدون إجابة", "q.retake": "حاول مرة أخرى", "q.close": "إغلاق", "q.course": "الكورس", "aq.title": "الاختبارات", "aq.sub": "أنشئ اختبارات اختيار من متعدد وشاهد من أدّاها.", "aq.new": "اختبار جديد", "aq.edit": "تعديل", "aq.results": "النتائج", "aq.general": "عام (بدون كورس)", "aq.course": "الكورس", "aq.qtext": "نص السؤال", "aq.opt": "الخيار", "aq.correct": "الإجابة الصحيحة", "aq.expl": "شرح (اختياري)", "aq.addq": "إضافة سؤال", "aq.rmq": "حذف السؤال", "aq.save": "حفظ الاختبار", "aq.cancel": "إلغاء", "aq.back": "رجوع", "aq.err.noq": "أضف سؤالًا واحدًا على الأقل.", "aq.err.q": "كل سؤال يحتاج نصًا وأربعة خيارات وإجابة صحيحة محددة. راجع السؤال رقم ", "aq.del": "\" وكل نتائجه؟", "aq.saved": "تم الحفظ.", "aq.attempts": "محاولة", "aq.none": "لا توجد اختبارات بعد.", "aq.res.title": "النتائج", "aq.res.none": "لم يؤدِّ أحد هذا الاختبار بعد.", "aq.th.name": "الاسم", "aq.th.email": "البريد", "aq.th.score": "النتيجة", "aq.th.date": "التاريخ", "aq.avg": "المتوسط", "aq.delattempt": "حذف هذه النتيجة؟"});
 </script>
 <nav><div class="wrap"><a href="#top" class="logo"><img src="favicon.png" alt=""><span>MOLOTOF <b>X</b></span></a>
-<ul><li><a href="#courses" data-i="nav.courses">Courses</a></li><li><a href="#skills" data-i="nav.skills">Skills</a></li><li><a href="#about" data-i="nav.teacher">Teacher</a></li><li><a href="#contact" data-i="nav.contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account" data-i="nav.account">Account</a></li><li class="trow"><button class="tbtn sheet" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="nav.dark">Dark mode</span></button></li><li class="trow"><button class="tbtn sheet" data-lang-toggle aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-il="nav.lang">العربية</span></button></li></ul>
+<ul><li><a href="#courses" data-i="nav.courses">Courses</a></li><li><a href="#quizzes" data-i="nav.quizzes">Quizzes</a></li><li><a href="#skills" data-i="nav.skills">Skills</a></li><li><a href="#about" data-i="nav.teacher">Teacher</a></li><li><a href="#contact" data-i="nav.contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account" data-i="nav.account">Account</a></li><li class="trow"><button class="tbtn sheet" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="nav.dark">Dark mode</span></button></li><li class="trow"><button class="tbtn sheet" data-lang-toggle aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-il="nav.lang">العربية</span></button></li></ul>
 <div class="authbtns" id="authOut"><button class="nbtn" data-auth="login" data-i="nav.login">Log in</button><button class="nbtn p" data-auth="register" data-i="nav.register">Register</button></div>
 <div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn" data-i="nav.logout">Log out</button></div><button class="tbtn" data-lang-toggle aria-label="Language" style="font-weight:800;font-size:.8rem;width:auto;min-width:38px;padding:0 12px"><span data-il="nav.lang">العربية</span></button><button class="tbtn" data-theme-toggle data-ia="nav.toggle" aria-label="Toggle dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="burger" id="burger" data-ia="nav.menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
 
@@ -452,8 +486,13 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 </div></section>
 
 
+<section id="quizzes"><div class="wrap">
+<span class="eyebrow" data-i="eb.quizzes">02 / quizzes</span><h2 data-i="q.title">Test yourself.</h2>
+<p data-i="q.sub" style="color:var(--mute);margin:-6px 0 22px;max-width:60ch">Short multiple-choice quizzes. No account needed.</p>
+<div id="qList" class="ccards"></div>
+</div></section>
 <section id="skills"><span class="fx desk" style="right:2.5%;top:24px;font-size:4rem;animation-duration:16s;animation-delay:-2s">();</span><div class="wrap">
-<span class="eyebrow" data-i="eb.learn">02 / what you will learn</span><h2 data-i="topics.head">Topics covered here.</h2>
+<span class="eyebrow" data-i="eb.learn">03 / what you will learn</span><h2 data-i="topics.head">Topics covered here.</h2>
 <div class="skills rv">
 <div class="card"><h3 data-i="skills.langs">Languages</h3><div class="tags"><span class="on">C++</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span></div></div>
 <div class="card"><h3 data-i="skills.cs">Computer Science</h3><div class="tags"><span class="on">Data Structures</span><span>Algorithms</span><span>Problem Solving</span><span>OOP</span><span>Memory Mgmt</span></div></div>
@@ -495,11 +534,12 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <p class="mute2" style="margin-top:8px" data-i="pay.prices.hint">Leave a price empty to make a course free for all registered students.</p>
 <h3 class="ah" data-i="pay.pending">Pending payments</h3>
 <div id="preqList"><p class="mute2" data-i="pay.none">No pending payments.</p></div></div>
-<div id="manageBox" class="hide" style="margin-top:44px"></div></div>
+<div id="manageBox" class="hide" style="margin-top:44px"></div>
+<div id="quizAdminBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
 
 <section id="about"><span class="fx am desk" style="right:2%;bottom:6%;font-size:4.8rem;animation-duration:20s;animation-delay:-9s">==</span><div class="wrap">
-<span class="eyebrow" data-i="eb.teacher">03 / your teacher</span><h2 data-mk="sec.about">I write code and study how it works.</h2>
+<span class="eyebrow" data-i="eb.teacher">04 / your teacher</span><h2 data-mk="sec.about">I write code and study how it works.</h2>
 <div class="about rv">
 <div><p data-mk="about.p1">Certified by Cisco and Huawei Academy, with distinction.</p>
 <p data-mk="about.p2">Follow me on GitHub, or say hi on Instagram or Facebook.</p>
@@ -520,7 +560,7 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 </div></div></div></section>
 
 <section id="contact"><div class="wrap"><div class="contact rv">
-<span class="eyebrow" data-i="eb.contact">04 / contact</span>
+<span class="eyebrow" data-i="eb.contact">05 / contact</span>
 <h2 data-mk="contact.title">Let's build something.</h2>
 <p data-mk="contact.blurb" >Open to internships, collaborations and programming work. Call or message any time.</p>
 <a class="btn wa" href="https://wa.me/201013206016" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg><span data-i="contact.whatsapp">Chat on WhatsApp</span></a>
@@ -543,6 +583,10 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <h3 id="cmT"></h3><p class="sub" id="cmD"></p>
 <div id="cmPlayer" class="player hide"></div>
 <div id="cmLessons"></div>
+</div></div>
+<div class="modal hide" id="quizModal" role="dialog" aria-modal="true"><div class="box wide">
+<button class="x" id="qmX" aria-label="Close">&times;</button>
+<div id="qmBody"></div>
 </div></div>
 <footer><span data-i="footer.made">Made by</span> <bdi>Abdelrahman Mahmoud</bdi></footer>
 <script>
@@ -946,8 +990,156 @@ async function loadPayAdmin(){
    if(error){card.append(h('div',{class:'msg err',style:'margin-top:10px'},error.message));ok.disabled=false;no.disabled=false}else loadPayAdmin()});
   row.append(ok,no);card.append(row,rej);
   rl.append(card)})}
-document.addEventListener('langchange',()=>{loadList();manage();if(isAdmin)loadPayAdmin()});
-document.addEventListener('authchange',e=>{user=e.detail.session&&e.detail.session.user;isAdmin=!!e.detail.isAdmin;if(!isAdmin)sel=null;loadList();manage();if(isAdmin)loadPayAdmin()});
+/* ----- quizzes (public) ----- */
+const qm=$('quizModal');
+function qclose(){qm.classList.add('hide')}
+$('qmX').addEventListener('click',qclose);
+qm.addEventListener('click',e=>{if(e.target===qm)qclose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')qclose()});
+const QL={ar:['\u0623','\u0628','\u062c','\u062f'],en:['A','B','C','D']};
+const qLet=i=>(QL[window.mxLang()]||QL.en)[i];
+let qver=0;
+async function loadQuizzes(){
+ const my=++qver,box=$('qList');
+ const {data,error}=await sb().from('quizzes').select('id,title,description,course_id,courses(title)').eq('published',true).order('position').order('created_at');
+ if(my!==qver)return;
+ box.textContent='';
+ if(error){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},window.t('q.err.list')));return}
+ if(!data.length){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},window.t('q.none')));return}
+ data.forEach(q=>box.append(h('button',{class:'card ccard qcard',type:'button',onclick:()=>openQuiz(q)},
+  h('div',{class:'cb'},q.courses&&q.courses.title?h('span',{class:'qpill',dir:'auto'},q.courses.title):null,h('h3',{dir:'auto'},q.title),h('p',{dir:'auto'},q.description||''),h('span',{class:'go2'},window.t('q.open'))))))}
+function openQuiz(q){qm.classList.remove('hide');qGate({q,name:'',email:'',qs:null,i:0,ans:[]})}
+function qGate(st){
+ const b=$('qmBody');b.textContent='';
+ const name=h('input',{id:'qgN',maxlength:'100',autocomplete:'name'}),email=h('input',{id:'qgE',type:'email',maxlength:'254',autocomplete:'email',dir:'ltr',inputmode:'email'});
+ name.value=st.name;email.value=st.email;
+ const msg=h('div',{class:'msg err hide'}),go=h('button',{class:'btn p',type:'submit',style:'width:100%;margin-top:18px;cursor:pointer;font:inherit;font-weight:800'},window.t('q.start'));
+ const f=h('form',{class:'frm',novalidate:true},h('label',{for:'qgN'},window.t('q.name')),name,h('label',{for:'qgE'},window.t('q.email')),email,msg,go);
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.className='msg hide';
+  const n=name.value.trim(),em=email.value.trim();
+  if(!n){msg.className='msg err';msg.textContent=window.t('q.err.name');return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||em.length>254){msg.className='msg err';msg.textContent=window.t('q.err.email');return}
+  st.name=n;st.email=em;go.disabled=true;
+  try{
+   const {data,error}=await sb().rpc('get_quiz',{p_quiz:st.q.id});
+   if(error||!data)throw error||new Error('x');
+   if(!data.questions||!data.questions.length){msg.className='msg err';msg.textContent=window.t('q.err.empty');go.disabled=false;return}
+   st.qs=data.questions;st.i=0;st.ans=new Array(st.qs.length).fill(null);qAsk(st)
+  }catch(err){msg.className='msg err';msg.textContent=window.t('q.err.load');go.disabled=false}});
+ b.append(h('h3',{dir:'auto'},st.q.title),h('p',{class:'sub',dir:'auto'},st.q.description||''),h('p',{class:'mute2',style:'margin-bottom:4px'},window.t('q.gate')),f);
+ setTimeout(()=>name.focus(),30)}
+function qAsk(st){
+ const b=$('qmBody');b.textContent='';const n=st.qs.length,i=st.i,q=st.qs[i];
+ const next=h('button',{class:'btn p',type:'button',disabled:st.ans[i]==null},window.t(i===n-1?'q.submit':'q.next'));
+ const opts=q.options.map((o,k)=>{const el=h('button',{class:'qopt'+(st.ans[i]===k?' on':''),type:'button'},h('span',{class:'ql'},qLet(k)),h('span',{dir:'auto',style:'flex:1'},o));
+  el.addEventListener('click',()=>{st.ans[i]=k;opts.forEach((x,j)=>x.classList.toggle('on',j===k));next.disabled=false});return el});
+ next.addEventListener('click',()=>{if(i===n-1)qSubmit(st,next);else{st.i++;qAsk(st)}});
+ const prev=h('button',{class:'btn',type:'button',disabled:i===0,onclick:()=>{st.i--;qAsk(st)}},window.t('q.prev'));
+ b.append(h('div',{class:'qprog'},h('span',{},window.t('q.question')+' ',h('bdi',{},(i+1)+' / '+n)),h('span',{dir:'auto'},st.q.title)),
+  h('div',{class:'qbar'},h('i',{style:'width:'+Math.round((i+1)/n*100)+'%'})),h('div',{class:'qq',dir:'auto'},q.question),...opts,h('div',{class:'qnav'},prev,next))}
+async function qSubmit(st,btn){
+ btn.disabled=true;const old=$('qmBody').querySelector('.msg');if(old)old.remove();
+ const {data,error}=await sb().rpc('submit_quiz',{p_quiz:st.q.id,p_name:st.name,p_email:st.email,p_answers:st.ans});
+ if(error||!data){btn.disabled=false;$('qmBody').append(h('div',{class:'msg err'},window.t('q.err.submit')));return}
+ qResult(st,data)}
+function qResult(st,r){
+ const b=$('qmBody');b.textContent='';const pct=Math.round(r.score/r.total*100);
+ b.append(h('div',{class:'qres'},h('div',{class:'mute2'},window.t('q.score')),h('div',{class:'qpct'},pct+'%'),h('div',{class:'mute2'},h('bdi',{},r.score+' / '+r.total))),h('h4',{style:'margin:6px 0 12px'},window.t('q.review')));
+ r.review.forEach((v,i)=>{const q=st.qs[i];
+  const opts=q.options.map((o,k)=>h('div',{class:'qopt'+(k===v.correct?' ok':(k===v.chosen?' bad':''))},h('span',{class:'ql'},qLet(k)),h('span',{dir:'auto',style:'flex:1'},o)));
+  b.append(h('div',{class:'qrev'},h('div',{class:'qq',dir:'auto'},(i+1)+'. '+q.question),...opts,v.chosen<0?h('div',{class:'mute2',style:'margin-top:6px'},window.t('q.skipped')):null,v.explanation?h('div',{class:'qex',dir:'auto'},v.explanation):null))});
+ b.append(h('div',{class:'qnav'},h('button',{class:'btn',type:'button',onclick:()=>{st.i=0;st.ans=new Array(st.qs.length).fill(null);qAsk(st)}},window.t('q.retake')),h('button',{class:'btn p',type:'button',onclick:qclose},window.t('q.close'))));
+ qm.querySelector('.box').scrollTop=0}
+
+/* ----- quizzes (admin) ----- */
+let qav=0;
+const fmtD=d=>new Date(d).toLocaleString(window.mxLang()==='ar'?'ar-EG':'en-GB',{dateStyle:'medium',timeStyle:'short'});
+function qnote(box,t,k){let m=box.querySelector('.qmsg');if(!m){m=h('div',{class:'msg qmsg'});box.prepend(m)}m.className='msg qmsg '+(k||'err');m.textContent=t}
+async function quizAdmin(){
+ const my=++qav,box=$('quizAdminBox');
+ if(!isAdmin){box.classList.add('hide');box.textContent='';return}
+ box.classList.remove('hide');
+ const [{data:qs,error},{data:at}]=await Promise.all([sb().from('quizzes').select('*,courses(title)').order('position').order('created_at'),sb().from('quiz_attempts').select('quiz_id')]);
+ if(my!==qav)return;
+ box.textContent='';
+ box.append(h('h2',{style:'font-size:1.5rem;margin-bottom:8px'},window.t('aq.title')),h('p',{style:'color:var(--mute);margin-bottom:18px;font-size:.92rem'},window.t('aq.sub')));
+ if(error)return box.append(h('div',{class:'msg err'},error.message));
+ const cnt={};(at||[]).forEach(a=>cnt[a.quiz_id]=(cnt[a.quiz_id]||0)+1);
+ const card=h('div',{class:'mcard'});
+ qs.forEach(q=>card.append(h('div',{class:'mrow'},
+  h('span',{class:'mt',dir:'auto'},q.title,q.courses&&q.courses.title?h('span',{class:'mute2',style:'display:block;font-weight:400'},q.courses.title):null),
+  h('span',{class:'role'+(q.published?' admin':'')},window.t(q.published?'manage.published':'manage.draft')),
+  h('span',{class:'mute2'},h('bdi',{},String(cnt[q.id]||0))+' '+window.t('aq.attempts')),
+  h('button',{class:'sbtn',type:'button',onclick:()=>qEdit(q)},window.t('aq.edit')),
+  h('button',{class:'sbtn',type:'button',onclick:()=>qResults(q)},window.t('aq.results')),
+  h('button',{class:'sbtn',type:'button',onclick:()=>qPub(q)},window.t(q.published?'manage.unpublish':'manage.publish')),
+  h('button',{class:'sbtn d',type:'button',onclick:()=>qDel(q)},window.t('pay.delete')))));
+ if(!qs.length)card.append(h('div',{class:'empty'},window.t('aq.none')));
+ card.append(h('button',{class:'nbtn p',type:'button',style:'margin-top:12px',onclick:()=>qEdit(null)},window.t('aq.new')));
+ box.append(card,h('div',{id:'qaPane',style:'margin-top:20px'}))}
+async function qrun(fn){try{await fn()}catch(e){qnote($('quizAdminBox'),e.message||String(e))}}
+async function qPub(q){return qrun(async()=>{const {error}=await sb().from('quizzes').update({published:!q.published}).eq('id',q.id);if(error)throw error;await quizAdmin();loadQuizzes()})}
+async function qDel(q){if(!confirm(window.t('pay.delete')+' "'+q.title+window.t('aq.del')))return;return qrun(async()=>{const {error}=await sb().from('quizzes').delete().eq('id',q.id);if(error)throw error;await quizAdmin();loadQuizzes()})}
+async function qResults(q){return qrun(async()=>{
+ const pane=$('qaPane');pane.textContent='';
+ const {data,error}=await sb().from('quiz_attempts').select('*').eq('quiz_id',q.id).order('created_at',{ascending:false});
+ if(error)throw error;
+ const c=h('div',{class:'mcard'},h('h4',{dir:'auto'},window.t('aq.res.title')+': '+q.title));
+ if(!data.length)c.append(h('div',{class:'empty'},window.t('aq.res.none')));
+ else{
+  const avg=Math.round(data.reduce((m,a)=>m+(a.total?a.score/a.total:0),0)/data.length*100);
+  c.append(h('p',{class:'mute2'},h('bdi',{},String(data.length))+' '+window.t('aq.attempts')+' | '+window.t('aq.avg')+' ',h('bdi',{},avg+'%')));
+  const tb=h('tbody');
+  data.forEach(a=>tb.append(h('tr',{},h('td',{dir:'auto'},a.name),h('td',{dir:'ltr',style:'text-align:start'},a.email),h('td',{},h('bdi',{},a.score+' / '+a.total+' ('+Math.round(a.total?a.score/a.total*100:0)+'%)')),h('td',{},h('bdi',{},fmtD(a.created_at))),
+   h('td',{},h('button',{class:'sbtn d',type:'button',onclick:async()=>{if(!confirm(window.t('aq.delattempt')))return;await qrun(async()=>{const {error:de}=await sb().from('quiz_attempts').delete().eq('id',a.id);if(de)throw de;await qResults(q);quizAdmin().then(()=>qResults(q))})}},window.t('pay.delete'))))));
+  c.append(h('div',{class:'qtab'},h('table',{},h('thead',{},h('tr',{},h('th',{},window.t('aq.th.name')),h('th',{},window.t('aq.th.email')),h('th',{},window.t('aq.th.score')),h('th',{},window.t('aq.th.date')),h('th',{}))),tb)))}
+ pane.append(c);pane.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+async function qEdit(q){return qrun(async()=>{
+ const pane=$('qaPane');pane.textContent='';
+ const [{data:courses},qq]=await Promise.all([sb().from('courses').select('id,title').order('position').order('created_at'),q?sb().from('quiz_questions').select('*').eq('quiz_id',q.id).order('position').order('id'):Promise.resolve({data:[]})]);
+ if(qq.error)throw qq.error;
+ const f=h('form',{class:'mcard frm',novalidate:true},h('h4',{},window.t(q?'aq.edit':'aq.new')));
+ const t=h('input',{maxlength:'150',dir:'auto'}),d=h('textarea',{maxlength:'1000',dir:'auto'}),cs=h('select',{},h('option',{value:''},window.t('aq.general')));
+ (courses||[]).forEach(c=>cs.append(h('option',{value:c.id},c.title)));
+ if(q){t.value=q.title;d.value=q.description||'';cs.value=q.course_id||''}
+ f.append(h('label',{},window.t('manage.ftitle')),t,h('label',{},window.t('manage.fdesc')),d,h('label',{},window.t('aq.course')),cs);
+ const list=h('div',{style:'margin-top:16px'});f.append(list);
+ let n=0;
+ function addQ(v){
+  n++;const nm='qc'+Date.now()+n;
+  const qt=h('textarea',{maxlength:'1000',dir:'auto'}),ex=h('input',{maxlength:'1000',dir:'auto'});
+  const rows=[0,1,2,3].map(k=>{const r=h('input',{type:'radio',name:nm,value:String(k),'aria-label':window.t('aq.correct')}),o=h('input',{type:'text',maxlength:'300',dir:'auto','aria-label':window.t('aq.opt')+' '+(k+1),placeholder:window.t('aq.opt')+' '+(k+1)});return {r,o,row:h('div',{class:'orow'},r,o)}});
+  if(v){qt.value=v.question;ex.value=v.explanation||'';rows.forEach((x,k)=>{x.o.value=(v.options||[])[k]||'';x.r.checked=v.correct_index===k})}
+  const blk=h('div',{class:'qed'},h('label',{},window.t('aq.qtext')),qt,h('label',{},window.t('aq.opt')+' / '+window.t('aq.correct')),...rows.map(x=>x.row),h('label',{},window.t('aq.expl')),ex,
+   h('button',{class:'sbtn d',type:'button',style:'margin-top:12px',onclick:()=>{blk.remove();list.querySelectorAll('.qed').forEach((b,i)=>{})}},window.t('aq.rmq')));
+  blk._get=()=>({question:qt.value.trim(),options:rows.map(x=>x.o.value.trim()),correct_index:rows.findIndex(x=>x.r.checked),explanation:ex.value.trim()});
+  list.append(blk)}
+ (qq.data&&qq.data.length?qq.data:[null]).forEach(v=>addQ(v));
+ const msg=h('div',{class:'msg hide'});
+ f.append(h('button',{class:'sbtn',type:'button',style:'margin-top:4px',onclick:()=>addQ(null)},'+ '+window.t('aq.addq')),msg,
+  h('div',{style:'display:flex;gap:10px;margin-top:16px'},h('button',{class:'nbtn p',type:'submit'},window.t('aq.save')),h('button',{class:'nbtn',type:'button',onclick:()=>{pane.textContent=''}},window.t('aq.cancel'))));
+ f.addEventListener('submit',async e=>{e.preventDefault();msg.className='msg hide';
+  const sbtn=f.querySelector('button[type=submit]');
+  try{
+   const title=t.value.trim();if(!title)throw new Error(window.t('manage.err.title'));
+   const items=[...list.querySelectorAll('.qed')].map(b=>b._get());
+   if(!items.length)throw new Error(window.t('aq.err.noq'));
+   items.forEach((it,i)=>{if(!it.question||it.options.some(o=>!o)||it.correct_index<0)throw new Error(window.t('aq.err.q')+(i+1))});
+   sbtn.disabled=true;
+   const row={title,description:d.value.trim(),course_id:cs.value||null};
+   let id=q&&q.id,oldIds=[];
+   if(q){const {data:o}=await sb().from('quiz_questions').select('id').eq('quiz_id',q.id);oldIds=(o||[]).map(x=>x.id);const {error}=await sb().from('quizzes').update(row).eq('id',q.id);if(error)throw error}
+   else{const pos=Date.now()%1000000;const {data,error}=await sb().from('quizzes').insert({...row,position:pos}).select('id').single();if(error)throw error;id=data.id}
+   const {error:ie}=await sb().from('quiz_questions').insert(items.map((it,i)=>({quiz_id:id,position:i,...it})));
+   if(ie)throw ie;
+   if(oldIds.length){const {error:de}=await sb().from('quiz_questions').delete().in('id',oldIds);if(de)throw de}
+   await quizAdmin();loadQuizzes();qnote($('quizAdminBox'),window.t('aq.saved'),'ok')
+  }catch(err){msg.className='msg err';msg.textContent=err.message||String(err);sbtn.disabled=false}});
+ pane.append(f);f.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+
+document.addEventListener('langchange',()=>{loadList();manage();loadQuizzes();quizAdmin();if(isAdmin)loadPayAdmin()});
+document.addEventListener('authchange',e=>{user=e.detail.session&&e.detail.session.user;isAdmin=!!e.detail.isAdmin;if(!isAdmin)sel=null;loadList();manage();loadQuizzes();quizAdmin();if(isAdmin)loadPayAdmin()});
 })();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
