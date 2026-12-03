@@ -78,7 +78,9 @@ html.bg-paused body::before,html.bg-paused .hero::before,html.bg-paused h2::befo
  .mute2{color:var(--mute);font-size:.85rem}
  .paym{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
  .mrow{display:flex;align-items:center;gap:10px;padding:7px 0}
- .mhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+ .mhead{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+ .mrow2{padding:8px 0}
+ .mrow2 .mhead,.mrow2 .mval{margin-left:0;margin-right:0}
  .mval{display:flex;align-items:center;gap:10px}
  .mval .v{flex:1;min-width:0;word-break:break-all}
  .mrow .v{font-family:'JetBrains Mono',monospace;font-size:.92rem;word-break:break-all}
@@ -670,7 +672,7 @@ function copyText(t,btn){const done=()=>{btn.textContent='Copied';setTimeout(()=
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);
  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
 function mrow(label,value,link,logo){
- const row=h('div',{style:'padding:8px 0'},
+ const row=h('div',{class:'mrow2'},
   h('div',{class:'mhead'},logo?h('img',{class:'mlogo',src:logo,alt:label+' logo'}):null,h('span',{class:'mute2'},label)),
   h('div',{class:'mval'},h('span',{class:'v'},value),h('button',{class:'cpy',type:'button',onclick:e=>copyText(value,e.target)},'Copy')));
  if(link)return h('div',{},h('a',{class:'btn p',style:'width:100%;text-align:center;margin:4px 0 2px',href:link,target:'_blank',rel:'noopener'},'Pay with InstaPay'),row);
@@ -696,9 +698,9 @@ function payFor(box,c){
  const ms=h('select',{class:'rolesel',style:'width:100%;margin-bottom:10px'});
  if(S.vodafone_cash)ms.append(h('option',{value:'Vodafone Cash'},'Vodafone Cash'));
  if(S.instapay)ms.append(h('option',{value:'InstaPay'},'InstaPay'));
- const fi=h('input',{type:'file',accept:'image/*',id:'proofFile',style:'position:absolute;width:1px;height:1px;opacity:0;overflow:hidden'});
- const fname=h('span',{class:'mute2',style:'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},'No file chosen');
- fi.addEventListener('change',()=>{fname.textContent=fi.files[0]?fi.files[0].name:'No file chosen'});
+ const fi=h('input',{type:'file',accept:'image/*',id:'proofFile',style:'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0'});
+ const fname=h('span',{class:'mute2',style:'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},'No screenshot yet');
+ fi.addEventListener('change',()=>{fname.textContent=fi.files[0]?fi.files[0].name:'No screenshot yet'});
  const fbtn=h('label',{class:'btn',for:'proofFile',tabindex:'0',role:'button',style:'flex-shrink:0;cursor:pointer'},'Choose screenshot');
  fbtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
  const fwrap=h('div',{style:'display:flex;align-items:center;gap:10px;margin-bottom:12px'},fbtn,fname,fi);
