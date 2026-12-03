@@ -71,6 +71,39 @@ table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
 th{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
 tr:last-child td{border-bottom:0}
+
+.frm label{display:block;font-size:.82rem;color:var(--mute);margin:12px 0 6px}
+.frm input,.frm select,.frm textarea{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text)}
+.frm select option{background:#0d0b18}
+.frm textarea{min-height:80px;resize:vertical}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,157,28,.18)}
+.frm input[type=file]{padding:9px 12px}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.ccard{cursor:pointer;padding:0;overflow:hidden;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column}
+.ccard .cv{aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,157,28,.35),rgba(139,92,246,.4),rgba(59,130,246,.3));position:relative;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.55);font-size:1.6rem}
+.ccard .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ccard .cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ccard h3{font-size:1.1rem;margin:0}
+.ccard p{color:var(--mute);font-size:.92rem;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ccard .go2{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--acc)}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:var(--r);padding:36px;text-align:center}
+.box.wide{max-width:880px;max-height:90vh;overflow-y:auto}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;margin-bottom:8px;transition:.2s}
+.lrow:hover,.lrow.on{border-color:var(--acc);background:rgba(255,157,28,.07)}
+.lrow .k{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:3px 9px;border-radius:999px;border:1px solid rgba(139,92,246,.5);color:#c4b5fd}
+.player{margin:18px 0}
+.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.pdfbox{padding:24px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+.mrow .t{flex:1;min-width:140px}
+.mrow.sel{border-color:var(--acc)}
+.sbtn{font:inherit;font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer}
+.sbtn:hover{border-color:var(--acc);color:var(--acc)}
+.sbtn.d:hover{border-color:#ff6b6b;color:#ff9a9a}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}}
+.mcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--panel)}
+.mcard h4{margin-bottom:10px;font-size:1rem}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(4,4,10,.72);border-bottom:1px solid var(--line)}
@@ -136,7 +169,7 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <body>
 <div class="bg" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><canvas id="net"></canvas></div>
 <nav><div class="wrap"><a href="#top" class="logo"><img src="favicon.png" alt=""><span>MOLOTOF <b>X</b></span></a>
-<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account">Account</a></li></ul>
+<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#courses">Courses</a></li><li><a href="#contact">Contact</a></li><li class="hide" id="navAcc"><a href="#account">Account</a></li></ul>
 <div class="authbtns" id="authOut"><button class="nbtn" data-auth="login">Log in</button><button class="nbtn p" data-auth="register">Register</button></div>
 <div class="authbtns hide" id="authIn"><button class="nbtn" id="logoutBtn">Log out</button></div></div></nav>
 
@@ -180,17 +213,24 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <div class="card"><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Linux</span></div></div>
 </div></div></section>
 
+<section id="courses"><div class="wrap">
+<span class="eyebrow">03 / courses</span><h2>Courses.</h2>
+<div id="cList" class="ccards"></div>
+<p id="cNote" style="color:var(--mute);margin-top:16px;font-size:.9rem"></p>
+</div></section>
+
 <section id="account" class="hide"><div class="wrap">
 <span class="eyebrow">Account</span><h2 id="hello">Welcome.</h2>
 <div class="me"><div class="fact"><span>Email</span><span id="meEmail"></span></div><div class="fact"><span>Role</span><span id="meRole" class="role"></span></div></div>
 <div id="adminBox" class="hide"><h2 style="font-size:1.5rem;margin-bottom:8px">Registered users <span id="uCount" class="role admin"></span></h2>
 <p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Admin only. Every account that has registered.</p>
 <div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody id="uBody"></tbody></table></div>
-<div class="msg err hide" id="uErr"></div></div>
+<div class="msg err hide" id="uErr"></div>
+<div id="manageBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="contact rv">
-<span class="eyebrow">03 / contact</span>
+<span class="eyebrow">04 / contact</span>
 <h2>Let's build something.</h2>
 <p>Open to internships, collaborations, and programming work. Call or message any time.</p>
 <a class="btn p" href="tel:+201013206016">01013206016</a>
@@ -207,6 +247,12 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 <label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
 <button class="go" id="amGo" type="submit">Log in</button>
 </form><div class="msg hide" id="amMsg"></div></div></div>
+<div class="modal hide" id="courseModal" role="dialog" aria-modal="true"><div class="box wide">
+<button class="x" id="cmX" aria-label="Close">&times;</button>
+<h3 id="cmT"></h3><p class="sub" id="cmD"></p>
+<div id="cmPlayer" class="player hide"></div>
+<div id="cmLessons"></div>
+</div></div>
 <footer>Made by Abdelrahman Mahmoud</footer>
 <script>
 
@@ -246,6 +292,7 @@ function setMode(m){mode=m;const reg=m==='register';
  $('nameRow').classList.toggle('hide',!reg);$('amT').textContent=reg?'Create account':'Log in';
  $('amS').textContent=reg?'Join to access the courses.':'Welcome back.';$('amGo').textContent=reg?'Register':'Log in';
  $('fPass').autocomplete=reg?'new-password':'current-password';clearMsg()}
+window.__openAuth=m=>open(m);
 function open(m){setMode(m);modal.classList.remove('hide');if(!configured)show('Accounts are not switched on yet. Coming soon.','err');setTimeout(()=>$('fEmail').focus(),30)}
 function close(){modal.classList.add('hide')}
 document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.auth)));
@@ -258,7 +305,7 @@ function loadLib(cb){
  if(window.supabase)return cb();
  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=cb;
  s.onerror=()=>show('Could not load the login service. Check your connection.','err');document.head.appendChild(s)}
-function ready(cb){if(sb)return cb();loadLib(()=>{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);sb.auth.onAuthStateChange((_e,session)=>{setTimeout(()=>render(session),0)});cb()})}
+function ready(cb){if(sb)return cb();loadLib(()=>{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);window.__sb=sb;sb.auth.onAuthStateChange((_e,session)=>{setTimeout(()=>render(session),0)});cb()})}
 
 $('authForm').addEventListener('submit',e=>{
  e.preventDefault();clearMsg();
@@ -287,7 +334,7 @@ async function render(session){
  const out=!session;
  $('authOut').classList.toggle('hide',!out);$('authIn').classList.toggle('hide',out);
  $('navAcc').classList.toggle('hide',out);$('account').classList.toggle('hide',out);
- if(out){$('adminBox').classList.add('hide');return}
+ if(out){$('adminBox').classList.add('hide');document.dispatchEvent(new CustomEvent('authchange',{detail:{session:null,isAdmin:false}}));return}
  const {data:me,error}=await sb.from('profiles').select('full_name,email,role').eq('id',session.user.id).single();
  const p=me||{full_name:'',email:session.user.email,role:'student'};
  $('hello').textContent='Welcome, '+(p.full_name||p.email)+'.';
@@ -295,7 +342,7 @@ async function render(session){
  const r=$('meRole');r.textContent=p.role;r.className='role'+(p.role==='admin'?' admin':'');
  const isAdmin=!error&&p.role==='admin';
  $('adminBox').classList.toggle('hide',!isAdmin);
- if(isAdmin)loadUsers()}
+ if(isAdmin)loadUsers();document.dispatchEvent(new CustomEvent('authchange',{detail:{session,isAdmin}}))}
 async function loadUsers(){
  const err=$('uErr');err.classList.add('hide');
  const {data,error}=await sb.from('profiles').select('full_name,email,role,created_at').order('created_at',{ascending:false});
@@ -305,6 +352,165 @@ async function loadUsers(){
  data.forEach(u=>{const tr=document.createElement('tr');
   [u.full_name||'-',u.email||'-',u.role,new Date(u.created_at).toLocaleDateString('en-GB')].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
+})();
+
+/* ---- Courses ---- */
+(function(){
+const $=id=>document.getElementById(id);
+const configured=/^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL)&&SUPABASE_KEY.indexOf('YOUR_')!==0;
+if(!configured){$('courses').classList.add('hide');return}
+const sb=()=>window.__sb;
+let user=null,isAdmin=false,ver=0,sel=null,mver=0;
+function h(tag,attrs){const e=document.createElement(tag);const a=attrs||{};for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
+ for(let i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(c=>{if(c==null||c===false)return;e.append(c)})}return e}
+function ytId(u){u=(u||'').trim();let m=u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/].*)?$/);return m?m[1]:null}
+const pubCover=p=>p?sb().storage.from('covers').getPublicUrl(p).data.publicUrl:null;
+
+/* ----- public list ----- */
+async function loadList(){
+ const my=++ver;
+ const {data,error}=await sb().from('courses').select('*').eq('published',true).order('position').order('created_at');
+ if(my!==ver)return;
+ const box=$('cList');box.textContent='';
+ if(error){box.append(h('div',{class:'empty'},'Could not load courses.'));return}
+ $('cNote').textContent=user?'':'Log in or register to open the lessons.';
+ if(!data.length){box.append(h('div',{class:'empty',style:'grid-column:1/-1'},'Courses are coming soon.'));return}
+ data.forEach(c=>{
+  const cv=h('div',{class:'cv'},'</>');
+  const u=pubCover(c.cover_path);if(u){const im=h('img',{src:u,alt:'',loading:'lazy',width:'640',height:'360'});cv.textContent='';cv.append(im)}
+  box.append(h('button',{class:'card ccard',type:'button',onclick:()=>openCourse(c)},cv,
+   h('div',{class:'cb'},h('h3',{},c.title),h('p',{},c.description||''),h('span',{class:'go2'},user?'Open course \u2192':'\ud83d\udd12 Log in to open'))))});
+}
+
+/* ----- course modal ----- */
+const cm=$('courseModal');
+$('cmX').addEventListener('click',()=>cm.classList.add('hide'));
+cm.addEventListener('click',e=>{if(e.target===cm)cm.classList.add('hide')});
+addEventListener('keydown',e=>{if(e.key==='Escape')cm.classList.add('hide')});
+async function openCourse(c){
+ if(!user){window.__openAuth('login');return}
+ $('cmT').textContent=c.title;$('cmD').textContent=c.description||'';
+ const pl=$('cmPlayer');pl.textContent='';pl.classList.add('hide');
+ const box=$('cmLessons');box.textContent='Loading...';cm.classList.remove('hide');
+ const {data,error}=await sb().from('lessons').select('*').eq('course_id',c.id).order('position').order('created_at');
+ box.textContent='';
+ if(error)return box.append(h('div',{class:'msg err'},'Could not load lessons.'));
+ if(!data.length)return box.append(h('div',{class:'empty'},'No lessons yet.'));
+ data.forEach(l=>{
+  const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1'},l.title));
+  row.addEventListener('click',()=>{box.querySelectorAll('.lrow').forEach(x=>x.classList.remove('on'));row.classList.add('on');play(l,pl)});
+  box.append(row)});
+}
+async function play(l,pl){
+ pl.textContent='';pl.classList.remove('hide');
+ if(l.kind==='video'){
+  const id=ytId(l.youtube_url);
+  if(!id)return pl.append(h('div',{class:'msg err'},'This video link is invalid.'));
+  pl.append(h('iframe',{src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0',title:l.title,allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin',loading:'lazy'}));
+ }else{
+  pl.append(h('div',{class:'pdfbox'},'Preparing your link...'));
+  const {data,error}=await sb().storage.from('course-files').createSignedUrl(l.file_path,300);
+  pl.textContent='';
+  if(error||!data)return pl.append(h('div',{class:'msg err'},'Could not open this file.'));
+  pl.append(h('div',{class:'pdfbox'},h('p',{style:'margin-bottom:14px'},l.title),h('a',{class:'btn p',href:data.signedUrl,target:'_blank',rel:'noopener'},'Open PDF'),h('p',{style:'color:var(--mute);font-size:.8rem;margin-top:12px'},'This link expires in 5 minutes.')));
+ }
+ pl.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ----- admin manage ----- */
+function note(box,t,k){let m=box.querySelector('.mmsg');if(!m){m=h('div',{class:'msg mmsg'});box.prepend(m)}m.className='msg mmsg '+(k||'err');m.textContent=t}
+async function manage(){
+ const my=++mver,box=$('manageBox');
+ if(!isAdmin){box.classList.add('hide');box.textContent='';return}
+ box.classList.remove('hide');
+ const {data:courses,error}=await sb().from('courses').select('*').order('position').order('created_at');
+ if(my!==mver)return;
+ box.textContent='';
+ box.append(h('h2',{style:'font-size:1.5rem;margin-bottom:8px'},'Manage courses'),h('p',{style:'color:var(--mute);margin-bottom:18px;font-size:.92rem'},'Create courses, add lessons, then publish. Drafts are visible to admins only.'));
+ if(error)return box.append(h('div',{class:'msg err'},error.message));
+ const left=h('div',{class:'mcard'},h('h4',{},'Courses'));
+ courses.forEach((c,i)=>{
+  left.append(h('div',{class:'mrow'+(sel===c.id?' sel':'')},
+   h('span',{class:'t'},c.title),h('span',{class:'role'+(c.published?' admin':'')},c.published?'published':'draft'),
+   h('button',{class:'sbtn',type:'button',onclick:()=>{sel=c.id;manage()}},'Lessons'),
+   h('button',{class:'sbtn',type:'button',disabled:i===0,onclick:()=>move(courses,i,-1,'courses')},'\u2191'),
+   h('button',{class:'sbtn',type:'button',disabled:i===courses.length-1,onclick:()=>move(courses,i,1,'courses')},'\u2193'),
+   h('button',{class:'sbtn',type:'button',onclick:()=>pub(c)},c.published?'Unpublish':'Publish'),
+   h('button',{class:'sbtn d',type:'button',onclick:()=>delCourse(c)},'Delete')))});
+ if(!courses.length)left.append(h('div',{class:'empty'},'No courses yet.'));
+ const f=h('form',{class:'frm',novalidate:true,style:'margin-top:16px'},h('h4',{},'New course'),
+  h('label',{for:'ncT'},'Title'),h('input',{id:'ncT',maxlength:'150'}),
+  h('label',{for:'ncD'},'Description'),h('textarea',{id:'ncD',maxlength:'2000'}),
+  h('label',{for:'ncC'},'Cover image (optional, JPG/PNG/WebP, max 2 MB)'),h('input',{id:'ncC',type:'file',accept:'image/jpeg,image/png,image/webp'}),
+  h('button',{class:'nbtn p',type:'submit',style:'margin-top:14px'},'Create course'));
+ f.addEventListener('submit',e=>{e.preventDefault();createCourse(f,courses)});
+ left.append(f);
+ const right=h('div',{class:'mcard'});
+ const c=courses.find(x=>x.id===sel);
+ if(!c)right.append(h('h4',{},'Lessons'),h('div',{class:'empty'},'Pick a course and press Lessons.'));
+ else{
+  right.append(h('h4',{},'Lessons: '+c.title));
+  const {data:ls,error:le}=await sb().from('lessons').select('*').eq('course_id',c.id).order('position').order('created_at');
+  if(my!==mver)return;
+  if(le)right.append(h('div',{class:'msg err'},le.message));
+  else{
+   ls.forEach((l,i)=>right.append(h('div',{class:'mrow'},h('span',{class:'k',style:'font-family:JetBrains Mono,monospace;font-size:.7rem'},l.kind.toUpperCase()),h('span',{class:'t'},l.title),
+    h('button',{class:'sbtn',type:'button',disabled:i===0,onclick:()=>move(ls,i,-1,'lessons')},'\u2191'),
+    h('button',{class:'sbtn',type:'button',disabled:i===ls.length-1,onclick:()=>move(ls,i,1,'lessons')},'\u2193'),
+    h('button',{class:'sbtn d',type:'button',onclick:()=>delLesson(l)},'Delete'))));
+   if(!ls.length)right.append(h('div',{class:'empty'},'No lessons yet.'));
+   const kind=h('select',{id:'nlK'},h('option',{value:'video'},'Video (YouTube link)'),h('option',{value:'pdf'},'PDF file'));
+   const yt=h('div',{id:'nlYW'},h('label',{for:'nlY'},'YouTube link'),h('input',{id:'nlY',placeholder:'https://youtu.be/...'}));
+   const pf=h('div',{id:'nlPW',class:'hide'},h('label',{for:'nlP'},'PDF file (max 50 MB)'),h('input',{id:'nlP',type:'file',accept:'application/pdf'}));
+   kind.addEventListener('change',()=>{yt.classList.toggle('hide',kind.value!=='video');pf.classList.toggle('hide',kind.value!=='pdf')});
+   const lf=h('form',{class:'frm',novalidate:true,style:'margin-top:16px'},h('h4',{},'Add lesson'),h('label',{for:'nlT'},'Title'),h('input',{id:'nlT',maxlength:'150'}),h('label',{for:'nlK'},'Type'),kind,yt,pf,h('button',{class:'nbtn p',type:'submit',style:'margin-top:14px'},'Add lesson'));
+   lf.addEventListener('submit',e=>{e.preventDefault();addLesson(c,ls,lf)});
+   right.append(lf);
+  }
+ }
+ box.append(h('div',{class:'mgrid'},left,right));
+}
+async function run(fn){try{await fn()}catch(e){note($('manageBox'),e.message||String(e))}}
+async function move(list,i,d,table){return run(async()=>{
+ const arr=list.slice();const j=i+d;[arr[i],arr[j]]=[arr[j],arr[i]];
+ await Promise.all(arr.map((x,idx)=>x.position===idx?null:sb().from(table).update({position:idx}).eq('id',x.id).then(r=>{if(r.error)throw r.error})));
+ await manage();if(table==='courses')loadList()})}
+async function pub(c){return run(async()=>{const {error}=await sb().from('courses').update({published:!c.published}).eq('id',c.id);if(error)throw error;await manage();loadList()})}
+async function createCourse(f,courses){return run(async()=>{
+ const t=$('ncT').value.trim(),d=$('ncD').value.trim(),file=$('ncC').files[0];
+ if(!t)throw new Error('Enter a title.');
+ let cover=null;
+ if(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error('Cover must be JPG, PNG or WebP.');
+  if(file.size>2*1024*1024)throw new Error('Cover must be 2 MB or smaller.');
+  cover=crypto.randomUUID()+'.'+(file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg');
+  const up=await sb().storage.from('covers').upload(cover,file,{contentType:file.type});if(up.error)throw up.error}
+ const pos=courses.reduce((m,x)=>Math.max(m,x.position+1),0);
+ const {data,error}=await sb().from('courses').insert({title:t,description:d,cover_path:cover,position:pos}).select().single();
+ if(error){if(cover)await sb().storage.from('covers').remove([cover]);throw error}
+ sel=data.id;await manage();loadList()})}
+async function delCourse(c){if(!confirm('Delete "'+c.title+'" and all its lessons? This cannot be undone.'))return;return run(async()=>{
+ const {data:ls}=await sb().from('lessons').select('file_path').eq('course_id',c.id).eq('kind','pdf');
+ const {error}=await sb().from('courses').delete().eq('id',c.id);if(error)throw error;
+ const files=(ls||[]).map(x=>x.file_path).filter(Boolean);if(files.length)await sb().storage.from('course-files').remove(files);
+ if(c.cover_path)await sb().storage.from('covers').remove([c.cover_path]);
+ if(sel===c.id)sel=null;await manage();loadList()})}
+async function addLesson(c,ls,f){return run(async()=>{
+ const t=$('nlT').value.trim(),kind=$('nlK').value;if(!t)throw new Error('Enter a lesson title.');
+ const pos=ls.reduce((m,x)=>Math.max(m,x.position+1),0);let row={course_id:c.id,title:t,kind,position:pos},path=null;
+ if(kind==='video'){const u=$('nlY').value.trim();if(!ytId(u))throw new Error('Paste a valid YouTube link (youtu.be/... or youtube.com/watch?v=...).');row.youtube_url=u}
+ else{const file=$('nlP').files[0];if(!file)throw new Error('Choose a PDF file.');
+  if(file.type!=='application/pdf')throw new Error('Only PDF files are allowed.');
+  if(file.size>50*1024*1024)throw new Error('PDF must be 50 MB or smaller.');
+  path=c.id+'/'+crypto.randomUUID()+'.pdf';const up=await sb().storage.from('course-files').upload(path,file,{contentType:'application/pdf'});if(up.error)throw up.error;row.file_path=path}
+ const {error}=await sb().from('lessons').insert(row);
+ if(error){if(path)await sb().storage.from('course-files').remove([path]);throw error}
+ await manage()})}
+async function delLesson(l){if(!confirm('Delete lesson "'+l.title+'"?'))return;return run(async()=>{
+ const {error}=await sb().from('lessons').delete().eq('id',l.id);if(error)throw error;
+ if(l.kind==='pdf'&&l.file_path)await sb().storage.from('course-files').remove([l.file_path]);await manage()})}
+
+document.addEventListener('authchange',e=>{user=e.detail.session&&e.detail.session.user;isAdmin=!!e.detail.isAdmin;if(!isAdmin)sel=null;loadList();manage()});
 })();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
