@@ -277,8 +277,7 @@ tr:last-child td{border-bottom:0}
 .qed .orow{display:flex;align-items:center;gap:10px;margin-top:8px}
 .qed .orow input[type=text],.qed .orow input:not([type]){flex:1}
 .qed .orow input[type=radio]{width:auto;accent-color:var(--acc)}
-.qtab{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
-.qtab table{min-width:520px}
+.qtab{margin-top:12px}
 .mgrid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:8px}
 .mcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface)}
 .mcard h4{margin-bottom:10px;font-size:1rem}
@@ -1070,7 +1069,7 @@ async function quizAdmin(){
  qs.forEach(q=>card.append(h('div',{class:'mrow'},
   h('span',{class:'mt',dir:'auto'},q.title,q.courses&&q.courses.title?h('span',{class:'mute2',style:'display:block;font-weight:400'},q.courses.title):null),
   h('span',{class:'role'+(q.published?' admin':'')},window.t(q.published?'manage.published':'manage.draft')),
-  h('span',{class:'mute2'},h('bdi',{},String(cnt[q.id]||0))+' '+window.t('aq.attempts')),
+  h('span',{class:'mute2'},h('bdi',{},String(cnt[q.id]||0)),' '+window.t('aq.attempts')),
   h('button',{class:'sbtn',type:'button',onclick:()=>qEdit(q)},window.t('aq.edit')),
   h('button',{class:'sbtn',type:'button',onclick:()=>qResults(q)},window.t('aq.results')),
   h('button',{class:'sbtn',type:'button',onclick:()=>qPub(q)},window.t(q.published?'manage.unpublish':'manage.publish')),
@@ -1089,11 +1088,11 @@ async function qResults(q){return qrun(async()=>{
  if(!data.length)c.append(h('div',{class:'empty'},window.t('aq.res.none')));
  else{
   const avg=Math.round(data.reduce((m,a)=>m+(a.total?a.score/a.total:0),0)/data.length*100);
-  c.append(h('p',{class:'mute2'},h('bdi',{},String(data.length))+' '+window.t('aq.attempts')+' | '+window.t('aq.avg')+' ',h('bdi',{},avg+'%')));
+  c.append(h('p',{class:'mute2'},h('bdi',{},String(data.length)),' '+window.t('aq.attempts')+' | '+window.t('aq.avg')+' ',h('bdi',{},avg+'%')));
   const tb=h('tbody');
-  data.forEach(a=>tb.append(h('tr',{},h('td',{dir:'auto'},a.name),h('td',{dir:'ltr',style:'text-align:start'},a.email),h('td',{},h('bdi',{},a.score+' / '+a.total+' ('+Math.round(a.total?a.score/a.total*100:0)+'%)')),h('td',{},h('bdi',{},fmtD(a.created_at))),
+  data.forEach(a=>tb.append(h('tr',{},h('td',{dir:'auto','data-label':window.t('aq.th.name')},a.name),h('td',{dir:'ltr','data-label':window.t('aq.th.email')},a.email),h('td',{'data-label':window.t('aq.th.score')},h('bdi',{},a.score+' / '+a.total+' ('+Math.round(a.total?a.score/a.total*100:0)+'%)')),h('td',{'data-label':window.t('aq.th.date')},h('bdi',{},fmtD(a.created_at))),
    h('td',{},h('button',{class:'sbtn d',type:'button',onclick:async()=>{if(!confirm(window.t('aq.delattempt')))return;await qrun(async()=>{const {error:de}=await sb().from('quiz_attempts').delete().eq('id',a.id);if(de)throw de;await qResults(q);quizAdmin().then(()=>qResults(q))})}},window.t('pay.delete'))))));
-  c.append(h('div',{class:'qtab'},h('table',{},h('thead',{},h('tr',{},h('th',{},window.t('aq.th.name')),h('th',{},window.t('aq.th.email')),h('th',{},window.t('aq.th.score')),h('th',{},window.t('aq.th.date')),h('th',{}))),tb)))}
+  c.append(h('div',{class:'tw qtab'},h('table',{},h('thead',{},h('tr',{},h('th',{},window.t('aq.th.name')),h('th',{},window.t('aq.th.email')),h('th',{},window.t('aq.th.score')),h('th',{},window.t('aq.th.date')),h('th',{}))),tb)))}
  pane.append(c);pane.scrollIntoView({behavior:'smooth',block:'nearest'})})}
 async function qEdit(q){return qrun(async()=>{
  const pane=$('qaPane');pane.textContent='';
