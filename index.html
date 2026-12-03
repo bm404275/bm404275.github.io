@@ -302,7 +302,7 @@ en:{
 'hero.eyebrow':'// learn programming','hero.browse':'Browse courses','hero.teacherb':'Meet your teacher',
 'skills.langs':'Languages','skills.cs':'Computer Science','skills.tools':'Tools',
 'contact.whatsapp':'Chat on WhatsApp',
-'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in',
+'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in','auth.e.rate':'Too many attempts right now. Please try again in a little while.','auth.e.email':'That email address does not look valid. Check it and try again.','auth.e.weak':'That password is too weak. Use at least 8 characters.','auth.e.exists':'An account with this email already exists. Try logging in instead.','auth.e.net':'Connection problem. Check your internet and try again.','auth.e.creds':'Wrong email or password.','auth.e.unconf':'Please confirm your email first. Check your inbox.',
 'footer.made':'Made by',
 'auth.welcome':'Welcome back.','auth.join':'Join to access the courses.','auth.fullname':'Full name','auth.email':'Email','auth.password':'Password',
 'auth.privacy':'Registering stores your device and approximate location (city/country) with your account.','auth.close':'Close',
@@ -338,7 +338,7 @@ ar:{
 'hero.eyebrow':'// تعلّم البرمجة','hero.browse':'تصفّح الكورسات','hero.teacherb':'تعرّف على المدرّس',
 'skills.langs':'لغات البرمجة','skills.cs':'علوم الحاسب','skills.tools':'الأدوات',
 'contact.whatsapp':'كلّمني على واتساب',
-'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'مقيم في',
+'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'مقيم في','auth.e.rate':'محاولات كتير في وقت قصير. جرّب تاني بعد شوية.','auth.e.email':'البريد الإلكتروني غير صحيح. راجعه وجرّب تاني.','auth.e.weak':'كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.','auth.e.exists':'فيه حساب بنفس البريد ده. جرّب تسجّل دخول.','auth.e.net':'مشكلة في الاتصال. تأكد من الإنترنت وجرّب تاني.','auth.e.creds':'البريد أو كلمة المرور غلط.','auth.e.unconf':'أكّد بريدك الإلكتروني الأول. شوف صندوق الوارد.',
 'footer.made':'صنعه',
 'auth.welcome':'أهلًا بعودتك.','auth.join':'سجّل للوصول إلى الكورسات.','auth.fullname':'الاسم الكامل','auth.email':'البريد الإلكتروني','auth.password':'كلمة المرور',
 'auth.privacy':'عند التسجيل نحفظ نوع جهازك وموقعك التقريبي (المدينة/الدولة) مع حسابك.','auth.close':'إغلاق',
@@ -543,15 +543,25 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function loadLib(cb){
  if(window.supabase)return cb();
  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=cb;
- s.onerror=()=>show('Could not load the login service. Check your connection.','err');document.head.appendChild(s)}
+ s.onerror=()=>show(window.t('auth.err.load'),'err');document.head.appendChild(s)}
 function ready(cb){if(sb)return cb();loadLib(()=>{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);window.__sb=sb;sb.auth.onAuthStateChange((_e,session)=>{setTimeout(()=>render(session),0)});cb()})}
 
+function authErr(e){
+ const c=String((e&&e.code)||''),m=String((e&&e.message)||'').toLowerCase(),st=e&&e.status;
+ if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||c==='over_sms_send_rate_limit'||st===429||m.includes('rate limit'))return window.t('auth.e.rate');
+ if(c==='email_address_invalid'||m.includes('invalid email')||(m.includes('email address')&&m.includes('invalid')))return window.t('auth.e.email');
+ if(c==='weak_password'||m.includes('password should')||m.includes('weak password'))return window.t('auth.e.weak');
+ if(c==='user_already_exists'||c==='email_exists'||m.includes('already registered')||m.includes('already been registered'))return window.t('auth.e.exists');
+ if(c==='invalid_credentials'||m.includes('invalid login credentials'))return window.t('auth.e.creds');
+ if(c==='email_not_confirmed'||m.includes('not confirmed'))return window.t('auth.e.unconf');
+ if(e&&(e.name==='AuthRetryableFetchError'||st===0||m.includes('failed to fetch')||m.includes('networkerror')||m.includes('network request failed')||m.includes('load failed')))return window.t('auth.e.net');
+ return window.t('auth.err.generic')}
 $('authForm').addEventListener('submit',e=>{
  e.preventDefault();clearMsg();
  if(!configured)return show(window.t('auth.soon'),'err');
  const email=$('fEmail').value.trim(),pass=$('fPass').value,name=$('fName').value.trim();
  if(!/^\S+@\S+\.\S+$/.test(email))return show(window.t('auth.err.email'),'err');
- if(pass.length<8)return show('Password must be at least 8 characters.','err');
+ if(pass.length<8)return show(window.t('auth.err.pass'),'err');
  if(mode==='register'&&!name)return show(window.t('auth.err.name'),'err');
  const go=$('amGo');go.disabled=true;
  ready(async()=>{
@@ -559,12 +569,12 @@ $('authForm').addEventListener('submit',e=>{
    if(mode==='register'){
     const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});
     if(error)throw error;
-    if(data.session){captureMeta(data.session.access_token);close()}else show('Account created. Check your email to confirm it, then log in.','ok');
+    if(data.session){captureMeta(data.session.access_token);close()}else show(window.t('auth.ok.created'),'ok');
    }else{
     const {error}=await sb.auth.signInWithPassword({email,password:pass});
     if(error)throw error;close();
    }
-  }catch(err){show(err.message||window.t('auth.err.generic'),'err')}
+  }catch(err){show(authErr(err),'err')}
   go.disabled=false});
 });
 $('logoutBtn').addEventListener('click',()=>ready(async()=>{await sb.auth.signOut()}));
