@@ -7,11 +7,15 @@
 <meta name="description" content="MOLOTOF X: programming courses in C++ and data structures, with video lessons and PDF notes.">
 <meta property="og:title" content="MOLOTOF X | Learn Programming">
 <meta property="og:image" content="logo.jpg">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="favicon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1526"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOLOTOF X"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>(function(){var t=null;try{t=localStorage.getItem('mx-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var l=null;try{l=localStorage.getItem('mx-lang')}catch(e){}if(l!=='ar')l='en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'})();</script>
 <script>window.addEventListener('error',function(){document.documentElement.classList.add('mx-err')});</script>
 <noscript><style>.rv{opacity:1!important;transform:none!important}#mxi{display:none!important}</style></noscript>
 <style id="mxi-css">
+#mxios{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface);color:var(--text);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:.92rem;line-height:1.5}
+#mxios img{width:36px;height:36px;border-radius:9px;flex:none}
+#mxios span{flex:1}
+#mxios button{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--tint);color:var(--text);font-size:18px;line-height:1}
 html.mx-err .rv{opacity:1;transform:none}
 #mxi{display:none}
 html.mxi #mxi{display:flex;position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:99999;direction:ltr;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,26px);background:radial-gradient(60% 45% at 85% 8%,var(--glowA),transparent 70%),radial-gradient(60% 45% at 10% 95%,var(--glowB),transparent 70%),var(--bg);overflow:hidden;animation:mxiOut .3s ease 1.5s forwards}
@@ -373,6 +377,7 @@ o.addEventListener('animationend',function(e){if(e.animationName==='mxiOut')rm()
 /* ---- i18n ---- */
 window.MXL={
 en:{
+'ios.hint':'Install MOLOTOF X on your iPhone: tap Share, then Add to Home Screen.','ios.close':'Close',
 'nav.courses':'Courses','nav.teacher':'Teacher','nav.skills':'Skills','nav.contact':'Contact','nav.account':'Account',
 'nav.dark':'Dark mode','nav.login':'Log in','nav.register':'Register','nav.logout':'Log out','nav.menu':'Menu','nav.toggle':'Toggle dark mode','nav.lang':'العربية',
 'hero.eyebrow':'// learn programming','hero.browse':'Browse courses','hero.teacherb':'Meet your teacher',
@@ -409,6 +414,7 @@ en:{
 'manage.draft':'Draft','manage.published':'Published','manage.lessons':'Lessons'
 },
 ar:{
+'ios.hint':'ثبّت MOLOTOF X على الآيفون: اضغط زر المشاركة، وبعدها «إضافة إلى الشاشة الرئيسية».','ios.close':'إغلاق',
 'nav.courses':'الكورسات','nav.teacher':'المدرّس','nav.skills':'المهارات','nav.contact':'تواصل','nav.account':'حسابي',
 'nav.dark':'الوضع الليلي','nav.login':'تسجيل الدخول','nav.register':'إنشاء حساب','nav.logout':'تسجيل الخروج','nav.menu':'القائمة','nav.toggle':'تبديل الوضع الليلي','nav.lang':'English',
 'hero.eyebrow':'// تعلّم البرمجة','hero.browse':'تصفّح الكورسات','hero.teacherb':'تعرّف على المدرّس',
@@ -1154,5 +1160,21 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 <script>setTimeout(function(){try{var o=document.getElementById('mxi');if(o&&o.parentNode)o.parentNode.removeChild(o);document.documentElement.classList.remove('mxi')}catch(e){}},2600);if(!('IntersectionObserver' in window))document.documentElement.classList.add('mx-err')</script>
+<script>(function(){try{
+var ua=navigator.userAgent||'';
+var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(!ios||!/Safari\//.test(ua)||/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|Line\/|MicroMessenger/.test(ua))return;
+if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))return;
+try{if(localStorage.getItem('mx-ios-hint'))return}catch(e){}
+setTimeout(function(){try{
+if(document.getElementById('mxios'))return;
+var d=document.createElement('div');d.id='mxios';d.setAttribute('role','note');
+var i=document.createElement('img');i.src='/apple-touch-icon.png';i.alt='';
+var s=document.createElement('span');s.textContent=window.t('ios.hint');
+var b=document.createElement('button');b.type='button';b.textContent='\u00d7';b.setAttribute('aria-label',window.t('ios.close'));
+b.onclick=function(){try{localStorage.setItem('mx-ios-hint','1')}catch(e){}d.parentNode&&d.parentNode.removeChild(d)};
+d.appendChild(i);d.appendChild(s);d.appendChild(b);document.body.appendChild(d)}catch(e){}},4000)}catch(e){}})();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(function(){})}catch(e){}});
+</script>
 </body>
 </html>
