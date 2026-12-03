@@ -283,6 +283,7 @@ html[dir=rtl] .x{float:left}
 html[dir=rtl] .hero h1,html[dir=rtl] .hero .lead,html[dir=rtl] .eyebrow{text-align:right}
 html[dir=rtl] .btns,html[dir=rtl] .chips{justify-content:flex-start}
 .chips span,.tags span,.cc,.fl{direction:ltr;unicode-bidi:isolate}
+#fEmail,#fPass{direction:ltr;text-align:left}
 html[dir=rtl] h2:not([data-mk]),html[dir=rtl] .fact span:last-child,html[dir=rtl] .card h3{unicode-bidi:plaintext}
 #uCount{white-space:nowrap;display:inline-block}
 html[dir=rtl] [data-i],html[dir=rtl] .go2,html[dir=rtl] .eyebrow{letter-spacing:0!important;text-transform:none;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
@@ -495,8 +496,8 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <div class="tabs"><button data-tab="login" class="on" data-i="nav.login">Log in</button><button data-tab="register" data-i="nav.register">Register</button></div>
 <form id="authForm" novalidate>
 <div id="nameRow" class="hide"><label for="fName" data-i="auth.fullname">Full name</label><input id="fName" autocomplete="name" maxlength="100"></div>
-<label for="fEmail" data-i="auth.email">Email</label><input id="fEmail" type="email" autocomplete="email" required>
-<label for="fPass" data-i="auth.password">Password</label><input id="fPass" type="password" autocomplete="current-password" minlength="8" required>
+<label for="fEmail" data-i="auth.email">Email</label><input id="fEmail" dir="ltr" type="email" autocomplete="email" required>
+<label for="fPass" data-i="auth.password">Password</label><input id="fPass" dir="ltr" type="password" autocomplete="current-password" minlength="8" required>
 <button class="go" id="amGo" type="submit" data-i="nav.login">Log in</button>
 <p class="privnote hide" id="privNote" data-i="auth.privacy">Registering stores your device and approximate location (city/country) with your account.</p>
 </form><div class="msg hide" id="amMsg"></div></div></div>
