@@ -69,6 +69,20 @@ html[data-theme="dark"] .fx{opacity:.16}
 html.bg-paused body::before,html.bg-paused .hero::before,html.bg-paused h2::before,html.bg-paused .fx{animation-play-state:paused}
 @media(max-width:860px){.fx{font-size:3.1rem!important}.fx.desk{display:none}}
 
+ .ah{margin:28px 0 10px;font-size:1.15rem}
+ .albl{display:block;font-size:.82rem;color:var(--mute);font-weight:600;margin:10px 0 6px}
+ .ainp{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);box-sizing:border-box}
+ .planc{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;flex-wrap:wrap}
+ .planc .grow{flex:1;min-width:120px}
+ .planc .price{font-weight:800;color:var(--acc);white-space:nowrap}
+ .mute2{color:var(--mute);font-size:.85rem}
+ .paym{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+ .mrow{display:flex;align-items:center;gap:10px;padding:7px 0}
+ .mrow .v{font-family:'JetBrains Mono',monospace;font-size:.92rem;word-break:break-all}
+ .cpy{flex-shrink:0;font:inherit;font-size:.78rem;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .3s,color .3s}
+ .cpy:hover{border-color:var(--acc);color:var(--acc)}
+ .lockt{font-weight:800;font-size:1.15rem;margin-bottom:8px}
+ .proof{display:block;width:100%;max-width:220px;border-radius:12px;border:1px solid var(--line);margin-top:10px}
 /* ---- hero ---- */
 .hero{padding:52px 0 60px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
@@ -308,7 +322,7 @@ tr:last-child td{border-bottom:0}
 <div class="me"><div class="fact"><span>Email</span><span id="meEmail"></span></div><div class="fact"><span>Role</span><span id="meRole" class="role"></span></div></div>
 <div id="adminBox" class="hide"><h2 style="font-size:1.5rem;margin-bottom:8px">Registered users <span id="uCount" class="role admin"></span></h2>
 <p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Admin only. Every account that has registered.</p>
-<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Location</th><th>Device</th><th>IP</th></tr></thead><tbody id="uBody"></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Subscription</th><th>Location</th><th>Device</th><th>IP</th></tr></thead><tbody id="uBody"></tbody></table></div>
 <div class="msg err hide" id="uErr"></div>
 <div id="rolesBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px">Roles</h2>
 <p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">What each role can access. Changes apply immediately and are enforced in the database.</p>
@@ -320,6 +334,26 @@ tr:last-child td{border-bottom:0}
 <label class="chk"><input type="checkbox" id="rL" checked> Can view lessons</label>
 <button class="btn p" id="rAdd" style="margin-top:14px">Add role</button>
 <div class="msg hide" id="rMsg" style="margin-top:12px"></div></div></div>
+<div id="payBox" style="margin-top:36px"><h2 style="font-size:1.5rem;margin-bottom:8px">Subscriptions & payments</h2>
+<p style="color:var(--mute);margin-bottom:18px;font-size:.92rem">Plans, the payment details students see, and proofs waiting for review.</p>
+<h3 class="ah">Payment details students see</h3>
+<div class="card">
+<label class="albl" for="sVod">Vodafone Cash number</label><input id="sVod" class="ainp" autocomplete="off">
+<label class="albl" for="sIns">InstaPay handle</label><input id="sIns" class="ainp" autocomplete="off">
+<label class="albl" for="sInsL">InstaPay payment link (from the app: request money, then share link)</label><input id="sInsL" class="ainp" placeholder="https://ipn.eg/S/..." autocomplete="off">
+<label class="albl" for="sNote">Instruction line (optional)</label><input id="sNote" class="ainp" autocomplete="off">
+<button class="btn p" id="sSave" style="margin-top:14px">Save</button>
+<div class="msg hide" id="sMsg" style="margin-top:12px"></div></div>
+<h3 class="ah">Plans</h3>
+<div id="planList"></div>
+<div class="card" style="margin-top:12px">
+<label class="albl" for="pName">Plan name</label><input id="pName" class="ainp" placeholder="e.g. Monthly" autocomplete="off">
+<label class="albl" for="pPrice">Price (EGP)</label><input id="pPrice" class="ainp" type="number" min="0" step="1" placeholder="150" autocomplete="off">
+<label class="albl" for="pDays">Duration (days)</label><input id="pDays" class="ainp" type="number" min="1" step="1" placeholder="30" autocomplete="off">
+<button class="btn p" id="pAdd" style="margin-top:14px">Add plan</button>
+<div class="msg hide" id="pMsg" style="margin-top:12px"></div></div>
+<h3 class="ah">Pending payments</h3>
+<div id="preqList"><p class="mute2">No pending payments.</p></div></div>
 <div id="manageBox" class="hide" style="margin-top:44px"></div></div>
 </div></section>
 
@@ -448,13 +482,15 @@ $('rAdd').addEventListener('click',async()=>{
 async function loadUsers(){
  const err=$('uErr');err.classList.add('hide');
  const {data,error}=await sb.from('profiles').select('id,full_name,email,role,created_at,location,device,ip').order('created_at',{ascending:false});
+ const {data:subs}=await sb.from('subscriptions').select('user_id,expires_at').eq('status','active').gt('expires_at',new Date().toISOString());
+ const bySub={};(subs||[]).forEach(x=>{if(!bySub[x.user_id]||bySub[x.user_id]<x.expires_at)bySub[x.user_id]=x.expires_at});
  if(error){err.textContent='Could not load users: '+error.message;err.classList.remove('hide');return}
  await loadRoles();renderRoles();
  $('uCount').textContent=data.length+' total';
  const tb=$('uBody');tb.textContent='';
  data.forEach(u=>{const tr=document.createElement('tr');
   const sel=h('select',{class:'rolesel','aria-label':'Role for '+(u.email||'this user'),onchange:e=>chRole(u,e.target)},roles.map(r=>h('option',{value:r.id,selected:r.id===u.role},r.name)));
-  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',sel],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
+  [['Name',u.full_name||'-'],['Email',u.email||'-'],['Role',sel],['Joined',new Date(u.created_at).toLocaleDateString('en-GB')],['Subscription',bySub[u.id]?'until '+new Date(bySub[u.id]).toLocaleDateString('en-GB'):'-'],['Location',u.location||'-'],['Device',u.device||'-'],['IP',u.ip||'-']].forEach(kv=>{const td=document.createElement('td');td.setAttribute('data-label',kv[0]);if(kv[1] instanceof Node)td.appendChild(kv[1]);else td.textContent=kv[1];tr.appendChild(td)});tb.appendChild(tr)})}
 if(configured)ready(()=>sb.auth.getSession().then(({data})=>render(data.session)));
 })();
 
@@ -499,7 +535,11 @@ async function openCourse(c){
  const {data,error}=await sb().from('lessons').select('*').eq('course_id',c.id).order('position').order('created_at');
  box.textContent='';
  if(error)return box.append(h('div',{class:'msg err'},'Could not load lessons.'));
- if(!data.length)return box.append(h('div',{class:'empty'},'No lessons yet.'));
+ if(!data.length){
+  const sub=await myActiveSub();
+  if(sub)return box.append(h('div',{class:'empty'},'No lessons yet.'));
+  return renderSubscribe(box);
+ }
  data.forEach(l=>{
   const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1'},l.title));
   row.addEventListener('click',()=>{box.querySelectorAll('.lrow').forEach(x=>x.classList.remove('on'));row.classList.add('on');play(l,pl)});
@@ -614,7 +654,112 @@ async function delLesson(l){if(!confirm('Delete lesson "'+l.title+'"?'))return;r
  const {error}=await sb().from('lessons').delete().eq('id',l.id);if(error)throw error;
  if(l.kind==='pdf'&&l.file_path)await sb().storage.from('course-files').remove([l.file_path]);await manage()})}
 
-document.addEventListener('authchange',e=>{user=e.detail.session&&e.detail.session.user;isAdmin=!!e.detail.isAdmin;if(!isAdmin)sel=null;loadList();manage()});
+async function myActiveSub(){
+ try{const {data}=await sb().from('subscriptions').select('id').eq('status','active').gt('expires_at',new Date().toISOString()).limit(1);
+ return !!(data&&data.length)}catch(e){return false}}
+let paySettings=null;
+async function loadSettings(){const {data}=await sb().from('settings').select('*');paySettings={};(data||[]).forEach(r=>paySettings[r.key]=r.value);return paySettings}
+function copyText(t,btn){const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1600)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);
+ else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}}
+function mrow(label,value,link){
+ const row=h('div',{class:'mrow'},h('div',{style:'flex:1;min-width:0'},h('div',{class:'mute2'},label),h('div',{class:'v'},value)),h('button',{class:'cpy',type:'button',onclick:e=>copyText(value,e.target)},'Copy'));
+ if(link)return h('div',{},h('a',{class:'btn p',style:'width:100%;text-align:center;margin:4px 0 2px',href:link,target:'_blank',rel:'noopener'},'Pay with InstaPay'),row);
+ return row}
+async function renderSubscribe(box){
+ const [{data:plans},S,{data:reqs}]=await Promise.all([sb().from('plans').select('*').eq('active',true).order('price_egp'),loadSettings(),sb().from('payment_requests').select('*,plans(name)').order('created_at',{ascending:false}).limit(3)]);
+ box.append(h('div',{class:'lockt'},'This course is for subscribers.'));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:14px'},'Pick a plan, send the amount with Vodafone Cash or InstaPay, then upload a screenshot of the transfer. Access opens as soon as it is approved.'));
+ (plans||[]).forEach(p=>box.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},p.name),h('div',{class:'mute2'},p.duration_days+' days access')),h('div',{class:'price'},(p.price_egp||0)+' EGP'),h('button',{class:'btn p',type:'button',onclick:()=>payFor(box,p)},'Subscribe'))));
+ if(!plans||!plans.length)box.append(h('p',{class:'mute2'},'Plans are coming soon.'));
+ (reqs||[]).forEach(r=>{if(r.status==='pending')box.append(h('div',{class:'msg ok',style:'margin-top:8px'},'Your payment proof is waiting for review.'));else if(r.status==='rejected')box.append(h('div',{class:'msg err',style:'margin-top:8px'},'Last payment was rejected'+(r.reject_reason?': '+r.reject_reason:'.')))})}
+function payFor(box,p){
+ box.textContent='';const S=paySettings||{};
+ box.append(h('div',{class:'lockt'},p.name+' - '+(p.price_egp||0)+' EGP'));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:6px'},'1. Send the money with one of these:'));
+ const pm=h('div',{class:'paym'});let has=false;
+ if(S.vodafone_cash){has=true;pm.append(mrow('Vodafone Cash',S.vodafone_cash))}
+ if(S.instapay){has=true;pm.append(mrow('InstaPay',S.instapay,S.instapay_link||null))}
+ if(!has)pm.append(h('p',{class:'mute2'},'Payment details coming soon. Check back shortly.'));
+ if(S.payment_instructions)pm.append(h('p',{class:'mute2'},S.payment_instructions));
+ box.append(pm);
+ if(!has)return box.append(h('button',{class:'btn',type:'button',style:'width:100%',onclick:()=>{box.textContent='';renderSubscribe(box)}},'Back'));
+ box.append(h('p',{class:'mute2',style:'margin-bottom:8px'},'2. Upload a screenshot of the transfer:'));
+ const ms=h('select',{class:'rolesel',style:'width:100%;margin-bottom:10px'});
+ if(S.vodafone_cash)ms.append(h('option',{value:'Vodafone Cash'},'Vodafone Cash'));
+ if(S.instapay)ms.append(h('option',{value:'InstaPay'},'InstaPay'));
+ const fi=h('input',{type:'file',accept:'image/*',style:'width:100%;margin-bottom:12px'});
+ const msg=h('div',{class:'msg hide'});
+ const up=h('button',{class:'btn p',type:'button',style:'width:100%'},'Upload proof');
+ up.addEventListener('click',()=>uploadProof(box,p,ms.value,fi.files[0],msg,up));
+ box.append(ms,fi,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box)}},'Back'))}
+async function uploadProof(box,p,method,file,msg,up){
+ if(!file){msg.className='msg err';msg.textContent='Choose the screenshot first.';return}
+ if(!file.type||!file.type.startsWith('image/')){msg.className='msg err';msg.textContent='The proof must be an image.';return}
+ if(file.size>10*1024*1024){msg.className='msg err';msg.textContent='Image must be 10 MB or smaller.';return}
+ up.disabled=true;msg.className='msg hide';
+ try{
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path=user.id+'/'+Date.now()+'.'+ext;
+  const {error:ue}=await sb().storage.from('payment-proofs').upload(path,file);
+  if(ue)throw ue;
+  const {data:pr,error:ie}=await sb().from('payment_requests').insert({user_id:user.id,plan_id:p.id,method,proof_path:path}).select('id').single();
+  if(ie)throw ie;
+  const {data:ses}=await sb().auth.getSession();
+  fetch(SUPABASE_URL+'/functions/v1/notify-payment',{method:'POST',headers:{authorization:'Bearer '+(ses&&ses.session?ses.session.access_token:''),'Content-Type':'application/json'},body:JSON.stringify({reqId:pr.id})}).catch(()=>{});
+  box.textContent='';
+  box.append(h('div',{class:'lockt'},'Proof received'));
+  box.append(h('p',{class:'mute2'},'Your payment is waiting for review. Access opens automatically when it is approved, and it lasts until the end of the plan. Check back soon.'));
+ }catch(e){msg.className='msg err';msg.textContent=(e&&e.message)||'Upload failed. Try again.'}
+ up.disabled=false}
+let payWired=false;
+async function loadPayAdmin(){
+ if(!payWired){payWired=true;
+  $('sSave').addEventListener('click',async()=>{
+   const m=$('sMsg');m.className='msg hide';
+   const pairs=[['vodafone_cash',$('sVod').value.trim()],['instapay',$('sIns').value.trim()],['instapay_link',$('sInsL').value.trim()],['payment_instructions',$('sNote').value.trim()]];
+   for(const [k,v] of pairs){const {error}=await sb.from('settings').update({value:v}).eq('key',k);if(error){m.className='msg err';m.textContent=error.message;return}}
+   m.className='msg ok';m.textContent='Saved.'});
+  $('pAdd').addEventListener('click',async()=>{
+   const m=$('pMsg');m.className='msg hide';
+   const name=$('pName').value.trim(),price=parseFloat($('pPrice').value)||0,days=parseInt($('pDays').value)||0;
+   if(!name){m.className='msg err';m.textContent='Enter a plan name.';return}
+   if(days<1){m.className='msg err';m.textContent='Duration must be at least 1 day.';return}
+   const {error}=await sb.from('plans').insert({name,price_egp:price,duration_days:days});
+   m.className='msg '+(error?'err':'ok');m.textContent=error?error.message:'Plan added.';
+   if(!error){$('pName').value='';$('pPrice').value='';$('pDays').value='';loadPayAdmin()}})}
+ loadSettings().then(()=>{$('sVod').value=paySettings.vodafone_cash||'';$('sIns').value=paySettings.instapay||'';$('sInsL').value=paySettings.instapay_link||'';$('sNote').value=paySettings.payment_instructions||''});
+ const {data:plans}=await sb.from('plans').select('*').order('price_egp');
+ const pl=$('planList');pl.textContent='';
+ (plans||[]).forEach(p=>pl.append(h('div',{class:'planc'},h('div',{class:'grow'},h('b',{},p.name),h('div',{class:'mute2'},(p.price_egp||0)+' EGP - '+p.duration_days+' days'+(p.active?'':' - hidden'))),
+  h('label',{class:'chk',style:'padding:0'},h('input',{type:'checkbox',checked:p.active,onchange:async e=>{await sb.from('plans').update({active:e.target.checked}).eq('id',p.id)}}),'Visible'),
+  h('button',{class:'cpy',type:'button',onclick:async()=>{await sb.from('plans').delete().eq('id',p.id);loadPayAdmin()}},'Delete'))));
+ if(!plans||!plans.length)pl.append(h('p',{class:'mute2'},'No plans yet. Add the first one below.'));
+ const {data:reqs}=await sb.from('payment_requests').select('*,profiles(full_name,email),plans(name,price_egp)').eq('status','pending').order('created_at');
+ const rl=$('preqList');rl.textContent='';
+ if(!reqs||!reqs.length){rl.append(h('p',{class:'mute2'},'No pending payments.'));return}
+ reqs.forEach(r=>{
+  const card=h('div',{class:'rolec'});
+  card.append(h('h4',{},(r.profiles&&r.profiles.full_name)||'-'),h('div',{class:'rid'},(r.profiles&&r.profiles.email)||''));
+  card.append(h('p',{class:'mute2',style:'margin-top:4px'},(r.plans&&r.plans.name?r.plans.name+' - '+r.plans.price_egp+' EGP':'Plan removed')+' - '+(r.method||'-')+' - '+new Date(r.created_at).toLocaleString('en-GB')));
+  const img=h('img',{class:'proof',alt:'Payment proof'});
+  sb.storage.from('payment-proofs').createSignedUrl(r.proof_path,600).then(({data})=>{if(data)img.src=data.signedUrl});
+  card.append(img);
+  const row=h('div',{style:'display:flex;gap:10px;margin-top:12px;flex-wrap:wrap'});
+  const ok=h('button',{class:'btn p',type:'button'},'Approve');
+  const no=h('button',{class:'btn',type:'button'},'Reject');
+  const rej=h('input',{class:'ainp',placeholder:'Reason for the student (optional)',style:'margin-top:10px;display:none'});
+  ok.addEventListener('click',async()=>{ok.disabled=true;no.disabled=true;
+   const {error}=await sb.rpc('decide_payment',{req:r.id,approve:true});
+   if(error){card.append(h('div',{class:'msg err',style:'margin-top:10px'},error.message));ok.disabled=false;no.disabled=false}else loadPayAdmin()});
+  no.addEventListener('click',async()=>{
+   if(rej.style.display==='none'){rej.style.display='block';no.textContent='Confirm reject';return}
+   ok.disabled=true;no.disabled=true;
+   const {error}=await sb.rpc('decide_payment',{req:r.id,approve:false,reason:rej.value.trim()||null});
+   if(error){card.append(h('div',{class:'msg err',style:'margin-top:10px'},error.message));ok.disabled=false;no.disabled=false}else loadPayAdmin()});
+  row.append(ok,no);card.append(row,rej);
+  rl.append(card)})}
+document.addEventListener('authchange',e=>{user=e.detail.session&&e.detail.session.user;isAdmin=!!e.detail.isAdmin;if(!isAdmin)sel=null;loadList();manage();if(isAdmin)loadPayAdmin()});
 })();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
