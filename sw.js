@@ -4,7 +4,15 @@ var VERSION='mx-v1';
 var CACHE='mx-assets-'+VERSION;
 var SHELL=['/offline.html','/mx-mark.png','/favicon.png','/icon-192.png','/icon-512.png','/apple-touch-icon.png'];
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return Promise.all(SHELL.map(function(p){
+      return fetch(p,{cache:'reload'}).then(function(res){
+        if(!res.ok)throw new Error(p);
+        // Cloudflare redirects /offline.html to /offline; a redirected response cannot answer a navigation, so store a clean copy
+        return res.blob().then(function(b){return c.put(p,new Response(b,{status:200,headers:{'Content-Type':res.headers.get('Content-Type')||'application/octet-stream'}}))});
+      });
+    }));
+  }).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
