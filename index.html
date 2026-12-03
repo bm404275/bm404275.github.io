@@ -688,11 +688,16 @@ function payFor(box,p){
  const ms=h('select',{class:'rolesel',style:'width:100%;margin-bottom:10px'});
  if(S.vodafone_cash)ms.append(h('option',{value:'Vodafone Cash'},'Vodafone Cash'));
  if(S.instapay)ms.append(h('option',{value:'InstaPay'},'InstaPay'));
- const fi=h('input',{type:'file',accept:'image/*',style:'width:100%;margin-bottom:12px'});
+ const fi=h('input',{type:'file',accept:'image/*',id:'proofFile',style:'position:absolute;width:1px;height:1px;opacity:0;overflow:hidden'});
+ const fname=h('span',{class:'mute2',style:'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},'No file chosen');
+ fi.addEventListener('change',()=>{fname.textContent=fi.files[0]?fi.files[0].name:'No file chosen'});
+ const fbtn=h('label',{class:'btn',for:'proofFile',tabindex:'0',role:'button',style:'flex-shrink:0;cursor:pointer'},'Choose screenshot');
+ fbtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
+ const fwrap=h('div',{style:'display:flex;align-items:center;gap:10px;margin-bottom:12px'},fbtn,fname,fi);
  const msg=h('div',{class:'msg hide'});
  const up=h('button',{class:'btn p',type:'button',style:'width:100%'},'Upload proof');
  up.addEventListener('click',()=>uploadProof(box,p,ms.value,fi.files[0],msg,up));
- box.append(ms,fi,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box)}},'Back'))}
+ box.append(ms,fwrap,up,msg,h('button',{class:'btn',type:'button',style:'margin-top:10px;width:100%',onclick:()=>{box.textContent='';renderSubscribe(box)}},'Back'))}
 async function uploadProof(box,p,method,file,msg,up){
  if(!file){msg.className='msg err';msg.textContent='Choose the screenshot first.';return}
  if(!file.type||!file.type.startsWith('image/')){msg.className='msg err';msg.textContent='The proof must be an image.';return}
