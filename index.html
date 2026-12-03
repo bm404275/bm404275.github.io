@@ -283,6 +283,7 @@ html[dir=rtl] .x{float:left}
 html[dir=rtl] .hero h1,html[dir=rtl] .hero .lead,html[dir=rtl] .eyebrow{text-align:right}
 html[dir=rtl] .btns,html[dir=rtl] .chips{justify-content:flex-start}
 .chips span,.tags span,.cc,.fl{direction:ltr;unicode-bidi:isolate}
+.appdl{display:inline-flex;align-items:center;gap:8px}
 #fEmail,#fPass{direction:ltr;text-align:left}
 html[dir=rtl] h2:not([data-mk]),html[dir=rtl] .fact span:last-child,html[dir=rtl] .card h3{unicode-bidi:plaintext}
 #uCount{white-space:nowrap;display:inline-block}
@@ -304,7 +305,7 @@ en:{
 'hero.eyebrow':'// learn programming','hero.browse':'Browse courses','hero.teacherb':'Meet your teacher',
 'skills.langs':'Languages','skills.cs':'Computer Science','skills.tools':'Tools',
 'contact.whatsapp':'Chat on WhatsApp',
-'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in','auth.e.rate':'Too many attempts right now. Please try again in a little while.','auth.e.email':'That email address does not look valid. Check it and try again.','auth.e.weak':'That password is too weak. Use at least 8 characters.','auth.e.exists':'An account with this email already exists. Try logging in instead.','auth.e.net':'Connection problem. Check your internet and try again.','auth.e.creds':'Wrong email or password.','auth.e.unconf':'Please confirm your email first. Check your inbox.',
+'facts.university':'University','facts.specialty':'Specialty','facts.based':'Based in','hero.app':'Download the app','auth.e.rate':'Too many attempts right now. Please try again in a little while.','auth.e.email':'That email address does not look valid. Check it and try again.','auth.e.weak':'That password is too weak. Use at least 8 characters.','auth.e.exists':'An account with this email already exists. Try logging in instead.','auth.e.net':'Connection problem. Check your internet and try again.','auth.e.creds':'Wrong email or password.','auth.e.unconf':'Please confirm your email first. Check your inbox.',
 'footer.made':'Made by',
 'auth.welcome':'Welcome back.','auth.join':'Join to access the courses.','auth.fullname':'Full name','auth.email':'Email','auth.password':'Password',
 'auth.privacy':'Registering stores your device and approximate location (city/country) with your account.','auth.close':'Close',
@@ -340,7 +341,7 @@ ar:{
 'hero.eyebrow':'// تعلّم البرمجة','hero.browse':'تصفّح الكورسات','hero.teacherb':'تعرّف على المدرّس',
 'skills.langs':'لغات البرمجة','skills.cs':'علوم الحاسب','skills.tools':'الأدوات',
 'contact.whatsapp':'كلّمني على واتساب',
-'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'مقيم في','auth.e.rate':'محاولات كتير في وقت قصير. جرّب تاني بعد شوية.','auth.e.email':'البريد الإلكتروني غير صحيح. راجعه وجرّب تاني.','auth.e.weak':'كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.','auth.e.exists':'فيه حساب بنفس البريد ده. جرّب تسجّل دخول.','auth.e.net':'مشكلة في الاتصال. تأكد من الإنترنت وجرّب تاني.','auth.e.creds':'البريد أو كلمة المرور غلط.','auth.e.unconf':'أكّد بريدك الإلكتروني الأول. شوف صندوق الوارد.',
+'facts.university':'الجامعة','facts.specialty':'التخصص','facts.based':'مقيم في','hero.app':'تحميل التطبيق','auth.e.rate':'محاولات كتير في وقت قصير. جرّب تاني بعد شوية.','auth.e.email':'البريد الإلكتروني غير صحيح. راجعه وجرّب تاني.','auth.e.weak':'كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.','auth.e.exists':'فيه حساب بنفس البريد ده. جرّب تسجّل دخول.','auth.e.net':'مشكلة في الاتصال. تأكد من الإنترنت وجرّب تاني.','auth.e.creds':'البريد أو كلمة المرور غلط.','auth.e.unconf':'أكّد بريدك الإلكتروني الأول. شوف صندوق الوارد.',
 'footer.made':'صنعه',
 'auth.welcome':'أهلًا بعودتك.','auth.join':'سجّل للوصول إلى الكورسات.','auth.fullname':'الاسم الكامل','auth.email':'البريد الإلكتروني','auth.password':'كلمة المرور',
 'auth.privacy':'عند التسجيل نحفظ نوع جهازك وموقعك التقريبي (المدينة/الدولة) مع حسابك.','auth.close':'إغلاق',
@@ -404,7 +405,7 @@ Object.assign(window.MXL.ar,{'topics.head':'المواضيع التي تغطيه
 <span class="eyebrow" data-i="hero.eyebrow">// learn programming</span>
 <h1>MOLOTOF <em>X</em></h1>
 <p class="lead" data-mk="hero.sub">Programming courses in C++ and data structures, from your first line of code to a project that actually runs. Clear explanations, no filler, video lessons and PDF notes you keep.</p>
-<div class="btns"><a class="btn p" href="#courses" data-i="hero.browse">Browse courses</a><a class="btn" href="#about" data-i="hero.teacherb">Meet your teacher</a></div>
+<div class="btns"><a class="btn p" href="#courses" data-i="hero.browse">Browse courses</a><a class="btn" href="#about" data-i="hero.teacherb">Meet your teacher</a><a class="btn appdl" href="/molotofx.apk" download="molotofx.apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span data-i="hero.app">Download the app</span></a></div>
 <div class="chips"><span>C++</span><span>Data Structures</span><span>Algorithms</span><span>PDF notes</span></div>
 </div>
 <div class="visual"><img class="h-light" src="hero.svg" width="640" height="560" alt="Code editor window showing a small C++ program, with the name MOLOTOF X typeset below it"><img class="h-dark" src="hero-dark.svg" width="640" height="560" alt="" aria-hidden="true"></div>
