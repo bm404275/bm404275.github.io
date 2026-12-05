@@ -1179,7 +1179,7 @@ async function loadAllResults(){
    h('td',{dir:'auto','data-label':window.t('res.quiz')},titles[a.quiz_id]||''),
    h('td',{'data-label':window.t('aq.th.score')},h('bdi',{},a.score+' / '+a.total)),
    h('td',{'data-label':window.t('res.pct')},h('bdi',{},pct+'%')),
-   h('td',{'data-label':window.t('aq.th.date')},h('bdi',{},fmtD(a.created_at))),
+   h('td',{'data-label':window.t('aq.th.date'),style:'white-space:nowrap'},h('bdi',{},fmtD(a.created_at))),
    h('td',{},h('div',{style:'display:flex;gap:8px;justify-content:flex-end'},btn))),det);
  });
  const card=h('div',{class:'mcard'},h('p',{class:'mute2',style:'margin:0 0 12px'},h('bdi',{},String(rows.length)),' '+window.t('aq.attempts')));
