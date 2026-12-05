@@ -790,8 +790,15 @@ async function play(l,pl){
  pl.textContent='';pl.classList.remove('hide');
  if(l.kind==='video'){
   const id=ytId(l.youtube_url);
-  if(!id)return pl.append(h('div',{class:'msg err'},window.t('lessons.badvideo')));
-  pl.append(h('iframe',{src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0',title:l.title,allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin',loading:'lazy'}));
+  if(id){
+   pl.append(h('iframe',{src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0',title:l.title,allow:'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin',loading:'lazy'}));
+  }else if(l.file_path){
+   pl.append(h('div',{class:'pdfbox'},window.t('lessons.preparing')));
+   const {data,error}=await sb().storage.from('course-files').createSignedUrl(l.file_path,3600);
+   pl.textContent='';
+   if(error||!data)return pl.append(h('div',{class:'msg err'},window.t('lessons.errfile')));
+   pl.append(h('div',{class:'pdfbox'},h('video',{src:data.signedUrl,controls:true,playsinline:true,preload:'metadata',style:'width:100%;display:block;border-radius:12px;background:#000'},window.t('lessons.errfile'))));
+  }else return pl.append(h('div',{class:'msg err'},window.t('lessons.badvideo')));
  }else{
   pl.append(h('div',{class:'pdfbox'},window.t('lessons.preparing')));
   const {data,error}=await sb().storage.from('course-files').createSignedUrl(l.file_path,300);
