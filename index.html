@@ -318,9 +318,11 @@ tr:last-child td{border-bottom:0}
 .mcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--surface)}
 .mcard h4{margin-bottom:10px;font-size:1rem}
 .mres{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--input-bg)}
-.mres .rt{flex:1;min-width:160px;font-weight:600;font-size:.97rem;line-height:1.5}
+.mres .rt{flex:1 1 100%;font-weight:600;font-size:.97rem;line-height:1.5}
+.mres .rmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:flex-start}
 .mres .sc{font-family:'JetBrains Mono',monospace;font-size:.88rem;padding:4px 11px;border-radius:999px;border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-text);white-space:nowrap}
-.mres .dt{color:var(--mute);font-size:.8rem;flex-basis:100%}
+.mres .dt{color:var(--mute);font-size:.8rem}
+@media(min-width:640px){.mres{flex-wrap:nowrap}.mres .rt{flex:1 1 auto;min-width:160px}.mres .rmeta{flex:0 0 auto;margin-inline-start:auto}}
 
 /* ---- reveal ---- */
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
@@ -1125,8 +1127,7 @@ async function loadMyResults(){
   const pct=Math.round(a.total?a.score/a.total*100:0);
   card.append(h('div',{class:'mres'},
    h('span',{class:'rt',dir:'auto'},a.quiz_title),
-   h('span',{class:'sc'},h('bdi',{},a.score+' / '+a.total+' \u00b7 '+pct+'%')),
-   h('span',{class:'dt'},h('bdi',{},fmtD(a.created_at)))))});
+   h('span',{class:'rmeta'},h('span',{class:'sc'},h('bdi',{},a.score+' / '+a.total+' \u00b7 '+pct+'%')),h('span',{class:'dt'},h('bdi',{},fmtD(a.created_at))))))});
  box.append(card)}
 window.mxLoadMyResults=loadMyResults;
 window.addEventListener('hashchange',()=>{if(location.hash==='#account'&&$('account')&&!$('account').classList.contains('hide'))loadMyResults()});
