@@ -724,7 +724,7 @@ async function render(session){
  const {data:me,error}=await sb.from('profiles').select('full_name,email,role,ip').eq('id',session.user.id).single();
  const p=me||{full_name:'',email:session.user.email,role:'student'};
  window.__helloName=(p.full_name||p.email);window.__renderHello=function(){$('hello').textContent=window.t('account.hello')+window.__helloName+window.t('account.dot')};window.__renderHello();
- $('meEmail').textContent=p.email||session.user.email;loadMyResults();
+ $('meEmail').textContent=p.email||session.user.email;if(window.mxLoadMyResults)window.mxLoadMyResults();
  const r=$('meRole');r.textContent=p.role;r.className='role'+(p.role==='admin'?' admin':'');
  const isAdmin=!error&&p.role==='admin';
  $('adminBox').classList.toggle('hide',!isAdmin);
@@ -1128,6 +1128,7 @@ async function loadMyResults(){
    h('span',{class:'sc'},h('bdi',{},a.score+' / '+a.total+' \u00b7 '+pct+'%')),
    h('span',{class:'dt'},h('bdi',{},fmtD(a.created_at)))))});
  box.append(card)}
+window.mxLoadMyResults=loadMyResults;
 window.addEventListener('hashchange',()=>{if(location.hash==='#account'&&$('account')&&!$('account').classList.contains('hide'))loadMyResults()});
 
 /* ----- quizzes (admin) ----- */
