@@ -214,6 +214,12 @@ footer{padding:32px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--input-bg);cursor:pointer;margin-bottom:8px;transition:.2s}
 .lrow:hover,.lrow.on{border-color:var(--acc);background:var(--tint)}
 .lrow .k{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:3px 9px;border-radius:999px;border:1px solid var(--tag-line);color:var(--tag-text);background:var(--tag-bg)}
+.lsecs{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.lsec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lsec>h4{display:flex;align-items:center;gap:9px;margin:0 0 4px;font-size:.86rem;font-weight:800;letter-spacing:.01em;padding-inline-start:10px;border-inline-start:3px solid var(--acc)}
+.lsec>h4 .n{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--tag-line);color:var(--tag-text);background:var(--tag-bg)}
+.lsec .lrow{margin-bottom:0}
+@media(max-width:760px){.lsecs{grid-template-columns:1fr;gap:16px}}
 .player{margin:18px 0}
 .player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
 .pdfbox{padding:24px;border:1px solid var(--line);border-radius:14px;text-align:center;background:var(--input-bg)}
@@ -426,7 +432,7 @@ en:{
 'auth.err.load':'Could not load the login service. Check your connection.','auth.err.email':'Enter a valid email.','auth.err.pass':'Password must be at least 8 characters.','auth.err.name':'Enter your name.','auth.ok.created':'Account created. Check your email to confirm it, then log in.','auth.err.generic':'Something went wrong.',
 'account.welcome':'Welcome.','account.email':'Email','account.role':'Role',
 'courses.login':'Log in or register to open the lessons.','courses.none':'No courses available for your account yet.','courses.soon':'Courses are coming soon.','courses.err':'Could not load courses.',
-'lessons.err':'Could not load lessons.','lessons.none':'No lessons yet.','lessons.badvideo':'This video link is invalid.','lessons.preparing':'Preparing your link...','lessons.errfile':'Could not open this file.','lessons.openpdf':'Open PDF','lessons.expires':'This link expires in 5 minutes.',
+'lessons.err':'Could not load lessons.','lessons.none':'No lessons yet.','lessons.badvideo':'This video link is invalid.','lessons.preparing':'Preparing your link...','lessons.errfile':'Could not open this file.','lessons.openpdf':'Open PDF','lessons.expires':'This link expires in 5 minutes.','lessons.videos':'Videos','lessons.pdfs':'PDF files',
 'admin.users':'Registered users','admin.users.sub':'Admin only. Every account that has registered.','admin.total':'total','admin.err':'Could not load users: ',
 'col.name':'Name','col.email':'Email','col.role':'Role','col.joined':'Joined','col.sub':'Subscription','col.loc':'Location','col.dev':'Device','col.ip':'IP',
 'roles.title':'Roles','roles.sub':'What each role can access. Changes apply immediately and are enforced in the database.','roles.new':'New role','roles.name':'Role name','roles.ph':'e.g. VIP',
@@ -463,7 +469,7 @@ ar:{
 'auth.err.load':'تعذّر تحميل خدمة الدخول. تحقّق من اتصالك.','auth.err.email':'أدخل بريدًا إلكترونيًا صحيحًا.','auth.err.pass':'كلمة المرور 8 أحرف على الأقل.','auth.err.name':'أدخل اسمك.','auth.ok.created':'تم إنشاء الحساب. راجع بريدك للتأكيد ثم سجّل الدخول.','auth.err.generic':'حدث خطأ ما.',
 'account.welcome':'أهلًا بك.','account.email':'البريد الإلكتروني','account.role':'الصلاحية',
 'courses.login':'سجّل الدخول أو أنشئ حسابًا لفتح الدروس.','courses.none':'لا توجد كورسات متاحة لحسابك بعد.','courses.soon':'الكورسات قادمة قريبًا.','courses.err':'تعذّر تحميل الكورسات.',
-'lessons.err':'تعذّر تحميل الدروس.','lessons.none':'لا توجد دروس بعد.','lessons.badvideo':'رابط الفيديو غير صالح.','lessons.preparing':'جاري تجهيز الرابط...','lessons.errfile':'تعذّر فتح هذا الملف.','lessons.openpdf':'فتح الملف','lessons.expires':'تنتهي صلاحية هذا الرابط خلال 5 دقائق.',
+'lessons.err':'تعذّر تحميل الدروس.','lessons.none':'لا توجد دروس بعد.','lessons.badvideo':'رابط الفيديو غير صالح.','lessons.preparing':'جاري تجهيز الرابط...','lessons.errfile':'تعذّر فتح هذا الملف.','lessons.openpdf':'فتح الملف','lessons.expires':'تنتهي صلاحية هذا الرابط خلال 5 دقائق.','lessons.videos':'الفيديوهات','lessons.pdfs':'ملفات PDF',
 'admin.users':'المستخدمون المسجّلون','admin.users.sub':'للمشرف فقط. كل حساب تم تسجيله.','admin.total':'مستخدم','admin.err':'تعذّر تحميل المستخدمين: ',
 'col.name':'الاسم','col.email':'البريد','col.role':'الصلاحية','col.joined':'التسجيل','col.sub':'الاشتراك','col.loc':'الموقع','col.dev':'الجهاز','col.ip':'IP',
 'roles.title':'الصلاحيات','roles.sub':'ما يمكن لكل صلاحية الوصول إليه. التغييرات تسري فورًا وتُفرض في قاعدة البيانات.','roles.new':'صلاحية جديدة','roles.name':'اسم الصلاحية','roles.ph':'مثال: VIP',
@@ -827,10 +833,19 @@ async function openCourse(c){
   }
   return box.append(h('div',{class:'empty'},window.t('lessons.none')));
  }
- data.forEach(l=>{
-  const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1',dir:'auto'},l.title));
-  row.addEventListener('click',()=>{box.querySelectorAll('.lrow').forEach(x=>x.classList.remove('on'));row.classList.add('on');play(l,pl)});
-  box.append(row)});
+ const wrap=h('div',{class:'lsecs'});
+ const sect=(key,items)=>{
+  if(!items.length)return;
+  const col=h('section',{class:'lsec'});
+  col.append(h('h4',{},h('span',{},window.t(key)),h('span',{class:'n'},String(items.length))));
+  items.forEach(l=>{
+   const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1',dir:'auto'},l.title));
+   row.addEventListener('click',()=>{box.querySelectorAll('.lrow').forEach(x=>x.classList.remove('on'));row.classList.add('on');play(l,pl)});
+   col.append(row)});
+  wrap.append(col)};
+ sect('lessons.videos',data.filter(l=>l.kind==='video'));
+ sect('lessons.pdfs',data.filter(l=>l.kind!=='video'));
+ box.append(wrap);
 }
 async function play(l,pl){
  pl.textContent='';pl.classList.remove('hide');
