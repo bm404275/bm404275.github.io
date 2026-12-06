@@ -837,7 +837,7 @@ async function openCourse(c){
  const sect=(key,items)=>{
   if(!items.length)return;
   const col=h('section',{class:'lsec'});
-  col.append(h('h4',{},h('span',{},window.t(key)),h('span',{class:'n'},String(items.length))));
+  col.append(h('h4',{},h('span',{'data-i':key},window.t(key)),h('span',{class:'n'},String(items.length))));
   items.forEach(l=>{
    const row=h('button',{class:'lrow',type:'button'},h('span',{class:'k'},l.kind==='video'?'VIDEO':'PDF'),h('span',{style:'flex:1',dir:'auto'},l.title));
    row.addEventListener('click',()=>{box.querySelectorAll('.lrow').forEach(x=>x.classList.remove('on'));row.classList.add('on');play(l,pl)});
